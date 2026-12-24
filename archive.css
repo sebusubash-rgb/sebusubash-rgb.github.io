@@ -50,3 +50,5 @@
 }
 @media(max-aspect-ratio:1){.layer.three .cell:nth-child(n+2){display:none}.say h3{font-size:min(21vw,196vw/var(--len))}}
 @media(prefers-reduced-motion:reduce){.stage{position:relative}.layer:nth-of-type(n+2):not(.shade):not(.say){display:none}.archive *{transition:none!important}}
+/* opened straight on a page, the menu was still waiting for the opening film to fade it in */
+body.reading #bar{opacity:1!important}
