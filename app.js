@@ -29,7 +29,7 @@ const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));for(const k in SKIES)SK
 const blend=(a,b,t)=>Array.isArray(a)?a.map((x,i)=>blend(x,b[i],t)):typeof a==='object'?Object.fromEntries(Object.keys(a).map(k=>[k,blend(a[k],b[k],t)])):mix(a,b,t);
 const HOURS=[[0,'night'],[5,'night'],[6.2,'gold'],[7.4,'gold'],[9,'day'],[15.8,'day'],[17,'gold'],[18.4,'gold'],[19.7,'night'],[24,'night']];
 const MODES=['auto','dawn','day','gold','night'],LABEL={auto:'Your time',dawn:'Morning',day:'Day',gold:'Golden hour',night:'Night'};
-let mode='auto';try{const m=localStorage.getItem('sky');if(MODES.includes(m))mode=m}catch{}
+let kept=null,mode='auto';try{const m=localStorage.getItem('sky');if(MODES.includes(m))mode=m}catch{}
 const clockHour=()=>{const d=new Date;return d.getHours()+d.getMinutes()/60};
 const skyNow=()=>{if(mode!=='auto')return SKIES[mode];const h=clockHour();for(let i=1;i<HOURS.length;i++)if(h<=HOURS[i][0]){const[a,x]=HOURS[i-1],[b,y]=HOURS[i];return blend(SKIES[x],SKIES[y],(h-a)/(b-a))}return SKIES.night};
 window.SKYNOW=()=>({sky:skyNow(),mode,hour:clockHour(),icon:ICON[mode],label:LABEL[mode]}); // for the free flight, soar.js
@@ -83,7 +83,7 @@ function sound(on){
 // if the recordings do not arrive: river and wind made from noise
 function hiss(){const{A,bed}=audio,n=A.createBuffer(1,A.sampleRate*4,A.sampleRate),d=n.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){b=(b+.02*(Math.random()*2-1))/1.02;d[i]=b*3.2}for(const[k,f,q]of[['river',900,.35],['wind',420,1.6]]){const s=A.createBufferSource(),l=A.createBiquadFilter();s.buffer=n;s.loop=true;l.type='bandpass';l.frequency.value=f;l.Q.value=q;s.connect(l).connect(bed[k]);s.start()}}
 // how loud each one is. While somebody walks around, the walk sets it (WORLD.mood)
-function hear(){if(!audio||audio.off)return;const c=document.body.classList;let q=indoors()?{}:['walking','viewing','flying'].some(k=>c.contains(k))?audio.mood:null;if(!q){const m=heightAt(scrollNow),low=1-ease(m,2300,4000),dark=look_.stars>.5;q={river:.4*low,birds:(1-ease(m,2900,4100))*(dark?0:.9),night:(1-ease(m,2900,4100))*(dark?.5:0),wind:mix(.06,1.1,ease(m,3600,8500))}}
+function hear(){if(!audio||audio.off)return;if(audio.tap&&indoors())audio.tap.gain.setTargetAtTime(0,audio.A.currentTime,.06);const c=document.body.classList;let q=indoors()?{}:['walking','viewing','flying'].some(k=>c.contains(k))?audio.mood:null;if(!q){const m=heightAt(scrollNow),low=1-ease(m,2300,4000),dark=look_.stars>.5;q={river:.4*low,birds:(1-ease(m,2900,4100))*(dark?0:.9),night:(1-ease(m,2900,4100))*(dark?.5:0),wind:mix(.06,1.1,ease(m,3600,8500))}}
   const t=audio.A.currentTime;for(const k in BEDS){const v=q[k]||0;if(Math.abs(v-(audio.want[k]??-1))<.004)continue;audio.bed[k].gain.setTargetAtTime(v,t,v<(audio.want[k]||0)?.22:.45);audio.want[k]=v}}
 // one recording, once: bells, horns, steps. rate makes it higher or lower. Without the recording, other() makes the sound
 function play(name,vol=.5,rate=1,other,at=0,len){if(!audio||audio.off)return;const b=audio.buf[name];if(!b)return other?.();const{A}=audio,q=A.createBufferSource(),g=A.createGain();q.buffer=b;q.playbackRate.value=rate;g.gain.value=vol;q.connect(g).connect(audio.out);len?q.start(0,at,len):q.start(0,at)}
@@ -91,11 +91,34 @@ function play(name,vol=.5,rate=1,other,at=0,len){if(!audio||audio.off)return;con
 function breath(into,vol){if(!audio||audio.off||vol<.01)return;const{A}=audio,t=A.currentTime,L=into?.75:1;if(!audio.air){const n=audio.air=A.createBuffer(1,A.sampleRate*2,A.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
   const q=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();q.buffer=audio.air;f.type='bandpass';f.Q.value=1.1;f.frequency.setValueAtTime(into?700:900,t);f.frequency.linearRampToValueAtTime(into?1500:420,t+L);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*(into?.6:1),t+L*.35);g.gain.linearRampToValueAtTime(0,t+L);q.connect(f).connect(g).connect(audio.out);q.start(t,Math.random());q.stop(t+L+.02)}
 // a plucked string: a short burst of noise that goes round and round and gets softer
-function pluck(f,vol){if(!audio||audio.off)return;const{A}=audio,k=Math.round(f*4),all=audio.strings??={};let b=all[k];if(!b){const n=Math.round(A.sampleRate/f),L=Math.round(A.sampleRate*1.6),ring=new Float32Array(n);b=all[k]=A.createBuffer(1,L,A.sampleRate);const d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++)ring[i]=l=l*.55+(Math.random()*2-1)*.45;for(let i=0;i<L;i++){const j=i%n,v=ring[j];d[i]=v*Math.min(1,(L-i)/4000);ring[j]=(v+ring[(j+1)%n])*.4982}}
-  const q=A.createBufferSource(),g=A.createGain();q.buffer=b;g.gain.value=vol;q.connect(g).connect(audio.out);q.start()}
+function pluck(f,vol,to){if(!audio||audio.off)return;const{A}=audio,k=Math.round(f*4),all=audio.strings??={};let b=all[k];if(!b){const n=Math.round(A.sampleRate/f),L=Math.round(A.sampleRate*1.6),ring=new Float32Array(n);b=all[k]=A.createBuffer(1,L,A.sampleRate);const d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++)ring[i]=l=l*.55+(Math.random()*2-1)*.45;for(let i=0;i<L;i++){const j=i%n,v=ring[j];d[i]=v*Math.min(1,(L-i)/4000);ring[j]=(v+ring[(j+1)%n])*.4982}}
+  const q=A.createBufferSource(),g=A.createGain();q.buffer=b;g.gain.value=vol;q.connect(g).connect(to||audio.out);q.start()}
 // the guitar at the base camp fire: four chords, round and round
 const SONG=[[98,146.8,196,246.9,293.7],[82.4,123.5,164.8,196,246.9],[130.8,164.8,196,261.6,329.6],[146.8,220,293.7,370,440]],PICK=[0,2,3,4,3,2,3,1];let songAt=-1;
-function guitar(t,vol){const n=Math.floor(t/.3);if(n===songAt)return;songAt=n;if(vol<.02||!audio||audio.off)return;const c=SONG[(n>>4)%4],i=n%8;pluck(c[PICK[i]],vol*(i%4?.17:.25));if(i===0)pluck(c[1],vol*.12)}
+// the band: guitar, basuri and madal, all on the guitar's beat (.3 s). A tune made up for this fire, not a real song
+const TUNE=[[0,587.3,3],[3,493.9,1],[4,440,2],[6,493.9,2],[8,392,6],[16,493.9,2],[18,587.3,2],[20,659.3,3],[23,587.3,1],[24,493.9,6],[32,659.3,3],[35,784,1],[36,659.3,2],[38,587.3,2],[40,523.3,3],[43,493.9,1],[44,440,3],[48,493.9,2],[50,440,2],[52,587.3,6],[60,440,2],[62,493.9,2],
+  [64,784,4],[68,659.3,2],[70,587.3,2],[72,659.3,2],[74,587.3,1],[75,493.9,1],[76,392,3],[80,493.9,3],[83,440,1],[84,392,2],[86,440,2],[88,329.6,6],[96,392,2],[98,440,2],[100,523.3,3],[103,493.9,1],[104,440,2],[106,392,5],[112,440,3],[115,493.9,1],[116,440,2],[118,369.99,2],[120,392,7]],ROUND=192; // two verses, then the flute rests for one
+const BEAT_=[3,0,2,2,1,0,2,0],BEAT2=[3,0,2,1,0,1,2,2]; // madal: 1 the low head (left hand), 2 the high head (right hand), 3 both
+const hitAt=n=>((n>>3)%4===3?BEAT2:BEAT_)[n%8];
+const BAND=window.BAND={flute:t=>{const n=t/.3%ROUND;return TUNE.some(([a,,l])=>n>=a&&n<a+l)?1:.15},
+  hands:t=>{const f=t/.3,n=Math.floor(f),k=f-n,h=b=>{const now=hitAt(n)&b,next=hitAt(n+1)&b;return Math.max(now?Math.max(0,1-k*2.2):0,next?Math.max(0,(k-.62)/.38):0)};return[h(1),h(2)]}};
+// everything from the fire goes through one tap, so it can be closed at once
+function fireTap(){const{A,out}=audio;if(!audio.tap){audio.tap=A.createGain();audio.tap.connect(out)}return audio.tap}
+function drum(low,vol){const{A}=audio,t=A.currentTime,g=A.createGain(),o=A.createOscillator();o.frequency.setValueAtTime(low?168:330,t);o.frequency.exponentialRampToValueAtTime(low?92:296,t+(low?.11:.05));g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.003);g.gain.exponentialRampToValueAtTime(.0004,t+(low?.42:.17));o.connect(g).connect(fireTap());o.start(t);o.stop(t+.45);
+  if(!low){const p=A.createOscillator(),h=A.createGain();p.frequency.value=612;h.gain.setValueAtTime(vol*.4,t);h.gain.exponentialRampToValueAtTime(.0004,t+.1);p.connect(h).connect(fireTap());p.start(t);p.stop(t+.12)}
+  // the slap of the hand on the skin
+  const n=audio.slap??=(()=>{const b=A.createBuffer(1,A.sampleRate*.05,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/d.length*6);return b})(),q=A.createBufferSource(),f=A.createBiquadFilter(),s=A.createGain();q.buffer=n;f.type='bandpass';f.frequency.value=low?420:1700;f.Q.value=.8;s.gain.value=vol*(low?.35:.6);q.connect(f).connect(s).connect(fireTap());q.start(t)}
+function blow(f,len,vol,from){const{A}=audio,t=A.currentTime,end=t+len,g=A.createGain(),lp=A.createBiquadFilter(),vib=A.createOscillator(),depth=A.createGain();lp.type='lowpass';lp.frequency.value=2600;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.07);g.gain.setTargetAtTime(vol*.8,t+.1,.25);g.gain.setTargetAtTime(0,end-.08,.05);
+  vib.frequency.value=5.1;depth.gain.setValueAtTime(0,t);depth.gain.linearRampToValueAtTime(len>.7?f*.0075:0,t+Math.min(.7,len*.8));vib.connect(depth);
+  for(const[k,v]of[[1,1],[2,.16],[3,.06]]){const o=A.createOscillator(),h=A.createGain();o.frequency.setValueAtTime((from||f*.97)*k,t);o.frequency.exponentialRampToValueAtTime(f*k,t+(from?.09:.05));h.gain.value=v;depth.connect(o.frequency);o.connect(h).connect(g);o.start(t);o.stop(end+.3)}
+  if(!audio.air){const n=audio.air=A.createBuffer(1,A.sampleRate*2,A.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const q=A.createBufferSource(),b=A.createBiquadFilter(),h=A.createGain();q.buffer=audio.air;q.loop=true;b.type='bandpass';b.frequency.value=f*2;b.Q.value=1.6;h.gain.value=.11;q.connect(b).connect(h).connect(g);q.start(t,Math.random());q.stop(end+.3);vib.start(t);vib.stop(end+.3);g.connect(lp).connect(fireTap())}
+// the squares on a festival day: big drums and cymbals for the dancers. A plain beat made up for this site
+const DHIMAY=[3,0,1,2,1,0,2,2,3,0,1,1,2,0,2,0];let beatAt=-1;
+function jatra(t,vol){const n=Math.floor(t/.21);if(!audio||audio.off)return;fireTap().gain.setTargetAtTime(vol<.02?0:1,audio.A.currentTime,.12);if(n===beatAt)return;beatAt=n;if(vol<.02)return;const h=DHIMAY[n%16];if(h&1)drum(true,vol*(n%8?.26:.36));if(h&2)drum(false,vol*.1);
+  if(n%8===0||n%16===6){const{A}=audio,t=A.currentTime,q=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();if(!audio.air){const b=audio.air=A.createBuffer(1,A.sampleRate*2,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}q.buffer=audio.air;f.type='highpass';f.frequency.value=5200;g.gain.setValueAtTime(vol*.05,t);g.gain.exponentialRampToValueAtTime(.0003,t+.38);q.connect(f).connect(g).connect(fireTap());q.start(t,Math.random());q.stop(t+.4)}}
+function guitar(t,vol,plain){const n=Math.floor(t/.3);if(!audio||audio.off)return;fireTap().gain.setTargetAtTime(vol<.02?0:1,audio.A.currentTime,.12);if(n===songAt)return;songAt=n;if(vol<.02)return;const c=SONG[(n>>4)%4],i=n%8,fire=fireTap();if(!plain){pluck(c[PICK[i]],vol*(i%4?.17:.25),fire);if(i===0)pluck(c[1],vol*.12,fire)}
+  const h=hitAt(n);if(h&1)drum(true,vol*(i?.2:.27));if(h&2)drum(false,vol*(i===6?.12:.085));const k=TUNE.findIndex(q=>q[0]===n%ROUND);if(k>=0){const[a,f,l]=TUNE[k],b=TUNE[k-1];blow(f,l*.3-.03,vol*.105,b&&b[0]+b[2]===a?b[1]:0)}}
 // one struck note, for bells, prayer wheels and games
 function note(f,len=1.6,vol=.16,parts=[1,2,2.76,5.4],type='sine'){if(!audio||audio.off)return;const A=audio.A,t=A.currentTime;parts.forEach((k,i)=>{const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.value=f*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol/(i+1),t+.008);g.gain.exponentialRampToValueAtTime(.0003,t+len/(1+i*.5));o.connect(g).connect(audio.out);o.start(t);o.stop(t+len+.05)})}
 $('soundBtn').onclick=()=>sound($('soundBtn').getAttribute('aria-pressed')!=='true');
@@ -250,7 +273,7 @@ async function start(){
   function loop(now){
     if(window.RESTING){raf=0;last=0;setTimeout(wake,30);return} // a 3D place is being built: leave it the whole computer
     raf=0;const ms=last?now-last:16;last=now;pace(ms);const dt=Math.min(ms,90)/1000;
-    if(audio&&!audio.off&&!indoors()){const y=Y.land.folk.you,[fx,fp]=Y.land.fire,b=scrollFor(CAMP);guitar(clock,takeover?y?Math.exp(-Math.hypot(y.x-fx,y.p-fp)/5):0:ease(scroll,b-.09,b-.01)*(1-ease(scroll,b+.03,b+.055)))}
+    if(audio&&!audio.off&&!indoors()){const y=Y.land.folk.you,[fx,fp]=Y.land.fire,b=scrollFor(CAMP),f=takeover&&!y&&typeof FESTIVAL!=='undefined'&&FESTIVAL.heard;if(f&&clock-f.t<.4)f.kind==='drums'?jatra(clock,f.k):guitar(clock,f.k,true);else guitar(clock,takeover?y?Math.exp(-Math.hypot(y.x-fx,y.p-fp)/5):0:ease(scroll,b-.09,b-.01)*(1-ease(scroll,b+.03,b+.055)))}
     if(takeover){clock+=dt;t=LENGTH;takeover(dt);wake();return}
     if(t<LENGTH)t=Math.min(LENGTH,t+dt);if(!calm)clock+=dt;
     const k=1-Math.exp(-dt*3),idle=calm?0:1;sx+=((mx+Math.sin(clock*.23)*.3*idle)-sx)*k;sy+=((my+Math.sin(clock*.17)*.2*idle)-sy)*k;
@@ -261,6 +284,8 @@ async function start(){
   // walking and games borrow the scene: they get called each frame instead of the climb
   let takeover=null;
   window.WORLD={get audio(){return audio},Y,E,gl,weak,phone,still,note,play,get real(){return !!audio?.buf.plane},mood(q){if(audio){audio.mood=q;hear()}},get clock(){return clock},get w(){return W},get h(){return H},get stars(){return current.stars},sky:()=>current,skyMode:()=>mode,hour:clockHour,
+    // some festivals are best at night. The visitor's own choice of sky comes back afterwards
+    skyFor(m){if(m){kept??=mode;mode=m}else if(kept!==null){mode=kept;kept=null}else return;skyButton();changeSky()},
     take(fn){takeover=fn;if(fn){t=LENGTH;stage.className='';setSky(1)}else{size();scroll=read();setSky(1);paintSky(current);draw()}rest()},taken:()=>takeover,step:dt=>{clock+=dt;takeover?.(dt)},
     frame(after,follow){scrollNow=0;hear();render(LENGTH,0,0,0,after,follow)},found:id=>found(WILD.find(w=>w.id===id)),
     visited(id){if(beenTo(id))return;try{localStorage.setItem('been-'+id,today())}catch{}const v=VISITS.find(q=>q.id===id);toast(v,today(),'New stamp: '+v.name,v.line+'.','See your passport')}};
@@ -300,7 +325,7 @@ async function start(){
   window.poster=()=>{size(1600,1000,1);light(SKIES.gold);render(LENGTH,0,0,0);v.copy(top).project(cam);return[canvas.toDataURL('image/webp',.84),v.x/2+.5,.5-v.y/2]};
 }
 
-$('skyBtn').onclick=()=>{mode=MODES[(MODES.indexOf(mode)+1)%MODES.length];try{localStorage.setItem('sky',mode)}catch{}skyButton();changeSky()};
+$('skyBtn').onclick=()=>{kept=null;mode=MODES[(MODES.indexOf(mode)+1)%MODES.length];try{localStorage.setItem('sky',mode)}catch{}skyButton();changeSky()};
 $('hint').onclick=e=>{e.preventDefault();scrollTo({top:still||dead?$('end').offsetTop:($('open').offsetHeight-stage.clientHeight)*scrollFor(2600),behavior:still?'auto':'smooth'})};
 skyButton();drawMoon();setTimeout(shootStar,6000);
 // phones get a lighter copy of the same mountains

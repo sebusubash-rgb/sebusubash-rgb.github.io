@@ -18,6 +18,7 @@ const PLACES=(()=>{
   const tinted=()=>lambert(); // instanced things with their own colours need their own material
   const kin=makeWild(stuff),GOLD='#e0a92e',FLAGS=['#2f62b5','#f4f1ea','#c93a2e','#2f8a4a','#ecc02f'],BULB=['#ff5a4a','#ffc93c','#4ade80','#5aa9ff','#ff7bd0'];
 
+  const WARM=new THREE.Color(1,.62,.3);
   // ---------- one place: a scene, its light, where you can stand, and what you can touch
   function place(id,name){
     const scene=new THREE.Scene,solid=[],lit=[],flags=[],lamps=[],sun=new THREE.DirectionalLight(0xffffff,1),hemi=new THREE.HemisphereLight(0xffffff,0x445533,1);
@@ -38,7 +39,7 @@ const PLACES=(()=>{
     w.finishing=function*(){const cells=new Map,Z=w.cell||(id==='nepal'?18:22);for(const q of solid){const e=q[1].elements,k=floor(e[12]/Z)+','+floor(e[14]/Z);(cells.get(k)||cells.set(k,[]).get(k)).push(q)}for(const list of cells.values()){const m=bake(list,stuff,id==='nepal'?2.4:1);m.castShadow=m.receiveShadow=true;scene.add(m);w.flat.push(m);yield}if(lit.length)scene.add(bake(lit,glow));if(flags.length)scene.add(bake(flags,cloth));
       if(lamps.length){const g=new THREE.BufferGeometry;g.setAttribute('position',new THREE.Float32BufferAttribute(lamps.flatMap(a=>a.slice(0,3)),3));g.setAttribute('ink',new THREE.Float32BufferAttribute(lamps.flatMap(([,,,c,s])=>[c.r,c.g,c.b,s]),4));const q=new THREE.Points(g,L.lampMat);q.frustumCulled=false;q.renderOrder=2;scene.add(q);w.lampPts=q}
       scene.add(sun,sun.target,hemi);sun.castShadow=true;const R=30;sun.shadow.mapSize.setScalar(LOOK.rich?4096:1024);Object.assign(sun.shadow.camera,{left:-R,right:R,top:R,bottom:-R,near:1,far:150});sun.shadow.bias=-.0012;sun.shadow.normalBias=.06;return w};
-    w.light=()=>{const k=W.sky(),on=sm(k.glow,.42,.95);sun.color.setRGB(...k.vSun);sun.intensity=k.vSunI;hemi.color.setRGB(...k.vSky);hemi.groundColor.setRGB(...k.vGround);hemi.intensity=k.vSkyI*(1+.35*on)*(LOOK.rich?1.18:1);glow.color.setScalar(mix(.4,1.6,k.glow));if(w.lampPts)w.lampPts.visible=on>.01;
+    w.light=()=>{const k=W.sky(),on=sm(k.glow,.42,.95);sun.color.setRGB(...k.vSun);sun.intensity=k.vSunI;hemi.color.setRGB(...k.vSky);hemi.groundColor.setRGB(...k.vGround);hemi.intensity=k.vSkyI*(1+.35*on)*(LOOK.rich?1.18:1);if(w.warmth){hemi.color.lerp(WARM,w.warmth*on);hemi.groundColor.lerp(WARM,w.warmth*on);hemi.intensity*=1+w.warmth*.5*on}glow.color.setScalar(mix(.4,1.6,k.glow));if(w.lampPts)w.lampPts.visible=on>.01;
       const d=V(.62,k.vUp,-.05).normalize();if(id!=='pokhara')d.set(.6,k.vUp,.62).normalize();else d.set(.7,k.vUp,.35).normalize();sun.target.position.set(w.mid[0],w.mid[2]||0,-w.mid[1]);sun.position.copy(sun.target.position).addScaledVector(d,75);LOOK.light(k,d);if(w.follow&&hypot(w.mid[0]-w.at[0],w.mid[1]-w.at[1])>6){w.mid=[...w.at];w.key=null;return w.light()}const key=k.vUp+k.vSunI;if(key!==w.key){w.key=key;gl.shadowMap.needsUpdate=true;const c=JSON.stringify(k.vHaze)+k.stars+k.vSunI;if(c!==w.sky){w.sky=c;for(const f of w.far)f(k)}}};
     // where feet really stand: the highest drawn surface you can step on, so nobody sinks into stairs, steps or roads
     w.lands=[];w.flat=[];let grid=null;const G=.5,STEP=.36;
@@ -205,11 +206,11 @@ const PLACES=(()=>{
     // the five squares and the streets between them are one city: its map comes first, then the streets, then the square
     if((id==='ktm'||CITY.IDS.includes(id))&&await CITY.load()&&id!=='ktm')await prepare('ktm');let t=performance.now();const door=new MessageChannel,breath=()=>new Promise(r=>{door.port1.onmessage=r;door.port2.postMessage(0)}),pause=async()=>{if(performance.now()-t>(window.RESTING?26:10)){await breath();t=performance.now()}};
     await breath();t=performance.now();const g=made[id]?null:run(id);while(g&&!made[id]){const r=g.next();if(r.done){made[id]||ready(id,r.value);delete half[id];break}await pause()}
-    const w=made[id];if(!w.scene)return;for(const _ of w.surveying())await pause();if(CITY.valley(id)&&!CITY.live){const o=CITY.org(id);for(const _ of CITY.fill(w.start[0]+o.ox,w.start[1]+o.op))await pause()}if(w.warm)for(const f of w.ticks){f(0,0,{x:999,p:999,y:0,go:0});await pause()}
+    const w=made[id];if(!w.scene)return;for(const _ of w.surveying())await pause();if(window.FESTIVAL)for(const _ of FESTIVAL.dress(w))await pause();if(CITY.valley(id)&&!CITY.live){const o=CITY.org(id);for(const _ of CITY.fill(w.start[0]+o.ox,w.start[1]+o.op))await pause()}if(w.warm)for(const f of w.ticks){f(0,0,{x:999,p:999,y:0,go:0});await pause()}
     // hand everything to the graphics card piece by piece: draw each part once, very small
     const s=w.scene,all=s.children.filter(o=>!o.isLight&&!o.target),was=all.map(o=>o.visible),rt=new THREE.WebGLRenderTarget(4,4);rt.texture.encoding=THREE.sRGBEncoding;const free=[];
     for(let i=0;i<all.length;i++){if(!was[i])continue;all.forEach((o,j)=>{o.visible=j===i});all[i].traverse(o=>{if(o.frustumCulled){o.frustumCulled=false;free.push(o)}});const keep=gl.getRenderTarget(),up=gl.shadowMap.needsUpdate;gl.shadowMap.needsUpdate=false;gl.setRenderTarget(rt);gl.render(s,Y.cam);gl.setRenderTarget(keep);gl.shadowMap.needsUpdate=up;all.forEach((o,j)=>{o.visible=was[j]});for(const o of free.splice(0))o.frustumCulled=true;await pause()}rt.dispose();door.port1.close();w.done=true})();
   // a square far behind you is taken down again, so the memory of a phone never fills up. It is built again when you come back
   const drop=id=>{const w=made[id];if(!w||!w.done||!w.joined)return;delete made[id];delete ways[id];delete half[id];LOOK.forget(w.scene);WALK.forget(id);w.scene.traverse(o=>{o.geometry?.dispose();o.shadow?.map?.dispose();for(const m of o.material?[].concat(o.material):[]){m.map?.dispose();if(o.isSprite)m.dispose()}})};
-  return{bus,truck,bike,tempo,arch,add:(id,f)=>make_[id]=()=>f(kit),get,prepare,drop,has:id=>!!made[id],stuff}
+  return{bus,truck,bike,tempo,arch,kit,made,add:(id,f)=>make_[id]=()=>f(kit),get,prepare,drop,has:id=>!!made[id],stuff}
 })();

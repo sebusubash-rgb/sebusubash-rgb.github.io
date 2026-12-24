@@ -40,7 +40,7 @@ PLACES.add('bhaktapur',function*(T){
   {const r=[-14.9,48.1,30.4,12.4,-.095],q=F(r),f=q.B/2,H=10.4;S.p55={r};block(q,-15.2,15.2,-f,f,H+2);for(let sd=0;sd<4;sd++){const Q=F(r,sd);Q(BRICK,0,H/2,Q.B/2-.15,Q.L,H,.3,RED)}roof(q,H,r[2]+2.6,r[3]+2.6,3.2,r[2]-9,1,TILE,{big:true});for(const u of[-9,0,9])gajur(q,H+3.1,u?.6:.85,u,0);
     q(WOOD,0,3.45,f,r[2]+.2,.26,.3,WD);q(WOOD,0,6.75,f+.2,r[2]+.2,.3,.8,WD);for(let i=0;i<9;i++){const u=(i-4)*3.3;decal(q,u,i%2?1.8:1.55,f+.06,i%2?2:1.6,i%2?1.9:2.8,i%2?'win':'door');decal(q,u,5.1,f+.06,2,1.9,'win');if(i%3===1)glow(q,u,5.1,f+.1,.9,.9)}
     yield;const n=21,m=(r[2]-.4)/n;q(WOOD,0,8.3,f+.3,r[2],2.9,.6,WD);for(let i=0;i<n;i+=2)decal(q,(i+.5-(n-1)/2)*m,8.3,f+.64,i===n-1?m:m*2,2.6,'w55');for(let i=0;i<n;i++)if(i%4!==3)glow(q,(i-(n-1)/2)*m,8.15,f+.68,m*.55,1.3);q(WOOD,0,9.8,f+.45,r[2]+.3,.24,1.1,WD2);eaves(q,9.75,f+.95,weak?12:24,1.3);for(let i=0;i<8;i++)lampAt(q,(i-3.5)*3.9,9.9,f+1.35,.12);
-    for(const sd of[1,2])windows(r,sd,1,[1.7,5.1,8.4]);G.p55=q}
+    for(const sd of[1,2])windows(r,sd,1,[1.7,5.1,8.4]);G.p55=q;w.fronts.push([...q.at(0,f+.1),q.a,q.L*K,9.6*K,q.y0*K,true])}
   yield;// ---- the Golden Gate, 1754, in its red gatehouse between the white part and the brick part
   {const r=[-32.6,48.4,5,8,-.09],q=F(r),f=q.B/2;q(BRICK,0,4,-1,5.4,8,6,'#a8261f');solidP(rectP(q,5.6,8),12,.1);roof(q,8,6.4,5,2.2,2.6,.8,GOLD,{metal:true,big:true});for(const u of[-1.2,0,1.2])gajur(q,10.1,u?.45:.65,u,0);q(BRICK,0,3.8,f-.6,5.2,7.6,1.2,'#a8261f');q(METAL,0,2.9,f+.05,3.8,5.6,.3,GOLD2);decal(q,0,2.1,f+.24,2.2,3.6,'door');for(const s of[-1,1]){q(METAL,s*1.5,2.5,f+.22,.62,4.6,.24,GOLD);for(let i=0;i<4;i++)decal(q,s*1.5,1+i*1.05,f+.36,.52,1,'goddess')}decal(q,0,4.7,f+.5,4,2.6,'torana',{rx:.14});q(GTINY,0,6,f+.5,.42,.5,.3,GOLD);for(let i=0;i<3;i++)q(STONE,0,.1+i*.16,f+1.3-i*.36,4.8-i*.6,.2,1,i%2?STN:STN2);lampAt(q,-2.2,2.6,f+.6,.3);lampAt(q,2.2,2.6,f+.6,.3);G.gate=q}
   yield;// ---- behind the gate: Mul Chowk of the goddess Taleju, and the royal bath with the snake on its pole
@@ -82,7 +82,7 @@ PLACES.add('bhaktapur',function*(T){
 
   yield;// ==================== Taumadhi Square
   // ---- Nyatapola, 1702: five steps, five roofs, the highest temple in Nepal. The sizes and heights are the real ones
-  {const r=S.nyat.r,q=F(r),R=[24.3/21.5,21.7/19,18.1/16.1,15.4/13.5];let y=0;[[21.5,24.3,2],[21.5,24.3,3.6],[19,21.7,4.8],[16.1,18.1,5.6],[13.5,15.4,6]].forEach(([a,b,h],i)=>{const g=i?a:21.7,k=i?b:24.6;q(i===4?STONE:BRICK,0,(y+h)/2,0,g,h-y+.02,k,i%2?'#a8573a':'#b0603f');q(STONE,0,h-.06,0,g+.12,.14,k+.12,'#b7ab97');y=h});
+  {const r=S.nyat.r,q=F(r),R=[24.3/21.5,21.7/19,18.1/16.1,15.4/13.5];let y=0;w.steps.push([q,[[21.7,24.6,2],[21.5,24.3,3.6],[19,21.7,4.8],[16.1,18.1,5.6],[13.5,15.4,6]]]);[[21.5,24.3,2],[21.5,24.3,3.6],[19,21.7,4.8],[16.1,18.1,5.6],[13.5,15.4,6]].forEach(([a,b,h],i)=>{const g=i?a:21.7,k=i?b:24.6;q(i===4?STONE:BRICK,0,(y+h)/2,0,g,h-y+.02,k,i%2?'#a8573a':'#b0603f');q(STONE,0,h-.06,0,g+.12,.14,k+.12,'#b7ab97');y=h});
     ramp(r,(u,f)=>{let z=0;for(const[a,b,h,h0]of[[21.5,24.3,3.6,0],[19,21.7,4.8,3.6],[16.1,18.1,5.6,4.8],[13.5,15.4,6,5.6]]){const d=max(abs(u)-a/2,abs(f)-b/2);z=max(z,d>.45?0:d>0?mix(h,h0,d/.45):h)}return z});
     const B=6;q(BRICK,0,B+3,0,6.5,6,7.9,RED);each(q,(Q,sd)=>{const f=Q.B===q.B?3.95:3.25;decal(Q,0,B+1.6,f+.05,1.9,3,'door');decal(Q,0,B+3.5,f+.2,3.2,1.9,'torana',{rx:.2});for(const s of[-1,1])decal(Q,s*2.2,B+1.9,f+.04,1.4,1.6,'win');for(const s of[-1,0,1])decal(Q,s*2,B+4.9,f+.04,1.4,1.3,'win')});
     // twenty carved posts

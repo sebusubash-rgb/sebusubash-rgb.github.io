@@ -296,3 +296,10 @@ body:not(.flat) :is(#words,#load,#air,#stage .card){margin-bottom:calc(100lvh - 
 #walk .minimap{position:absolute;left:12px;top:72px;width:132px;height:132px;pointer-events:none;opacity:.94;filter:drop-shadow(0 3px 10px #0005)}#walk .minimap[hidden]{display:none}#walk .minimap canvas{display:block;width:100%;height:100%}
 #walk .steps.street{top:76px;font-size:19px;padding:4px 14px;background:#18202ab8}#walk:has(#who) .minimap{visibility:hidden}
 @media(max-width:700px){#walk .minimap{width:104px;height:104px;left:8px;top:128px}#walk .steps.street{top:64px;font-size:17px}}
+
+/* festivals */
+#walk .fest{position:absolute;right:max(10px,2vw);top:76px}#walk .fest[hidden]{display:none}#walk:has(#who) .fest,#walk.driving .fest{visibility:hidden}
+#who.feasts button[aria-current]{border-color:#e8b53a}#who.feasts .stay{text-decoration:none;font:500 17px/1.35 Mukta,sans-serif;border:3px solid #fffaf3aa;border-radius:6px}
+.feasts:is(nav){display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.feasts:is(nav) a{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);text-decoration:none}.feasts:is(nav) a:hover{border-color:var(--red)}.feasts:is(nav) b{font:600 26px/1.1 Khand,sans-serif}.feasts:is(nav) span{color:var(--soft)}
+.feastlist{display:grid;gap:44px}.feastlist .row{align-items:baseline}.feastlist .dates{margin:0;font-weight:600}.feastlist .facts{display:grid;grid-template-columns:3fr 2fr;gap:8px 36px;margin:14px 0 18px}.feastlist ul+h4{margin-top:12px}.feastlist h4{margin:0 0 4px;font:600 21px/1.2 Khand,sans-serif}.feastlist ul{margin:0;padding-left:20px}.feastlist li{margin:0 0 6px;line-height:1.5}
+@media(max-width:700px){#walk .fest{top:128px;right:8px}.feastlist .facts{grid-template-columns:1fr}}
