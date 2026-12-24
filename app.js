@@ -246,6 +246,7 @@ async function start(){
   let slow=0,count=0,calm=still;
   function pace(ms){if(ms>250)return;slow+=ms;if(++count<(t<LENGTH?20:30))return;const avg=slow/count;slow=count=0;if(avg>24&&LOOK.slower())size();else if(avg>24&&scale>.5){scale=Math.max(.5,scale*.78);size();try{sessionStorage.setItem('sharp',scale)}catch{}}else if(avg>60&&t>=LENGTH)calm=true}
   function loop(now){
+    if(window.RESTING){raf=0;last=0;setTimeout(wake,30);return} // a 3D place is being built: leave it the whole computer
     raf=0;const ms=last?now-last:16;last=now;pace(ms);const dt=Math.min(ms,90)/1000;
     if(audio&&!audio.off&&!indoors()){const y=Y.land.folk.you,[fx,fp]=Y.land.fire,b=scrollFor(CAMP);guitar(clock,takeover?y?Math.exp(-Math.hypot(y.x-fx,y.p-fp)/5):0:ease(scroll,b-.09,b-.01)*(1-ease(scroll,b+.03,b+.055)))}
     if(takeover){clock+=dt;t=LENGTH;takeover(dt);wake();return}
