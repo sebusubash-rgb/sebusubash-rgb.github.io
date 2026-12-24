@@ -3,28 +3,8 @@
 PLACES.add('patan',function*(T){
   const{place,V,lin,mix,clamp,noise,rr,pick,box,cyl,cone,ball,mat4,stuff,bake,GOLD,weak,TAU,sin,cos,abs,min,max,PI,hypot,atan2,landing,W,flock,tree,elephant,stoneLion}=T,D=PATAN,S=D.s,K=1/1.7;
   const w=place('patan','Patan Durbar Square');w.ceiling=40;w.follow=true;w.fade=.34;w.sight=420;w.box=[-66,36,-60,68];
-  const kit=yield*DURBAR(T,w,{S,K,grid:[-78,-68,520,490],mid:[-15,0],hole:[-54,49,-68,64],heart:[-4,-2]}),{as,N,BRICK,WOOD,STONE,PLAS,CLOTH,PILLAR,SPILLAR,METAL,GCYL,GBALL,GTINY,GCONE,PETAL,WD,WD2,RED,RED2,TILE,STN,STN2,PAINTS,frame,LIT,beam,decal,glow,decals,solidP,rectP,topAt,stepsAt,ramp,roof,struts,walls,each,F,gajur,ribbon,stairs,lion,pagoda,doors,house,ringRoof,wingWalls,wing,city}=kit;
-  const m2=(x,y)=>[x*K,y*K],SBALL=as(ball,N.stone),SCONE=as(cone,N.stone),SCYL=as(cyl,N.stone),G={},GOLD2='#b98222',GREY='#a89c90',GREY2='#978c80',PALE='#b9b0a2';
-  const eight=(a,b,kind)=>as(new THREE.CylinderGeometry(a/2,b/2,1,8),kind),OSTONE=eight(1,1,N.stone),OBRICK=eight(1,1,N.brick),OWOOD=eight(1,1,N.wood);
-  const lampAt=(q,u,v,f,s)=>{const[x,p]=q.at(u,f);w.lamp(x,v*K,p,s)};
-  // a point on the map, seen from a building: u to its right, f out of its front
-  const loc=(q,x,y)=>{const X=x-q.c0[0],P=y-q.c0[1];return[X*q.c+P*q.s,X*q.s-P*q.c]};
-  // a block of a building that nobody can walk through, in the building's own directions
-  const block=(q,u0,u1,f0,f1,top,grow=.18)=>solidP(rectP(q,u1-u0,f1-f0,(u0+u1)/2,(f0+f1)/2),top,grow);
-  const ringBlock=(r,ri,H)=>{const q=F(r),[a,b]=loc(q,ri[0],ri[1]),L=q.L/2,B=q.B/2,l=ri[2]/2,k=ri[3]/2;block(q,-L,a-l,-B,B,H);block(q,a+l,L,-B,B,H);block(q,-L,L,-B,b-k,H);block(q,-L,L,b+k,B,H)};
-  // steps on all four sides, and people can climb them
-  const base=(r,list,o={})=>{const q=F(r),E=r[3]/r[2];let y=0;list.forEach(([s,h],i)=>{const br=o.brick&&i<list.length-1;q(br?BRICK:STONE,0,(y+h)/2,0,s,h-y+.02,s*E,br?(i%2?'#a8573a':'#b0603f'):i%2?STN2:STN);q(STONE,0,h-.05,0,s+.1,.12,s*E+.1,'#b7ab97');y=h});ramp(r,(u,f)=>{const a=max(abs(u),abs(f)/E);let z=0;list.forEach(([s,h],i)=>{const h0=i?list[i-1][1]:0,e=s/2;z=max(z,a>e+.45?0:a>e?mix(h,h0,(a-e)/.45):h)});return z});return q};
-  // a stair on one side. The feet stand on the drawn steps
-  const flight=(e,W_,f0,f1,h,n,cheeks)=>{stairs(e,W_,f0,f1,h,n,cheeks);ramp([...e.c0,f0*2,f0*2,e.a],(u,f)=>abs(u)<W_/2&&f<f0&&f>f1?h*min(1,(Math.floor((f0-f)/(f0-f1)*n)+1)/n):0)};
-  // a row of carved posts around a temple, with the beam on top
-  const posts=(q,n,e,y,h,k=WD2,t=.26)=>{const wood=k===WD2,g=wood?PILLAR:SPILLAR,b=wood?WOOD:STONE,kk=wood?WD:STN2;each(q,Q=>{for(let i=0;i<n;i++){const u=(i/(n-1)*2-1)*e;if(i<n-1){Q(g,u,y+h/2,e,t,h,t,k);Q(b,u,y+.18,e,t*1.5,.36,t*1.5,kk);Q(b,u,y+h-.14,e,t*3.4,.2,t*1.2,kk);w.round(...Q.at(u,e),t*.4,(y+h)*K)}}Q(b,0,y+h+.1,e,e*2+.3,.28,.36,kk)})};
-  // a small open stone pavilion with a golden point
-  const chhatri=(q,u,y,f,s,k)=>{for(const a of[-1,1])for(const b of[-1,1])q(SPILLAR,u+a*.36*s,y+.6*s,f+b*.36*s,.13*s,1.2*s,.13*s,k);q(STONE,u,y+.04*s,f,s,.1*s,s,k);q(STONE,u,y+1.25*s,f,1.16*s,.13*s,1.16*s,PALE);for(let i=0;i<3;i++)q(STONE,u,y+(1.42+i*.22)*s,f,(.86-i*.2)*s,.24*s,(.86-i*.2)*s,i%2?k:PALE);q(SBALL,u,y+2.08*s,f,.42*s,.26*s,.42*s,k);q(GTINY,u,y+2.24*s,f,.24*s,.2*s,.24*s,GOLD);q(GCONE,u,y+2.5*s,f,.18*s,.46*s,.18*s,GOLD)};
-  // a stone tower that leans inwards towards the top
-  const shikhara=(q,y,h,s,k,k2,n=weak?9:16)=>{for(let i=0;i<n;i++){const t=i/n,z=s*(1-Math.pow(t,2.2)*.74),v=y+(t+.5/n)*h;for(const[a,b]of[[1,.56],[.56,1],[.8,.8]])q(STONE,0,v,0,z*a,h/n+.03,z*b,i%2?k:k2)}q(SCYL,0,y+h+.14,0,s*.42,.3,s*.42,k2)};
-  // still water that moves a little
-  const WM=new THREE.MeshLambertMaterial({color:0x2f5a58,transparent:true,opacity:.86});w.ticks.push(t=>WM.color.setRGB(.12+.02*sin(t*.9),.24+.02*sin(t*1.3),.24).multiplyScalar(1-.6*W.stars));
-  const water=(q,g,v,f,a,b)=>{const m=new THREE.Mesh(g,WM),h=new THREE.Group,[x,p]=q.at(0,f);m.rotation.x=-PI/2;m.scale.set(a*K,b*K,1);h.add(m);h.position.set(x,v*K,-p);h.rotation.y=q.a;w.scene.add(h)};
+  const kit=yield*DURBAR(T,w,{S,K,grid:[-78,-68,520,490],mid:[-15,0],hole:[-54,49,-68,64],heart:[-4,-2]}),{as,N,BRICK,WOOD,STONE,PLAS,CLOTH,PILLAR,SPILLAR,METAL,GCYL,GBALL,GTINY,GCONE,PETAL,WD,WD2,RED,RED2,TILE,STN,STN2,PAINTS,frame,LIT,beam,decal,glow,decals,solidP,rectP,topAt,stepsAt,ramp,roof,struts,walls,each,F,gajur,ribbon,stairs,lion,pagoda,doors,house,ringRoof,wingWalls,wing,city,SBALL,SCONE,SCYL,GOLD2,GREY,GREY2,PALE,eight,OSTONE,OBRICK,OWOOD,lampAt,loc,block,ringBlock,base,flight,posts,chhatri,shikhara,WM,water,windows,eaves}=kit;
+  const m2=(x,y)=>[x*K,y*K],G={};
 
   yield;// ==================== the ground: red brick on edge, grey stone along the lane, two holes for the sunken baths
   const HR=S.hiti.r,HQ=F(HR),PIT=2.5,TU=S.sunin.r,TQ=F(TU),OA=1.75,OB=2.25;
@@ -96,9 +76,6 @@ PLACES.add('patan',function*(T){
   yield;for(const k of['mandn','mands']){const r=S[k].r,q=F(r),t=r[3]-r[2],l=2.1,b=2.1+t/2;q(STONE,0,.15,0,6,.3,6+t,STN2);q(WOOD,0,.62,0,4.4,.14,4.4+t,'#7a5232');for(const a of[-1,1])for(const f of[-1,-.33,.33,1]){q(PILLAR,a*l,2.1,f*b,.22,3.6,.22,WD2);q(WOOD,a*l,3.65,f*b,.3,.2,.8,WD);w.round(...q.at(a*l,f*b),.12,3)}for(const s of[-1,1]){q(WOOD,s*l,3.86,0,.28,.26,b*2+.3,WD);q(WOOD,0,3.86,s*b,l*2+.3,.26,.28,WD);q(WOOD,s*l,1.05,0,.1,.12,b*2,WD2)}roof(q,4,7.1,7.1+t,2.1,1.6,1.6+t,TILE,{big:true});gajur(q,6.1,.5);ramp(r,(u,f)=>.69*clamp((2.75-abs(u))/.5)*clamp((2.75+t/2-abs(f))/.5))}
 
   yield;// ==================== the palace, along the whole east side
-  // rows of carved windows. s: 1 the outside of a block, -1 the walls around its yard
-  const windows=(R,sd,s,rows,skip=()=>false,d=3)=>{const q=F(R,sd),f=q.B/2+s*.05,m=max(1,Math.round(q.L/d));for(const v of rows){q(WOOD,0,v+1.55,f,q.L,.24,.24,WD);for(let i=0;i<m;i++){const u=(i-(m-1)/2)*q.L/m;if(skip(u,v))continue;decal(q,u,v,f+s*.02,2,1.9,'win',s>0?{}:{ry:PI});if((i*5+v*3|0)%5===0)glow(q,u,v,f+s*.06,.9,.9)}}return q};
-  const eaves=(q,y,f,n,h,l=q.L)=>{for(let i=0;i<n;i++)decal(q,((i+.5)/n-.5)*l*.96,y,f,.36,h,'strut'+i%4,{rx:.52})};
   // ---- Keshav Narayan Chowk, 1734: the museum today, behind the golden gate
   {const r=S.kesh.r,ri=S.keshin.r,H=10.8,R3=[1.7,5.1,8.5];wingWalls(r,ri,H);ringRoof(r,ri,H,2.9);ringBlock(r,ri,H+2);for(const sd of[0,1,2])windows(r,sd,1,R3);const q=windows(r,3,1,R3,(u,v)=>abs(u)<(v<2?4.6:4.4)),f=q.B/2;for(let sd=0;sd<4;sd++)windows(ri,sd,-1,R3,(u,v)=>v<2&&sd===3&&abs(u)<1.4);
     yield;// the golden gate, a golden window above it, two pale ones beside it
