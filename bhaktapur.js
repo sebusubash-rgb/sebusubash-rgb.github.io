@@ -23,10 +23,10 @@ PLACES.add('bhaktapur',function*(T){
 
   yield;// ==================== the ground: red brick laid like fish bones, with stone along the middle of the lane
   const redC=lin('#a85c44'),dustC=lin('#9a7f70'),greyC=lin('#8f8a84'),grassC=lin('#66803f');
-  yield*landing(w,-245,220,-225,235,60,60,()=>0,(x,p)=>{const X=x/K,P=p/K,n=noise(x*.13,p*.13),g=P>60&&P<108&&X>-78&&X<6&&near(X,P)>22&&hypot(X+48,P-82)>13;return(g?grassC:near(X,P)<2.2?greyC:redC).clone().lerp(dustC,n*.5).multiplyScalar(.86+.24*noise(x*.6,p*.6))},'vec2 bq=vec2(wp.x*.72+wp.z*.7,wp.z*.72-wp.x*.7)*2.2;float bz=mod(floor(bq.x)+floor(bq.y),2.);vec2 br=bz<.5?bq:bq.yx;br*=vec2(1.,2.);vec2 bf=fract(br);vec2 bw=fwidth(bq)*2.2;float bm=smoothstep(.0,.05+bw.x,min(bf.x,1.-bf.x))*smoothstep(.0,.07+bw.y,min(bf.y,1.-bf.y));float bk=.62+.38*bm;bk*=.8+.4*h2(floor(br)+bz*37.);diffuseColor.rgb*=mix(bk,.92,smoothstep(8.,28.,dep));hgt=(bm*.016+G(wp.xz*.8).r*.03)*(1.-smoothstep(8.,22.,dep));diffuseColor.rgb*=.66+.4*G(wp.xz*.045).r+.28*G(wp.xz*.5).r;ro=.84;');
+  const J=T.edge('bhaktapur'),In=(x,p)=>!J||(x>J[0]&&x<J[1]&&p>J[2]&&p<J[3]);yield*landing(w,...(J?[J[0]-1,J[1]+1,J[2]-1,J[3]+1,22,20]:[-245,220,-225,235,60,60]),()=>0,(x,p)=>{const X=x/K,P=p/K,n=noise(x*.13,p*.13),g=P>60&&P<108&&X>-78&&X<6&&near(X,P)>22&&hypot(X+48,P-82)>13;return(g?grassC:near(X,P)<2.2?greyC:redC).clone().lerp(dustC,n*.5).multiplyScalar(.86+.24*noise(x*.6,p*.6))},'vec2 bq=vec2(wp.x*.72+wp.z*.7,wp.z*.72-wp.x*.7)*2.2;float bz=mod(floor(bq.x)+floor(bq.y),2.);vec2 br=bz<.5?bq:bq.yx;br*=vec2(1.,2.);vec2 bf=fract(br);vec2 bw=fwidth(bq)*2.2;float bm=smoothstep(.0,.05+bw.x,min(bf.x,1.-bf.x))*smoothstep(.0,.07+bw.y,min(bf.y,1.-bf.y));float bk=.62+.38*bm;bk*=.8+.4*h2(floor(br)+bz*37.);diffuseColor.rgb*=mix(bk,.92,smoothstep(8.,28.,dep));hgt=(bm*.016+G(wp.xz*.8).r*.03)*(1.-smoothstep(8.,22.,dep));diffuseColor.rgb*=.66+.4*G(wp.xz*.045).r+.28*G(wp.xz*.5).r;ro=.84;');
 
   yield;// ==================== the houses all around, on their real footprints. Far away ones are simpler
-  let hc=0;for(const[f,r,d,...c]of D.h){const p=[];for(let i=0;i<c.length;i+=2)p.push([c[i]/10,c[i+1]/10]);const[mx,my]=p.reduce((a,b)=>[a[0]+b[0]/p.length,a[1]+b[1]/p.length],[0,0]);const b=min(hypot(mx+6.8,my-95),hypot(mx+48,my-82));house(p,f,r,{far:min(d<62?d+22:155,b<48?b+40:155),quiet:my>58&&mx>-90&&mx<8});if(++hc%6===0)yield}
+  let hc=0;for(const[f,r,d,...c]of D.h){const p=[];for(let i=0;i<c.length;i+=2)p.push([c[i]/10,c[i+1]/10]);const[mx,my]=p.reduce((a,b)=>[a[0]+b[0]/p.length,a[1]+b[1]/p.length],[0,0]);if(!In(mx*K,my*K))continue;const b=min(hypot(mx+6.8,my-95),hypot(mx+48,my-82));house(p,f,r,{far:min(d<62?d+22:155,b<48?b+40:155),quiet:my>58&&mx>-90&&mx<8});if(++hc%6===0)yield}
   // the long arcade by the big lions, and the row across from the palace
   for(const p of[[[-9.5,23.9],[38.4,9.7],[39.8,14],[-8.3,27.8]],[[38.8,10.2],[43.4,8.9],[47.9,32.6],[42.7,34.3]],[[-76,16.2],[-40,11.3],[-39.4,14.7],[-75.6,19.5]]])house(p,2,1,{old:true,far:20});
 
@@ -113,7 +113,7 @@ PLACES.add('bhaktapur',function*(T){
   {const q=F([50.5,-59.5,1,1,-.35],3);q(WOOD,0,.5,0,2.4,1,.9,'#7a5232');decal(q,0,.52,.47,2.2,.9,'curd');for(let i=0;i<(weak?8:14);i++){const u=((i%7)-3)*.32,f=i>6?.2:-.18;q(as(cyl,N.plaster),u,1.08,f,.27,.15,.27,'#a5522f');q(as(cyl,N.plaster),u,1.16,f,.22,.02,.22,'#fbf0d4')}q(CLOTH,0,2.4,0,2.8,.05,1.9,'#c93a2e',{rx:.1});for(const s of[-1,1])q(PILLAR,s*1.25,1.2,-.6,.07,2.4,.07,WD);decal(q,0,2.15,.98,2.2,.34,'q0');w.round(...q.at(0,0),.8,1);w.person(...q.at(.2,-1.1),q.a+PI,{coat:'#8f2a4a',hair:true});G.curd=q}yield;
   {const q=F([-57,22.2,1,1,-.13],2);q(WOOD,0,.95,0,3.2,1.9,.16,WD2);decal(q,0,1,.1,1.4,1.4,'shop2');decal(q,1.45,1,.1,1.3,1.4,'shop3');decal(q,-1.4,1,.1,1.3,1.4,'pots');decal(q,0,1.95,.12,2.4,.36,'q3');w.round(...q.at(0,0),.7,1);w.person(...q.at(2.2,.3),q.a+PI,{coat:'#3d7a52'});G.wood=q}
   flock(w,...m2(-52,32),weak?26:60,'#8f98a5');const line=(a,b,h1,h2,d,n)=>w.string([a[0]*K,h1*K,a[1]*K],[b[0]*K,h2*K,b[1]*K],d*K,weak?n>>1:n,.3);line([57,-24],[49,-40],8,9,1.4,20);line([-98,28],[-104,49],7,8,1.4,20);
-  city();
+  if(!J)city();
 
   yield;// ==================== walking
   w.floor=stepsAt;w.tall=6.5;w.inside=(x,p)=>x>-81&&x<56&&p>-53&&p<59&&topAt(x,p)<=stepsAt(x,p)+.05;const hit=w.hit;w.hit=(x,y,p)=>{const t=topAt(x,p);return t>0&&y<t||hit(x,y,p)};w.tops=topAt;

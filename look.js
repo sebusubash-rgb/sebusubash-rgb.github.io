@@ -142,6 +142,8 @@ const LOOK=(()=>{
     for(const ids of list.values()){const a=new Float32Array(ids.length*16),c=m.instanceColor?new Float32Array(ids.length*3):null,b=new THREE.Box3;ids.forEach((i,j)=>{for(let q=0;q<16;q++)a[j*16+q]=m.instanceMatrix.array[i*16+q];if(c)for(let q=0;q<3;q++)c[j*3+q]=m.instanceColor.array[i*3+q];const o=i*16,e=m.instanceMatrix.array,s=max(Math.hypot(e[o],e[o+1],e[o+2]),Math.hypot(e[o+4],e[o+5],e[o+6]),Math.hypot(e[o+8],e[o+9],e[o+10]))*reach;wv.set(e[o+12],e[o+13],e[o+14]);b.expandByPoint(wv.clone().addScalar(s));b.expandByPoint(wv.clone().addScalar(-s))});
       const sph=b.getBoundingSphere(new THREE.Sphere),im=new THREE.InstancedBufferAttribute(a,16),ic=c&&new THREE.InstancedBufferAttribute(c,3),make=g=>{const q=new THREE.InstancedMesh(shape(g,sph),m.material,0);q.count=ids.length;q.instanceMatrix=im;q.instanceColor=ic;q.castShadow=m.castShadow;q.receiveShadow=m.receiveShadow;return q},near=make(m.geometry),low=far&&make(far);if(low)low.visible=false;out.push(near,...(low?[low]:[]));pieces.push({near,low,at,order,c:sph.center,r:sph.radius,scene:null})}
     return out}
+  // a place that is taken down
+  const forget=scene=>{for(let i=pieces.length;i--;){let o=pieces[i].near;while(o.parent)o=o.parent;if(o===scene)pieces.splice(i,1)}};
   // called before each picture: choose the simple or the detailed shape, and draw the near pieces first
   function lod(scene,cam){for(const q of pieces){if(!q.scene){let o=q.near;while(o.parent)o=o.parent;q.scene=o}if(q.scene!==scene)continue;const d=max(0,cam.position.distanceTo(q.c)-q.r);if(q.low){const f=q.low.visible?d>q.at-2:d>q.at;q.low.visible=f;q.near.visible=!f;q.low.renderOrder=q.order+d*.004}q.near.renderOrder=q.order+d*.004}}
   // one big ground, cut into strips along its rows
@@ -195,4 +197,4 @@ const LOOK=(()=>{
 
   function light(k,dir){const sq=a=>a.map(x=>x*x);U.envS.value.fromArray(sq(k.vHaze)).lerp(ax.fromArray(sq(k.vSky)),.4);U.envG.value.fromArray(sq(k.vGround)).multiplyScalar(.5+.3*k.vSunI);if(dir)U.sunD.value.copy(dir);U.sunK.value.fromArray(k.vSun).multiplyScalar(k.vSunI);T.night.value=k.stars;
     const n=k.stars;CU.lit.value.fromArray(k.vSun).lerp(ax.set(1,1,1),.55).multiplyScalar(1-.66*n);CU.sha.value.fromArray(k.vHaze).multiply(ax.set(.80,.85,.94));CU.glow.value=1-.8*n}
-  return{split,lod,strips,crown:n=>{const g=crown(n,1);return g},Plain,rich,weak,U,K,tag,hint:tint,kind,leafy,pine,dress,WATER,grass,SWAY,sky,begin,end,slower,light,get level(){return level},set level(v){level=v}}})();
+  return{split,forget,lod,strips,crown:n=>{const g=crown(n,1);return g},Plain,rich,weak,U,K,tag,hint:tint,kind,leafy,pine,dress,WATER,grass,SWAY,sky,begin,end,slower,light,get level(){return level},set level(v){level=v}}})();

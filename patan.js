@@ -11,10 +11,10 @@ PLACES.add('patan',function*(T){
   const local=q=>{const[x,p]=q.at(0,0);return`vec2 e=vec2(wp.x-(${x.toFixed(3)}),-wp.z-(${p.toFixed(3)}));vec2 z=vec2(e.x*(${q.c.toFixed(4)})+e.y*(${q.s.toFixed(4)}),e.x*(${q.s.toFixed(4)})-e.y*(${q.c.toFixed(4)}));`};
   const holes=`{${local(HQ)}if(abs(z.x)<${(HR[2]/2*K).toFixed(3)}&&abs(z.y)<${(HR[3]/2*K).toFixed(3)})discard;}{${local(TQ)}if(length(z/vec2(${(OA*K).toFixed(3)},${(OB*K).toFixed(3)}))<1.)discard;}`;
   const redC=lin('#a5604a'),dustC=lin('#9a7f70'),greyC=lin('#8f8a84'),grassC=lin('#5f7f3a');
-  yield*landing(w,-235,220,-225,225,60,60,()=>0,(x,p)=>{const X=x/K,P=p/K,n=noise(x*.13,p*.13),lane=X-(-23+(P+50)*.262),garden=X>26&&X<72&&P>-100&&P<6||P<-58&&P>-100&&X>10&&X<56;return(garden?grassC:abs(lane)<9||P<-66?greyC:redC).clone().lerp(dustC,n*.5).multiplyScalar(.86+.24*noise(x*.6,p*.6))},holes+'vec2 bq=vec2(wp.x*.968+wp.z*.25,wp.z*.968-wp.x*.25)*vec2(2.3,3.9);bq.x+=.5*mod(floor(bq.y),2.);vec2 bf=fract(bq);vec2 bw=fwidth(bq)*1.3;float bm=smoothstep(.0,.035+bw.x,min(bf.x,1.-bf.x))*smoothstep(.0,.05+bw.y,min(bf.y,1.-bf.y));float bk=.62+.38*bm;bk*=.8+.4*h2(floor(bq));diffuseColor.rgb*=mix(bk,.92,smoothstep(10.,34.,dep));hgt=(bm*.018+G(wp.xz*.8).r*.03)*(1.-smoothstep(9.,24.,dep));diffuseColor.rgb*=.66+.4*G(wp.xz*.045).r+.28*G(wp.xz*.5).r;ro=.84;');
+  const J=T.edge('patan'),In=(x,p)=>!J||(x>J[0]&&x<J[1]&&p>J[2]&&p<J[3]);yield*landing(w,...(J?[J[0]-1,J[1]+1,J[2]-1,J[3]+1,22,20]:[-235,220,-225,225,60,60]),()=>0,(x,p)=>{const X=x/K,P=p/K,n=noise(x*.13,p*.13),lane=X-(-23+(P+50)*.262),garden=X>26&&X<72&&P>-100&&P<6||P<-58&&P>-100&&X>10&&X<56;return(garden?grassC:abs(lane)<9||P<-66?greyC:redC).clone().lerp(dustC,n*.5).multiplyScalar(.86+.24*noise(x*.6,p*.6))},holes+'vec2 bq=vec2(wp.x*.968+wp.z*.25,wp.z*.968-wp.x*.25)*vec2(2.3,3.9);bq.x+=.5*mod(floor(bq.y),2.);vec2 bf=fract(bq);vec2 bw=fwidth(bq)*1.3;float bm=smoothstep(.0,.035+bw.x,min(bf.x,1.-bf.x))*smoothstep(.0,.05+bw.y,min(bf.y,1.-bf.y));float bk=.62+.38*bm;bk*=.8+.4*h2(floor(bq));diffuseColor.rgb*=mix(bk,.92,smoothstep(10.,34.,dep));hgt=(bm*.018+G(wp.xz*.8).r*.03)*(1.-smoothstep(9.,24.,dep));diffuseColor.rgb*=.66+.4*G(wp.xz*.045).r+.28*G(wp.xz*.5).r;ro=.84;');
 
   yield;// ==================== the houses all around, on their real footprints
-  let hc=0;for(const[f,r,...c]of D.h){const p=[];for(let i=0;i<c.length;i+=2)p.push([c[i]/10,c[i+1]/10]);const[mx,my]=p.reduce((a,b)=>[a[0]+b[0]/p.length,a[1]+b[1]/p.length],[0,0]);house(p,f,r,{quiet:mx>-5&&mx<64&&my<-48&&my>-118});if(++hc%6===0)yield}
+  let hc=0;for(const[f,r,...c]of D.h){const p=[];for(let i=0;i<c.length;i+=2)p.push([c[i]/10,c[i+1]/10]);const[mx,my]=p.reduce((a,b)=>[a[0]+b[0]/p.length,a[1]+b[1]/p.length],[0,0]);if(!In(mx*K,my*K))continue;house(p,f,r,{quiet:mx>-5&&mx<64&&my<-48&&my>-118});if(++hc%6===0)yield}
 
   yield;// ==================== the temples, from north to south
   // ---- Bhimsen, 1680: the god of traders. Three roofs, golden windows, a lion on a pillar
@@ -135,7 +135,7 @@ PLACES.add('patan',function*(T){
   yield;// marigolds in front of Krishna Mandir
   {const q=F([-15.6,25.4,1,1,-.25],3);q(WOOD,0,.42,0,1.9,.1,1,'#7a5232');for(let k=0;k<3;k++)for(let i=0;i<(weak?10:22);i++)q(PETAL,(k-1)*.6+cos(i)*.22*(i%5)/4,.52+.07*(i%3),sin(i)*.3*(i%5)/4,.17,.14,.17,['#f08a1d','#f6c12c','#e2384d'][k]);q(CLOTH,0,2.3,-.2,2.4,.05,1.9,'#e8b53a',{rx:.12});for(const s of[-1,1])q(PILLAR,s*1.05,1.2,-.7,.07,2.3,.07,WD);w.round(...q.at(0,0),.6,1);w.person(...q.at(.2,-1.1),q.a+PI,{coat:'#c93a2e',legs:'#c93a2e',hair:true});G.flower=q}
   flock(w,...m2(-17.5,8),weak?26:60,'#8f98a5');const line=(a,b,h1,h2,d,n)=>w.string([a[0]*K,h1*K,a[1]*K],[b[0]*K,h2*K,b[1]*K],d*K,weak?n>>1:n,.3);line([-29,16],[-42,27],8,9,1.4,20);line([-60,-17],[-50,1],9,8,1.6,24);
-  city();
+  if(!J)city();
 
   yield;// ==================== walking
   const pit=(x,p)=>{const[u,f]=loc(HQ,x/K,p/K),e=HR[2]/2+u;if(e<0||u>HR[2]/2||abs(f)>HR[3]/2)return;return K*(abs(f)<1.9&&e<4.6?-PIT*min(1,(Math.floor(e/4.6*(weak?7:11))+1)/(weak?7:11)):-PIT)};

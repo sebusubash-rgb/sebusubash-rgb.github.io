@@ -20,13 +20,15 @@ const FACTS=[[2080,'The river','Glacier water. Turn the sound on to hear it.'],[
 // ---------- the sky: three moods, blended by the visitor's clock
 const SKIES={
  pre:{sky:['#0d1a2e','#1f3653','#4a5f7c','#6d7a90'],sunC:[1.75,.5,.27],skyC:[.085,.13,.23],hz1:[.36,.43,.54],hz2:[.36,.43,.54],mist:[.38,.45,.56],warm:0,vHaze:[.38,.45,.56],vSun:[1,.6,.45],vSunI:.4,vSky:[.5,.6,.85],vGround:[.2,.24,.25],vSkyI:.5,vUp:.5,vWater:[.5,.6,.75],glow:.6,stars:.5,sunE:.17},
+ // the first hour: cool blue above, pale gold low down. In the streets of Kathmandu the fog lies until it burns off
+ dawn:{sky:['#33587f','#6e93b3','#b9c6cf','#ecd9c4'],sunC:[1.9,1.35,.9],skyC:[.27,.36,.5],hz1:[.74,.79,.84],hz2:[.90,.84,.78],mist:[.88,.87,.86],warm:.7,vHaze:[.86,.84,.81],vSun:[1,.82,.62],vSunI:1.1,vSky:[.72,.8,.96],vGround:[.4,.37,.32],vSkyI:.72,vUp:.42,vWater:[.92,.93,.93],glow:.2,stars:0,sunE:.16},
  day:{sky:['#1d5fa6','#4e92cf','#9cc8e6','#dcebf2'],sunC:[1.95,1.82,1.62],skyC:[.27,.37,.52],hz1:[.70,.81,.90],hz2:[.80,.87,.92],mist:[.86,.91,.94],warm:.5,vHaze:[.80,.88,.93],vSun:[1,.96,.87],vSunI:1.25,vSky:[.74,.86,1],vGround:[.42,.45,.30],vSkyI:.72,vUp:1.05,vWater:[1,1,1],glow:0,stars:0,sunE:.42},
  gold:{sky:['#1f4a7a','#4c7dab','#a9bdcb','#f3c6a6'],sunC:[2,1.2,.68],skyC:[.25,.35,.52],hz1:[.72,.76,.80],hz2:[.95,.80,.70],mist:[.90,.85,.81],warm:1,vHaze:[.90,.81,.74],vSun:[1,.72,.44],vSunI:1.45,vSky:[.66,.72,.95],vGround:[.42,.34,.26],vSkyI:.62,vUp:.55,vWater:[.95,.88,.84],glow:.5,stars:0,sunE:.17},
  night:{sky:['#050a16','#0b1630','#1a2c4d','#33486b'],sunC:[.30,.40,.62],skyC:[.045,.07,.135],hz1:[.12,.18,.29],hz2:[.14,.19,.30],mist:[.13,.19,.29],warm:0,vHaze:[.12,.175,.27],vSun:[.55,.70,1],vSunI:.42,vSky:[.35,.48,.85],vGround:[.10,.13,.18],vSkyI:.42,vUp:.95,vWater:[.22,.32,.46],glow:1,stars:1,sunE:.40}};
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));for(const k in SKIES)SKIES[k].sky=SKIES[k].sky.map(hex);
 const blend=(a,b,t)=>Array.isArray(a)?a.map((x,i)=>blend(x,b[i],t)):typeof a==='object'?Object.fromEntries(Object.keys(a).map(k=>[k,blend(a[k],b[k],t)])):mix(a,b,t);
 const HOURS=[[0,'night'],[5,'night'],[6.2,'gold'],[7.4,'gold'],[9,'day'],[15.8,'day'],[17,'gold'],[18.4,'gold'],[19.7,'night'],[24,'night']];
-const MODES=['auto','day','gold','night'],LABEL={auto:'Your time',day:'Day',gold:'Golden hour',night:'Night'};
+const MODES=['auto','dawn','day','gold','night'],LABEL={auto:'Your time',dawn:'Morning',day:'Day',gold:'Golden hour',night:'Night'};
 let mode='auto';try{const m=localStorage.getItem('sky');if(MODES.includes(m))mode=m}catch{}
 const clockHour=()=>{const d=new Date;return d.getHours()+d.getMinutes()/60};
 const skyNow=()=>{if(mode!=='auto')return SKIES[mode];const h=clockHour();for(let i=1;i<HOURS.length;i++)if(h<=HOURS[i][0]){const[a,x]=HOURS[i-1],[b,y]=HOURS[i];return blend(SKIES[x],SKIES[y],(h-a)/(b-a))}return SKIES.night};
@@ -51,7 +53,7 @@ function shootStar(){
 }
 let look_=SKIES.pre,scrollNow=0;
 const spot=()=>{ // sun by day, moon by night: low at the ends of its path, high in the middle
-  const h=mode==='auto'?clockHour():{day:12,gold:17.8,night:0}[mode],n=(h+12)%24,d=clamp((h-5.6)/13),m=clamp((n-6.6)/11.6),tall=stage.clientWidth/stage.clientHeight<.8;
+  const h=mode==='auto'?clockHour():{dawn:7,day:12,gold:17.8,night:0}[mode],n=(h+12)%24,d=clamp((h-5.6)/13),m=clamp((n-6.6)/11.6),tall=stage.clientWidth/stage.clientHeight<.8;
   return {sun:[(tall?.5:.512)+(d-.505)*.8,mix(tall?.20:.42,tall?.13:.17,Math.sin(d*Math.PI))],moon:[(tall?.72:.512)+(m-.466)*.5,mix(tall?.20:.40,tall?.14:.17,Math.sin(m*Math.PI))]}};
 function paintSky(k){
   look_=k;const p='var(--peak,30svh)',[a,b,c,d]=k.sky.map(css);
@@ -61,17 +63,19 @@ function paintSky(k){
   $('moon').style.cssText=`transform:translate(${o.moon[0]*W}px,${o.moon[1]*H}px);opacity:${clamp(k.stars*1.6-.6)}`;
 }
 function pageColours(){skyNow().stars>.5?root.dataset.night='':delete root.dataset.night}
-const ICON={day:'<circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/>',gold:'<path d="M7 17a5 5 0 0 1 10 0M2.5 17h2M19.5 17h2M12 7.5V9.500M5.300 10.300l1.400 1.400M18.700 10.300l-1.400 1.400M2.500 21h19"/>',night:'<path d="M20 14.500A8.300 8.300 0 0 1 9.500 4a8.300 8.300 0 1 0 10.500 10.500z"/>',auto:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>'};
+const ICON={dawn:'<path d="M7 13a5 5 0 0 1 10 0M12 3.500V5.500M5.300 6.300l1.400 1.400M18.700 6.300l-1.400 1.400M2.500 13h2M19.500 13h2M4 17h16M7 21h10"/>',day:'<circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/>',gold:'<path d="M7 17a5 5 0 0 1 10 0M2.5 17h2M19.5 17h2M12 7.5V9.500M5.300 10.300l1.400 1.400M18.700 10.300l-1.400 1.400M2.500 21h19"/>',night:'<path d="M20 14.500A8.300 8.300 0 0 1 9.500 4a8.300 8.300 0 1 0 10.500 10.500z"/>',auto:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>'};
 function skyButton(){$('skyBtn').querySelector('svg').innerHTML=ICON[mode];$('skyBtn').querySelector('span').textContent=LABEL[mode];$('skyBtn').setAttribute('aria-label','Sky: '+LABEL[mode]+'. Change it');$('skyBtn').title='Sky: '+LABEL[mode]}
 
 // ---------- sound: real recordings (sounds.js), loaded when somebody turns the sound on. River and birds low down, only wind near the top
 let audio=null;
-const BEDS={river:14,birds:24,wind:12.8,fire:10,night:12,plane:3.8}; // these repeat without a seam after so many seconds
+const BEDS={river:14,birds:24,wind:12.8,fire:10,night:12,plane:3.8,street:6}; // these repeat without a seam after so many seconds
 function sound(on){
   if(on&&!audio){
     const A=new(window.AudioContext||webkitAudioContext)({latencyHint:.06}),out=A.createGain();out.gain.value=0;out.connect(A.destination);audio={A,out,bed:{},buf:{},want:{},mood:null};
     for(const k in BEDS){const g=A.createGain();g.gain.value=0;g.connect(out);audio.bed[k]=g}
-    const s=document.createElement('script');s.src='sounds.js';s.onerror=hiss;s.onload=()=>{for(const k in SOUNDS){const d=Uint8Array.from(atob(SOUNDS[k]),c=>c.charCodeAt(0)).buffer;A.decodeAudioData(d,b=>{audio.buf[k]=b;if(!BEDS[k])return;const q=A.createBufferSource();q.buffer=b;q.loop=true;q.loopStart=.2;q.loopEnd=.2+BEDS[k];q.connect(audio.bed[k]);q.start(0,.2+Math.random()*(BEDS[k]-.5))},()=>{})}SOUNDS={}};document.head.append(s);
+    const s=document.createElement('script');s.src='sounds.js';s.onerror=hiss;s.onload=()=>{for(const k in SOUNDS){const d=Uint8Array.from(atob(SOUNDS[k]),c=>c.charCodeAt(0)).buffer;A.decodeAudioData(d,b=>{audio.buf[k]=b;if(!BEDS[k])return;const q=A.createBufferSource();q.buffer=b;q.loop=true;q.loopStart=.2;q.loopEnd=.2+BEDS[k];q.connect(audio.bed[k]);q.start(0,.2+Math.random()*(BEDS[k]-.5))},()=>{})}SOUNDS={};
+      // a busy street from far away: made here, engines as low noise and a soft hum
+      {const n=A.sampleRate,b=A.createBuffer(1,n*6.4,n),d=b.getChannelData(0),J=n*6;let l=0,m=0;for(let i=0;i<d.length;i++){l+=(Math.random()*2-1-l)*.02;m+=(Math.random()*2-1-m)*.12;const t=i/n*Math.PI*2/6;d[i]=l*3.4*(.7+.3*Math.sin(t*2))+m*.16+.03*Math.sin(t*318+2*Math.sin(t*3))*(.5+.5*Math.sin(t))+.022*Math.sin(t*444+3*Math.sin(t*2))*(.5+.5*Math.cos(t*2))}for(let i=0;i<n*.4;i++){const k=i/(n*.4);d[i]=d[i]*k+d[J+i<d.length?J+i:i]*(1-k)}for(let i=0;i<n*.4&&J+i<d.length;i++)d[J+i]=d[i];const q=A.createBufferSource();q.buffer=b;q.loop=true;q.loopStart=.2;q.loopEnd=6.2;q.connect(audio.bed.street);q.start(0,.2)}};document.head.append(s);
   }
   if(!audio)return;audio.off=!on;away=asleep=false;missed=0;level();hear();
   $('soundBtn').setAttribute('aria-pressed',on);$('soundBtn').setAttribute('aria-label',on?'Turn sound off':'Turn sound on');
@@ -256,7 +260,7 @@ async function start(){
   }
   // walking and games borrow the scene: they get called each frame instead of the climb
   let takeover=null;
-  window.WORLD={get audio(){return audio},Y,E,gl,weak,phone,still,note,play,get real(){return !!audio?.buf.plane},mood(q){if(audio){audio.mood=q;hear()}},get clock(){return clock},get w(){return W},get h(){return H},get stars(){return current.stars},sky:()=>current,
+  window.WORLD={get audio(){return audio},Y,E,gl,weak,phone,still,note,play,get real(){return !!audio?.buf.plane},mood(q){if(audio){audio.mood=q;hear()}},get clock(){return clock},get w(){return W},get h(){return H},get stars(){return current.stars},sky:()=>current,skyMode:()=>mode,hour:clockHour,
     take(fn){takeover=fn;if(fn){t=LENGTH;stage.className='';setSky(1)}else{size();scroll=read();setSky(1);paintSky(current);draw()}rest()},taken:()=>takeover,step:dt=>{clock+=dt;takeover?.(dt)},
     frame(after,follow){scrollNow=0;hear();render(LENGTH,0,0,0,after,follow)},found:id=>found(WILD.find(w=>w.id===id)),
     visited(id){if(beenTo(id))return;try{localStorage.setItem('been-'+id,today())}catch{}const v=VISITS.find(q=>q.id===id);toast(v,today(),'New stamp: '+v.name,v.line+'.','See your passport')}};
@@ -296,7 +300,7 @@ async function start(){
   window.poster=()=>{size(1600,1000,1);light(SKIES.gold);render(LENGTH,0,0,0);v.copy(top).project(cam);return[canvas.toDataURL('image/webp',.84),v.x/2+.5,.5-v.y/2]};
 }
 
-$('skyBtn').onclick=()=>{mode=MODES[(MODES.indexOf(mode)+1)%4];try{localStorage.setItem('sky',mode)}catch{}skyButton();changeSky()};
+$('skyBtn').onclick=()=>{mode=MODES[(MODES.indexOf(mode)+1)%MODES.length];try{localStorage.setItem('sky',mode)}catch{}skyButton();changeSky()};
 $('hint').onclick=e=>{e.preventDefault();scrollTo({top:still||dead?$('end').offsetTop:($('open').offsetHeight-stage.clientHeight)*scrollFor(2600),behavior:still?'auto':'smooth'})};
 skyButton();drawMoon();setTimeout(shootStar,6000);
 // phones get a lighter copy of the same mountains

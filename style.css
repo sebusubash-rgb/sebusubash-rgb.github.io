@@ -292,3 +292,6 @@ body.flying :is(#bar,#stage .card,#found,#spots,#ruler,#signs){visibility:hidden
 .flat #stage{height:100svh}
 body:not(.flat) :is(#words,#load,#air,#stage .card){margin-bottom:calc(100lvh - 100dvh)}
 .flat :is(#air,#frost,#mist){display:none}
+#walk .minimap{position:absolute;left:12px;top:72px;width:132px;height:132px;pointer-events:none;opacity:.94;filter:drop-shadow(0 3px 10px #0005)}#walk .minimap[hidden]{display:none}#walk .minimap canvas{display:block;width:100%;height:100%}
+#walk .steps.street{top:76px;font-size:19px;padding:4px 14px;background:#18202ab8}#walk:has(#who) .minimap{visibility:hidden}
+@media(max-width:700px){#walk .minimap{width:104px;height:104px;left:8px;top:128px}#walk .steps.street{top:64px;font-size:17px}}

@@ -7,12 +7,12 @@ PLACES.add('basantapur',function*(T){
 
   yield;// ==================== the ground: grey stone, worn, with a brick stage
   const stoneC=lin('#8f8a84'),warm=lin('#9c7f6e'),brickC=lin('#a5624a');
-  yield*landing(w,-235,215,-220,230,60,60,()=>0,(x,p)=>{const X=x/K,P=p/K,n=noise(x*.13,p*.13);return stoneC.clone().lerp(warm,n*.55).multiplyScalar(.9+.2*noise(x*.6,p*.6))},'vec2 bq=vec2(wp.x*.98+wp.z*.2,wp.z*.98-wp.x*.2)*vec2(1.7,2.7);bq.x+=.5*mod(floor(bq.y),2.);vec2 bf=fract(bq);vec2 bw=fwidth(bq)*1.3;float bm=smoothstep(.0,.035+bw.x,min(bf.x,1.-bf.x))*smoothstep(.0,.05+bw.y,min(bf.y,1.-bf.y));float bk=.6+.4*bm;bk*=.8+.4*h2(floor(bq));diffuseColor.rgb*=mix(bk,.92,smoothstep(12.,40.,dep));hgt=(bm*.018+G(wp.xz*.8).r*.03)*(1.-smoothstep(9.,24.,dep));diffuseColor.rgb*=.66+.4*G(wp.xz*.045).r+.28*G(wp.xz*.5).r;ro=.82;');
+  const J=T.edge('basantapur'),In=(x,p)=>!J||(x>J[0]&&x<J[1]&&p>J[2]&&p<J[3]);yield*landing(w,...(J?[J[0]-1,J[1]+1,J[2]-1,J[3]+1,22,20]:[-235,215,-220,230,60,60]),()=>0,(x,p)=>{const X=x/K,P=p/K,n=noise(x*.13,p*.13);return stoneC.clone().lerp(warm,n*.55).multiplyScalar(.9+.2*noise(x*.6,p*.6))},'vec2 bq=vec2(wp.x*.98+wp.z*.2,wp.z*.98-wp.x*.2)*vec2(1.7,2.7);bq.x+=.5*mod(floor(bq.y),2.);vec2 bf=fract(bq);vec2 bw=fwidth(bq)*1.3;float bm=smoothstep(.0,.035+bw.x,min(bf.x,1.-bf.x))*smoothstep(.0,.05+bw.y,min(bf.y,1.-bf.y));float bk=.6+.4*bm;bk*=.8+.4*h2(floor(bq));diffuseColor.rgb*=mix(bk,.92,smoothstep(12.,40.,dep));hgt=(bm*.018+G(wp.xz*.8).r*.03)*(1.-smoothstep(9.,24.,dep));diffuseColor.rgb*=.66+.4*G(wp.xz*.045).r+.28*G(wp.xz*.5).r;ro=.82;');
   // Basantapur Dabali: the raised brick stage, today full of sellers
   const DA=[6,-68,66,19,-.18],dq=F(DA);dq(BRICK,0,.12,0,DA[2],.24,DA[3],'#a8573a');dq(STONE,0,.2,0,DA[2]+.16,.12,DA[3]+.16,'#b7ab97');dq(as(box,N.brick),0,.24,0,DA[2]-.7,.08,DA[3]-.7,'#b4694c');ramp(DA,(u,v)=>.28*clamp((DA[2]/2+.3-abs(u))/.5)*clamp((DA[3]/2+.3-abs(v))/.5));
 
   yield;// ==================== the houses all around, on their real footprints
-  let hc=0;for(const[f,r,...c]of D.h){const p=[];for(let i=0;i<c.length;i+=2)p.push([c[i]/10,c[i+1]/10]);const mx=p.reduce((a,b)=>a+b[0],0)/p.length,my=p.reduce((a,b)=>a+b[1],0)/p.length;if(hypot(mx+64,my+15)<4.5||hypot(mx+101,my+12.5)<4||hypot(mx+72.6,my+38.1)<8)continue;house(p,f,r);if(++hc%6===0)yield}
+  let hc=0;for(const[f,r,...c]of D.h){const p=[];for(let i=0;i<c.length;i+=2)p.push([c[i]/10,c[i+1]/10]);const mx=p.reduce((a,b)=>a+b[0],0)/p.length,my=p.reduce((a,b)=>a+b[1],0)/p.length;if(!In(mx*K,my*K))continue;if(hypot(mx+64,my+15)<4.5||hypot(mx+101,my+12.5)<4||hypot(mx+72.6,my+38.1)<8)continue;house(p,f,r);if(++hc%6===0)yield}
 
   yield;// ==================== the temples and the palace
   const at=(r,side,u,f)=>frame(r,side).at(u,f),G={};
@@ -122,8 +122,8 @@ PLACES.add('basantapur',function*(T){
   flock(w,...m2(-52,-32),weak?26:60,'#8f98a5');const line=(a,b,h1,h2,d=1.2,n=20)=>w.string([a[0]*K,h1*K,a[1]*K],[b[0]*K,h2*K,b[1]*K],d*K,weak?n>>1:n,.3);line([-71,-1],[-55,9],8,8,1.6,24);line([-73,-9],[-68,-32],7,7,1.6,26);line([-38,-22],[-30,-3],10,8.5,1,18);
   tree(w,...m2(-34,-91),2.2,0);tree(w,...m2(58,-96),2.4,0);
   // rooftops of the rest of the city, and Swayambhu's hill far in the west
-  city();
-  {const x=-190,p=60,y=22;w.add(as(cone,N.leaf),x,6,p,70,34,70,'#4a6b3a');w.add(as(ball,N.plaster),x,y,p,7,5,7,'#faf6ee');w.add(as(box,N.gold),x,y+3.4,p,2.4,2.2,2.4,GOLD);w.add(as(cone,N.gold),x,y+7.4,p,2.6,6,2.6,GOLD)}
+  if(!J)city();
+  if(!J){const x=-190,p=60,y=22;w.add(as(cone,N.leaf),x,6,p,70,34,70,'#4a6b3a');w.add(as(ball,N.plaster),x,y,p,7,5,7,'#faf6ee');w.add(as(box,N.gold),x,y+3.4,p,2.4,2.2,2.4,GOLD);w.add(as(cone,N.gold),x,y+7.4,p,2.6,6,2.6,GOLD)}
 
   yield;// ==================== walking
   w.floor=stepsAt;w.tall=6.5;w.inside=(x,p)=>x>-84&&x<64&&p>-62&&p<70&&topAt(x,p)<=stepsAt(x,p)+.05;const hit=w.hit;w.hit=(x,y,p)=>y<topAt(x,p)||hit(x,y,p);w.tops=topAt;
