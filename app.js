@@ -111,6 +111,7 @@ let dead=false,changeSky=()=>{const k=skyNow();paintSky(k);pageColours()};
 function flat(){window.FLAT=true;document.body.classList.add('flat');$('open').style.height='100svh';$('list').append(...document.querySelectorAll('.card'));$('hint').firstChild.data='Scroll down ';document.querySelector('#end .row').hidden=true;$('signs').hidden=$('ruler').hidden=true}
 function fallback(){
   if(dead)return;dead=true;flat();words.style.cssText=name.style.cssText='';stage.className='';canvas.style.display='none';
+  if(scrollY>innerHeight*.5&&!document.body.classList.contains('reading'))scrollTo({top:0,behavior:'instant'}); // the climb is gone: show the still picture, not the empty page below it
   const w=stage.clientWidth,h=stage.clientHeight,k=Math.max(w/1600,h/1000),PX=0.509,PY=0.255;
   stage.style.setProperty('--px',(w-1600*k)/2+PX*1600*k+'px');stage.style.setProperty('--peak',(h-1000*k)/2+PY*1000*k+'px');$('poster').style.cssText='opacity:1;visibility:visible;filter:none;background:none;transition:none';
   mode='gold';skyButton();$('skyBtn').hidden=true;changeSky();
@@ -233,16 +234,11 @@ async function start(){
     const dt=clamp(clock-was,0,.1);was=clock;if(on<.01){$('frost').style.visibility='hidden';return}
     const hard=ease(m,5400,8600),part=Math.round(HIGH.air(m)*100),text=part+(m>7450?'b':'');
     if(text!==said){said=text;air.querySelector('b').textContent=part+'%';air.querySelector('i').style.transform=`scaleX(${part/100})`;air.querySelector('small').textContent=m>8000?'Death zone. Bottled oxygen on.':m>7450?'Bottled oxygen on.':'';air.classList.toggle('low',m>8000)}
-    const cold=ease(m,6300,8700)*(1-.6*ease(s,.905,.95)),f=$('frost');if(cold>.01&&!iced){iced=true;frost(f.querySelector('canvas'))}f.style.visibility=cold>.01?'visible':'hidden';f.style.opacity=cold;
+    const cold=ease(m,6300,8700)*(1-.6*ease(s,.905,.95)),f=$('frost');if(!iced){iced=true;f.classList.add('ice')}f.style.visibility=cold>.01?'visible':'hidden';f.style.opacity=cold;
     const before=puff;puff=(puff+dt*mix(.24,.55,hard))%1;f.lastElementChild.style.opacity=(.5-.5*Math.cos(clamp((puff-.45)/.55)*Math.PI*2))*.8;
     const loud=on*mix(.05,.34,hard)*(1-.5*ease(s,.91,.96));if(puff<before)breath(true,loud);else if(before<.45&&puff>=.45)breath(false,loud);
     if(rung&&rung.on>.5&&Math.abs(scroll-read())>.0004){const k=Math.floor(gAt(s)*620);if(k!==rungs){rungs=k;note(1500+(k%3)*140,.22,.035,[1,2.7,4.2])}}
   }
-  // ice flowers along the edges, drawn once
-  function frost(c){const w=c.width=Math.round(W>H?900:900*W/H),h=c.height=Math.round(w*H/W),g=c.getContext('2d');let k=17;const r=()=>(k=k*16807%2147483647)/2147483647,D=Math.min(w,h);
-    const q=g.createRadialGradient(w/2,h/2,D*.42,w/2,h/2,Math.hypot(w,h)*.52);q.addColorStop(0,'#eaf4fb00');q.addColorStop(1,'#eaf4fbd8');g.fillStyle=q;g.fillRect(0,0,w,h);g.strokeStyle='#ffffff';g.lineCap='round';
-    const arm=(x,y,a,l,n)=>{const x2=x+Math.cos(a)*l,y2=y+Math.sin(a)*l;g.globalAlpha=.16+.3*n/4;g.lineWidth=.5+n*.42;g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke();if(n<1)return;for(let i=1;i<=5;i++){const f=i/5.5;for(const s of[-1,1])arm(x+(x2-x)*f,y+(y2-y)*f,a+s*(.95+r()*.15),l*(1-f)*.5,n-1.4)}};
-    for(let i=0;i<(phone?70:120);i++){const e=r()*2*(w+h),x=e<w?e:e<w+h?w:e<2*w+h?e-w-h:0,y=e<w?0:e<w+h?e-w:e<2*w+h?h:e-2*w-h,corner=1-Math.min(1,Math.min(Math.hypot(x,y),Math.hypot(w-x,y),Math.hypot(x,h-y),Math.hypot(w-x,h-y))/(D*.7));arm(x,y,Math.atan2(h/2-y,w/2-x)+(r()-.5)*1.5,D*(.05+r()*.07+corner*.14),4)}}
 
   let slow=0,count=0,calm=still;
   function pace(ms){if(ms>250)return;slow+=ms;if(++count<(t<LENGTH?20:30))return;const avg=slow/count;slow=count=0;if(avg>24&&LOOK.slower())size();else if(avg>24&&scale>.5){scale=Math.max(.5,scale*.78);size();try{sessionStorage.setItem('sharp',scale)}catch{}}else if(avg>60&&t>=LENGTH)calm=true}
