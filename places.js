@@ -63,8 +63,9 @@ const PLACES=(()=>{
   // the height of the drawn land itself, triangle by triangle
   const skin=(pos,nx,np,x0,x1,p0,p1)=>(x,p)=>{const a=(x-x0)/(x1-x0)*(nx-1),b=(p-p0)/(p1-p0)*(np-1);if(a<0||b<0||a>=nx-1||b>=np-1)return;const i=floor(a),j=floor(b),u=a-i,v=b-j,Y=(i,j)=>pos[(j*nx+i)*3+1];return u+v<1?Y(i,j)+(Y(i+1,j)-Y(i,j))*u+(Y(i,j+1)-Y(i,j))*v:Y(i+1,j+1)+(Y(i,j+1)-Y(i+1,j+1))*(1-u)+(Y(i+1,j)-Y(i+1,j+1))*(1-v)};
   // land made from a height function and a colour function
-  function land(w,x0,x1,p0,p1,nx,np,h,col,paint){const pos=new Float32Array(nx*np*3),c=new Float32Array(nx*np*3),idx=[];let o=0;for(let j=0;j<np;j++)for(let i=0;i<nx;i++,o+=3){const x=mix(x0,x1,i/(nx-1)),p=mix(p0,p1,j/(np-1)),y=h(x,p),k=col(x,p,y);pos.set([x,y,-p],o);c.set([k.r,k.g,k.b],o);if(i<nx-1&&j<np-1){const q=j*nx+i;idx.push(q,q+1,q+nx,q+1,q+nx+1,q+nx)}}
-    const g=new THREE.BufferGeometry;g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,lambert({},{ground:!/bq/.test(paint||''),paint:/bq/.test(paint||'')?paint:'',cut:/bq/.test(paint||'')?'':paint||''}));m.receiveShadow=true;w.scene.add(m);w.lands.push(skin(pos,nx,np,x0,x1,p0,p1));if(!/bq/.test(paint||'')&&w.lawn!==false){const g=LOOK.grass(w.scene,blades,{tall:w.lawn||.85,at:(x,p)=>{if(x<x0||x>x1||p<p0||p>p1)return;const y=h(x,p),c=col(x,p,y);return c.g>c.r*1.05&&c.g>c.b*1.5&&c.g>.02&&!w.bare?.(x,p)?[y,c.r*1.25,c.g*1.25,c.b]:null}});w.ticks.push((t,dt,you)=>g.tick(you.x,you.p))}return m}
+  const land=(...a)=>{const g=landing(...a);let r;while(!(r=g.next()).done);return r.value};
+  function* landing(w,x0,x1,p0,p1,nx,np,h,col,paint){const pos=new Float32Array(nx*np*3),c=new Float32Array(nx*np*3),idx=[];let o=0;for(let j=0;j<np;j++)for(let i=0;i<nx;i++,o+=3){if(!i&&j%8===7)yield;const x=mix(x0,x1,i/(nx-1)),p=mix(p0,p1,j/(np-1)),y=h(x,p),k=col(x,p,y);pos.set([x,y,-p],o);c.set([k.r,k.g,k.b],o);if(i<nx-1&&j<np-1){const q=j*nx+i;idx.push(q,q+1,q+nx,q+1,q+nx+1,q+nx)}}
+    const g=new THREE.BufferGeometry;g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));g.setIndex(idx);yield;g.computeVertexNormals();yield;const m=new THREE.Mesh(g,lambert({},{ground:!/bq/.test(paint||''),paint:/bq/.test(paint||'')?paint:'',cut:/bq/.test(paint||'')?'':paint||''}));m.receiveShadow=true;w.scene.add(m);w.lands.push(skin(pos,nx,np,x0,x1,p0,p1));if(!/bq/.test(paint||'')&&w.lawn!==false){const g=LOOK.grass(w.scene,blades,{tall:w.lawn||.85,at:(x,p)=>{if(x<x0||x>x1||p<p0||p>p1)return;const y=h(x,p),c=col(x,p,y);return c.g>c.r*1.05&&c.g>c.b*1.5&&c.g>.02&&!w.bare?.(x,p)?[y,c.r*1.25,c.g*1.25,c.b]:null}});w.ticks.push((t,dt,you)=>g.tick(you.x,you.p))}return m}
   const BRICKS='vec2 bq=wp.xz*vec2(2.1,4.2);bq.x+=.5*mod(floor(bq.y),2.);vec2 bf=fract(bq);vec2 bw=fwidth(bq)*1.3;float bm=smoothstep(.01,.05+bw.x,min(bf.x,1.-bf.x)*1.4)*smoothstep(.02,.09+bw.y,min(bf.y,1.-bf.y)*1.4);float bk=.62+.38*bm;bk*=.86+.28*h2(floor(bq));diffuseColor.rgb*=mix(bk,.93,smoothstep(7.,26.,dep));hgt=(bm*.02+G(wp.xz*.6).r*.02)*(1.-smoothstep(9.,24.,dep));diffuseColor.rgb*=.66+.4*G(wp.xz*.045).r+.28*G(wp.xz*.5).r;ro=.86;';
   const bend=x=>x<.42?x:.42+.58*(1-Math.exp(-(x-.42)/.58*.92));
   // far mountains keep their own light, so the haze never eats them
@@ -143,7 +144,7 @@ const PLACES=(()=>{
     yield;// you can climb the pagoda's five stone steps
     w.floor=(x,p)=>{const dx=x-NY[0],q=NY[1]-p,a=max(abs(dx),abs(q));if(abs(dx)<.9&&q>2&&q<5.9)return 2.75*clamp((5.75-q)/3.5);if(a>4.65)return 0;for(let i=4;i>=0;i--)if(a<=4.65-i*.6)return .55*(i+1);return 0};
     w.inside=(x,p)=>x>-15&&x<15.4&&p>-4.4&&p<37;
-    land(w,-70,70,-50,90,40,40,()=>0,()=>lin('#a9705a'),BRICKS);hills(w,0,14);
+    yield*landing(w,-70,70,-50,90,40,40,()=>0,()=>lin('#a9705a'),BRICKS);hills(w,0,14);
     const C=['#a4512f','#9a4a2c','#b05c38','#8f4529'];for(let i=0;i<10;i++){newar(w,-17.6,-3+i*4.3,PI/2*-1,3.9,3+(i%3===1),C[i%4]);newar(w,18,-3+i*4.3,PI/2,3.9,3+(i%4===2),C[(i+1)%4])}for(let i=0;i<8;i++){newar(w,-14.6+i*4.2,39.5,0,3.8,3+(i%3===0),C[(i+2)%4]);if(i!==4)newar(w,-14.6+i*4.2,-7,PI,3.8,3+(i%2),C[(i+3)%4])}
     yield;// five roofs on five steps
     yield;{const[x,p]=NY;for(let i=0;i<5;i++)w.add(box,x,.275+i*.55,p,9.2-i*1.2,.55,9.2-i*1.2,i%2?'#a8674c':'#b5745a');for(let i=0;i<5;i++)w.add(box,x,.53+i*.55,p,9.3-i*1.2,.06,9.3-i*1.2,'#c9bca6');for(let i=0;i<14;i++)w.add(box,x,(i+.5)*2.75/14,p-5.62+i*.25,1.8,2.75/14+.02,.5,i%2?'#b7ab97':'#c4b8a3');
@@ -190,7 +191,7 @@ const PLACES=(()=>{
     const hill=(x,p)=>TOPY*clamp((37-dist(x,p))/25);
     w.floor=(x,p)=>abs(x)<1.5&&p<28?TOPY*clamp((p-1)/25):hill(x,p);w.inside=(x,p)=>(abs(x)<1.25&&p>-1&&p<28.5)||dist(x,p)<11.2||(p<1.1&&p>-6&&abs(x)<7);w.ceiling=30;
     const G=lin('#4f6e33'),D=lin('#3b5a2c'),B=lin('#8a7a62'),P_=lin('#b8a68c');
-    land(w,-105,105,-70,150,weak?90:150,weak?90:150,(x,p)=>{const d=dist(x,p),r=hypot(x,p-20);let h=hill(x,p);if(d>12.4&&d<37&&abs(x)>1.5)h+=(noise(x*.35,p*.35)-.45)*1.7*min(1,(d-12.4)/3)*min(1,(abs(x)-1.5)/2)*min(1,(37-d)/4);else h-=.04;return h+max(0,r-72)*.16*noise(x*.05,p*.05)},(x,p)=>{const d=dist(x,p),c=new THREE.Color;if(d<12.2)return c.copy(P_);if(d<37&&!(p<1))return c.copy(D).lerp(G,noise(x*.3,p*.3));if(p<1.6&&p>-7&&abs(x)<8)return c.copy(P_);return c.copy(B).lerp(G,sm(noise(x*.12,p*.12),.35,.6))},'');hills(w,0,CP);
+    yield*landing(w,-105,105,-70,150,weak?90:150,weak?90:150,(x,p)=>{const d=dist(x,p),r=hypot(x,p-20);let h=hill(x,p);if(d>12.4&&d<37&&abs(x)>1.5)h+=(noise(x*.35,p*.35)-.45)*1.7*min(1,(d-12.4)/3)*min(1,(abs(x)-1.5)/2)*min(1,(37-d)/4);else h-=.04;return h+max(0,r-72)*.16*noise(x*.05,p*.05)},(x,p)=>{const d=dist(x,p),c=new THREE.Color;if(d<12.2)return c.copy(P_);if(d<37&&!(p<1))return c.copy(D).lerp(G,noise(x*.3,p*.3));if(p<1.6&&p>-7&&abs(x)<8)return c.copy(P_);return c.copy(B).lerp(G,sm(noise(x*.12,p*.12),.35,.6))},'');hills(w,0,CP);
     yield;// the long stairs
     const N=weak?44:70;for(let i=0;i<N;i++){const p=1+(i+.5)*25.2/N;w.add(box,0,TOPY*(p-1)/25-.13,p,2.9,.3,25.2/N+.02,i%2?'#a89c8a':'#b7ab97')}for(const s of[-1,1])for(let i=0;i<14;i++){const p=1.6+i*1.8,y=TOPY*(p-1)/25;w.add(cyl,s*1.42,y+.42,p,.05,.85,.05,'#8f2a20');if(i<13)w.add(cyl,s*1.42,y+.8+TOPY*.9/25,p+.9,.05,1.98,.05,'#b3341f',0,-PI/2+atan2(TOPY,25))}
     for(let i=0;i<13;i++)for(const s of[-1,1]){const p=2+i*2,y=TOPY*(p-1)/25;w.lamp(s*1.6,y+.2,p,.14)}
@@ -236,7 +237,7 @@ const PLACES=(()=>{
     const dock=(x,p)=>abs(x-DX)<.62&&p>3.6&&p<10.2,pier=(x,p)=>abs(x-IS[0]+.6)<.5&&p>IS[1]-5.6&&p<IS[1]-3;
     w.floor=(x,p)=>dock(x,p)||pier(x,p)?.44:hypot(x-IS[0],p-IS[1])<2.45?.62:max(-.35,min(height(x,p),40));w.inside=(x,p)=>dock(x,p)||pier(x,p)||hypot(x-IS[0],p-IS[1])<3.35||(p<shore(x)-.6&&p>-6.2&&abs(x)<17);
     const S1=lin('#b9a983'),G=lin('#5f8238'),D=lin('#33552b'),col=(x,p,y)=>new THREE.Color().copy(S1).lerp(G,sm(y,.2,.44)).lerp(D,max(sm(p,52,60),sm(-p,9,16),sm(abs(x),38,44))*.85*(.5+noise(x*.3,p*.3)));
-    const near_=land(w,-84,84,-60,92,weak?110:190,weak?100:170,height,col,`if(wp.y<${WY.toFixed(1)}-.08)discard;`);
+    const near_=yield*landing(w,-84,84,-60,92,weak?110:190,weak?100:170,height,col,`if(wp.y<${WY.toFixed(1)}-.08)discard;`);
     yield;// everything above the water is drawn a second time, upside down, below it
     const mirror=new THREE.Group;mirror.scale.y=-1;mirror.position.y=WY*2;w.scene.add(mirror);{const m=new THREE.Mesh(near_.geometry,lambert({},{paint:`if(wp.y>${WY.toFixed(1)}+.02)discard;`}));mirror.add(m)}
     yield;// the real skyline north of the lake: Annapurna South on the left, Machhapuchhre in the middle, Annapurna II on the right
@@ -291,7 +292,7 @@ const PLACES=(()=>{
   function* lumbini(){const w=place('lumbini','Lumbini');w.start=[0,-1.5,0];w.mid=[0,15];const PO=[0,14],PH=3.3,TE=[0,25],BO=[7.4,14.5];
     w.floor=(x,p)=>{const a=max(abs(x-PO[0]),abs(p-PO[1]));if(a<PH)return max(-1.2,-.24*Math.ceil((PH-a)/.42));return 0};w.inside=(x,p)=>max(abs(x-PO[0]),abs(p-PO[1]))>PH-1.6&&hypot(x,p-15)<24;
     const G=lin('#6d8f3c'),D=lin('#4b7030');
-    land(w,-100,100,-80,120,weak?120:200,weak?120:200,(x,p)=>{const a=max(abs(x-PO[0]),abs(p-PO[1]));return a<PH+.6?-1.7:-.02+max(0,hypot(x,p-15)-60)*.02},(x,p)=>new THREE.Color().copy(D).lerp(G,noise(x*.25,p*.25)),'');
+    yield*landing(w,-100,100,-80,120,weak?120:200,weak?120:200,(x,p)=>{const a=max(abs(x-PO[0]),abs(p-PO[1]));return a<PH+.6?-1.7:-.02+max(0,hypot(x,p-15)-60)*.02},(x,p)=>new THREE.Color().copy(D).lerp(G,noise(x*.25,p*.25)),'');
     yield;// clean brick paths laid over the grass
     const slab=(x,p,a,b)=>w.add(box,x,-.02,p,a,.07,b,'#b8735a');slab(0,4.6,2.4,14);slab(0,20.2,2.4,3.4);for(const s of[-1,1]){slab(s*(PH+.75),PO[1],1.5,PH*2+3);slab(0,PO[1]+s*(PH+.75),PH*2,1.5)}slab(5.6,14.5,1.8,1.6);slab(-4.6,24,6.8,1.3);
     yield;// the pond with its steps
@@ -334,7 +335,7 @@ const PLACES=(()=>{
   const arch=()=>{const l=[];const w={floor:()=>0,add:(g,x,y,p,a,b,c,col,ry,rx,rz)=>l.push([g,mat4(x,y,p,a,b,c,ry,rx,rz),col]),round(){},things:[]};gate(w,0,0);return bake(l,stuff)};
   // a gate at the edge of every place: walk through it and you are out on the big road
   const gate=(w,x,p)=>{const y=w.floor(x,p);for(const s of[-1,1]){w.add(box,x+s*1.25,y+1,p,.22,2,.22,'#7b2f20');w.add(ball,x+s*1.25,y+2.08,p,.3,.3,.3,GOLD);w.round(x+s*1.25,p,.16,3)}w.add(box,x,y+2,p,2.9,.28,.16,'#7b2f20');w.add(frus(.5),x,y+2.3,p,3.3,.3,.6,'#8e4630');for(let i=0;i<13;i++)w.add(ball,x-1.1+i*.183,y+1.84-.14*abs(sin(i/12*PI*2)),p+.1,.11,.11,.11,i%2?'#f08a1d':'#f6c12c');w.things.unshift({at:[x,p+.4],r:1.5,h:2.7,label:'Go out on the road',out:true});w.gate=[x,p]};
-  const kit={place,skin,bake,pagoda,tower,stupa,V,lin,sm,mix,clamp,noise,rr,rnd,pick,box,cyl,cone,ball,dome,frus,leafy,mat4,lambert,stuff,kin,GOLD,puff,flame,phone,weak,TAU,sin,cos,abs,min,max,PI,hypot,floor,atan2,bus,truck,land,range,hills,tree,flock,steam,newar,stoneLion,gate,parkBus,kiosk,W,Y,eyeTex,FLAGS,BULB,weather};
+  const kit={place,skin,bake,pagoda,tower,stupa,V,lin,sm,mix,clamp,noise,rr,rnd,pick,box,cyl,cone,ball,dome,frus,leafy,mat4,lambert,stuff,kin,GOLD,puff,flame,phone,weak,TAU,sin,cos,abs,min,max,PI,hypot,floor,atan2,bus,truck,land,landing,range,hills,tree,flock,steam,newar,stoneLion,gate,parkBus,kiosk,W,Y,eyeTex,FLAGS,BULB,weather};
   // a lake you can look into: everything in 'land_' and the far mountains is drawn once more, upside down
   function weather(w,n=420){const g=new THREE.BufferGeometry,a=new Float32Array(n*3);for(let i=0;i<n*3;i++)a[i]=rnd();g.setAttribute('position',new THREE.BufferAttribute(a.slice(),3));const m=new THREE.Points(g,new THREE.PointsMaterial({map:puff,size:.12,transparent:true,depthWrite:false,opacity:.8}));m.frustumCulled=false;w.scene.add(m);w.ticks.push((t,dt,you)=>{const q=g.attributes.position;for(let i=0;i<n;i++){const f=(v,o)=>((v+o)%1+1)%1;q.setXYZ(i,you.x+(f(a[i*3]+t*.05,0)-.5)*22,you.y+(1-f(a[i*3+1]+t*(.07+a[i*3]*.05),0))*8-1,-you.p+(f(a[i*3+2]+t*.03,0)-.5)*22)}q.needsUpdate=true})}
   const made={},make_={square,swayambhu,pokhara,lumbini};
