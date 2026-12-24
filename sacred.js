@@ -105,39 +105,5 @@ PLACES.add('tilicho',T=>{
     {at:[3.8,-4],r:1.5,h:2,label:'Take the bus',lines:0,bus:true}];
   gate(w,-1.4,-6);return w.finish()});
 
-// ==================================================================== Gosaikunda, 4,380 m
-PLACES.add('gosaikunda',T=>{
-  const{place,V,lin,sm,mix,clamp,noise,rr,rnd,pick,box,cyl,cone,ball,frus,mat4,stuff,bake,kin,GOLD,weak,TAU,sin,cos,abs,min,max,PI,hypot,floor,atan2,steam,flame,gate,parkBus,W,weather}=T;
-  const w=place('gosaikunda','Gosaikunda');w.start=[0,-3.4,0];w.mid=[0,12];w.ceiling=30;const C=[0,24],edge=a=>15+2.4*sin(a*2+1)+1.3*sin(a*3+.4)+.7*sin(a*7),out=(x,p)=>{const dx=(x-C[0])/1.25,dp=p-C[1];return hypot(dx,dp)-edge(atan2(dx,dp))};
-  const h=(x,p)=>{const d=out(x,p);let y=max(-2,min(.45,d*.34));if(d>2)y+=noise(x*.4,p*.4)*.35*min(1,(d-2)/3);if(d>9)y+=(min(d,30)-9-max(0,d-36)*.9)*.36*(.45+noise(x*.07,p*.07)*1.1);return y};w.floor=(x,p)=>max(-.3,h(x,p));
-  // you can walk all the way round
-  w.inside=(x,p)=>{const d=out(x,p);return d>.5&&p>-7&&(d<8.4||(p<6&&abs(x)<9))};
-  const G=lin('#7d7a45'),B=lin('#6a5a3e'),R=lin('#77726b'),S=lin('#d6e0ea');
-  lake(T,w,'gosaikunda',{h,far:110,deep:[.01,.12,.27],p1:100,snowAt:4950,tall:1.75,foot:4,rock:[.24,.21,.17],col:(x,p,y)=>new THREE.Color().copy(B).lerp(G,noise(x*.5,p*.5)).lerp(R,sm(noise(x*.21+5,p*.21),.52,.66)*.9).lerp(S,sm(noise(x*.17+9,p*.17)+min(.25,y*.012),.64,.72)*sm(y,.3,.6))});
-  // Shiva's shrine by the water, with bells and tridents
-  const SH=[2.6,5.4];const tri=(x,p,s=1)=>{const y=w.floor(x,p);w.add(cyl,x,y+.8*s,p,.05*s,1.6*s,.05*s,GOLD);w.add(box,x,y+1.45*s,p,.4*s,.05*s,.05*s,GOLD);for(const k of[-1,0,1])w.add(cone,x+k*.18*s,y+(1.66+(k?0:.1))*s,p,.08*s,.42*s,.08*s,GOLD);w.add(box,x+.16*s,y+1.2*s,p,.3*s,.22*s,.02,'#c93a2e')};
-  {const[x,p]=SH,y=w.floor(x,p);w.add(box,x,y+.1,p,3,.5,2.6,'#a49d92');w.add(box,x,y+.4,p,2.5,.16,2.1,'#b7ab97');for(const a of[-1,1])for(const b of[-1,1])w.add(box,x+a*.95,y+1.15,p+b*.75,.2,1.4,.2,'#e9e3d6');w.add(box,x,y+1.9,p,2.5,.16,2.1,'#c93a2e');w.add(frus(.3),x,y+2.35,p,2.9,.8,2.5,'#c9922e');w.add(ball,x,y+2.85,p,.26,.26,.26,GOLD);w.add(cone,x,y+3.15,p,.14,.5,.14,GOLD);w.add(cyl,x,y+.6,p,.7,.2,.7,'#4a4644');w.add(cyl,x,y+.85,p,.26,.42,.26,'#2b2826');w.add(ball,x,y+1.06,p,.26,.26,.26,'#2b2826');for(let i=0;i<7;i++)w.add(ball,x+cos(i*.9)*.24,y+.74,p+sin(i*.9)*.24,.09,.08,.09,i%2?'#f08a1d':'#e2384d');w.block(x,p,1.35,1.1,3);for(let i=0;i<9;i++)w.lamp(x-1.1+i*.27,y+1.78,p-1,.13);for(const[a,b,s]of[[-2,.2,1.25],[-2.3,.7,.9],[-1.8,1,1],[2,.6,1.1],[2.3,.1,.8]])tri(x+a,p+b,s)}
-  const bells=[];for(let i=0;i<5;i++){const g=new THREE.Group;g.position.set(SH[0]-.9+i*.45,w.floor(...SH)+1.8,-SH[1]+1.02);g.add(bake([[cyl,mat4(0,-.1,0,.03,.2,.03),'#4a3a22'],[ball,mat4(0,-.26,0,.2,.2,.2),'#c9922e'],[cyl,mat4(0,-.34,0,.24,.12,.24),'#b07e24']],stuff));w.scene.add(g);bells.push(g)}let ring=0;w.ticks.push((t,dt)=>{ring=max(0,ring-dt*.25);bells.forEach((b,i)=>b.rotation.x=sin(t*6+i*.8)*ring*.5)});
-  // lodges on the shelf, pilgrims, and a healer with his drum
-  const lodge=(x,p,ry,c)=>{const y=w.floor(x,p),a=cos(ry),s=sin(ry),q=(g,u,v,vv,A,B_,D,k,lit)=>(lit?w.shine:w.add)(g,x+a*u+s*vv,y+v,p+s*u-a*vv,A,B_,D,k,ry);for(let j=0;j<6;j++)q(box,0,.16+j*.32,0,4.2+.06*(j%2),.32,2.2+.06*(j%2),['#8d8a86','#98918a','#7a756f'][j%3]);q(frus(.7),0,2.25,0,5,.6,3.1,c);for(const u of[-1.3,1.3]){q(box,u,1.15,1.14,.86,.76,.06,'#2f62b5');q(box,u,1.15,1.18,.68,.58,.05,'#ffce7a',true)}q(box,0,.75,1.14,.8,1.5,.08,'#c93a2e');w.round(x-a*1.2,p-s*1.2,1.35,3);w.round(x+a*1.2,p+s*1.2,1.35,3);w.round(x,p,1.35,3);steam(w,x+a*1.4,y+2.6,p+s*1.4,3,1.5)};lodge(-9.8,1.4,-.35,'#2f62b5');lodge(-14.6,4.6,-.75,'#2f8a4a');lodge(11.4,1.6,.5,'#c93a2e');
-  const J=[-3.6,4.2],jh=w.person(...J,PI-.4,{coat:'#f4f1ea',legs:'#f4f1ea',skirt:'#f4f1ea',hat:'#8f1f24',skin:'#8f5c3a'}),drum=bake([[cyl,mat4(0,0,0,.62,.16,.62,0,PI/2),'#a8641a'],[cyl,mat4(0,0,0,.56,.18,.56,0,PI/2),'#f1e3c8'],[cyl,mat4(0,-.4,0,.05,.4,.05),'#6d4526']],stuff);w.scene.add(drum);let beat=0;const dy=w.floor(...J);w.ticks.push((t,dt)=>{beat=max(0,beat-dt);const k=beat>0?1:.25;drum.position.set(J[0]+.16,dy+.6+abs(sin(t*6))*.05*k,-J[1]+.36);drum.rotation.set(0,.25,sin(t*6)*.15*k);jh.o.position.y=dy+abs(sin(t*6))*.09*(beat>0?1:0);if(jh.a)jh.a[1].rotation.x=1.1+abs(sin(t*6))*.5*k});for(let i=0;i<9;i++)w.add(ball,J[0]+cos(i*.7)*.17,dy+.62,J[1]-.02+sin(i*.7)*.14,.05,.05,.05,'#6b3a22');
-  w.walks({x:6.6,from:-5.2,to:6.6,start:.5,load:1,speed:.7,person:{coat:'#8f2a20',legs:'#38434f',skin:'#8f5c3a',hair:true}});w.person(SH[0]-.6,SH[1]-1.9,PI*0,{coat:'#c93a2e',skirt:'#c93a2e',legs:'#8f2a20',hair:true});w.person(SH[0]+.5,SH[1]-2.1,.2,{coat:'#3d7a52'});w.person(-6.4,3,1.3,{coat:'#2f62b5',pack:true});w.person(-5.8,3.3,-1.8,{coat:'#e0a030',pack:true,hair:true});w.person(16,7.6,-1,{coat:'#c86bb0',pack:true,hair:true});
-  // prayer flags over the water's edge, stones, and two smaller lakes up the hill
-  for(const[a,b]of[[[-7.6,5.2],[-1,6.6]],[[6,6],[13,8.6]]]){for(const q of[a,b])w.add(cyl,q[0],w.floor(...q)+1.3,q[1],.08,2.6,.08,'#6d4526');w.string([a[0],w.floor(...a)+2.5,a[1]],[b[0],w.floor(...b)+2.5,b[1]],.8,18,.27)}
-  for(let i=0;i<(weak?80:150);i++){const x=rr(-34,34),p=rr(-22,56),d=out(x,p);if(d<-.8||(d<8&&d>.7&&(i%4||hypot(x-SH[0],p-SH[1])<4))||(abs(x)<2.5&&p<4))continue;const s=rr(.16,.8);w.add(ball,x,h(x,p)+s*.1,p,s*1.4,s,s*1.15,pick(['#6b6660','#8d8a86','#57534e','#7a7468']),rnd()*3);if(s>.4)w.round(x,p,s*.55,1.4)}
-  for(let i=0;i<40;i++){const a=rr(0,TAU),x=sin(a)*(edge(a)+rr(1.6,7))*1.25,p=C[1]+cos(a)*(edge(a)+rr(1.6,7));w.add(ball,x,h(x,p)+.05,p,.5,.26,.5,i%3?'#8a5a34':'#a33b28')}
-  parkBus(w,4,-5.2,PI/2);w.sign(-1.5,4.6,.2);w.sign(SH[0]+2.7,SH[1]-1.6,-.4);weather(w,weak?90:180);const throw_=skip(w,T,-1.6,8.2),stack=cairn(w,T,-10.6,10.4);let around={a:null,n:0,last:null};
-  // walk once around the lake
-  w.ticks.push((t,dt,you)=>{const a=atan2((you.x-C[0])/1.25,you.p-C[1]);if(around.last!==null&&you.area==='gosaikunda'){let d=a-around.last;d=atan2(sin(d),cos(d));if(abs(d)<.5)around.n+=d;if(abs(around.n)>TAU*.97){around.n=0;W.note(523,3,.14,[1,1.5,2]);w.say('All the way around. Pilgrims do exactly this. Now you can say you did it too.')}}around.last=a});
-  w.back=[3.6,-3.6];w.go=[['The shrine',[SH[0]-.4,SH[1]-3.1,.05]],['The lake',[-1.6,6.6,0]],['The healer',[J[0]+.6,J[1]-1.7,-.3]],['The far shore',[4,45.5,PI]],['The bus',[3.6,-3.4,PI]]];
-  w.things=[{at:[-1.5,4.6],r:1.2,h:1.6,label:'Read about Gosaikunda',say:'Gosaikunda, 4,380 m, is a holy lake. Shiva had swallowed poison and his throat was burning, so he struck the mountain with his trident, and this water came out.'},
-    {at:[SH[0]+2.7,SH[1]-1.6],r:1.2,h:1.6,label:'Read about the other lakes',say:'People say there are 108 lakes around here. The water from this one runs down into the Trishuli river.'},
-    {at:[SH[0],SH[1]-1.7],r:1.2,h:2.2,label:'Ring the bells',act(){ring=1;[659,784,988,880,1175].forEach((f,i)=>setTimeout(()=>W.play('chime',.5,f/620,()=>W.note(f,2.6,.09,[1,2,2.7])),i*140));return'Five bells, one lake, no wind. For once.'}},
-    {at:[J[0]+.3,J[1]-.9],r:1.4,h:1.8,label:'Listen to the drum',act(){beat=7;for(let i=0;i<14;i++)setTimeout(()=>W.note(i%4?92:70,.4,.22,[1,1.6],'triangle'),i*480);return'A jhankri, a village healer. The drum is how he talks to the mountains.'}},
-    {at:[-1.6,7.5],r:1.2,h:1.3,label:'Dip your hands in',lines:['Cold. Very, very cold. People take a full bath in this.','You did your whole face. Respect.']},
-    {at:[-3.2,7.2],r:1.1,h:1.3,label:'Skip a stone',act:()=>throw_()},
-    {at:[-10.6,9.4],r:1.3,h:1.4,label:'Build a stone tower',act:()=>stack()},
-    {at:[-9.2,3.2],r:1.3,h:1.7,label:'Eat dal bhat',lines:['Dal bhat power, 24 hour. The shirt says it, so it is true.','More rice? You did not even answer. It is already on the plate.']},
-    {at:[4,-4],r:1.5,h:2,label:'Take the bus',bus:true}];
-  gate(w,-1.4,-6);return w.finish()});
+PLACES.more={cairn,skip};
 })();

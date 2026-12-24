@@ -282,3 +282,4 @@ body.flying :is(#bar,#stage .card,#found,#spots,#ruler,#signs){visibility:hidden
 @media(max-width:900px){.been{grid-template-columns:minmax(0,1fr);gap:22px}.been .mapwrap{position:static}.atlas.space,:root[data-night] .atlas.space{height:min(108vw,58vh)}.says b{font-size:32px}}
 @media(max-width:700px){#bar a.wide{display:none}}
 .bio{display:grid;gap:14px;font-size:20px;line-height:1.55;max-width:62ch}.bio p{margin:0}.social{display:flex;flex-wrap:wrap;gap:8px}
+.enter3d{margin:1.4rem 0 0}
