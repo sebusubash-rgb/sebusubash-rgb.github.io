@@ -1,7 +1,7 @@
 // "Where I've been": the real globe with a dot on every hike in HIKES (pages.js) and a house on the two homes.
 // globeMap(box,places) fills a box. From far away each land is one dot with a number, close up every place has its own. A land with a single place has no number, that place always shows, and so do the homes.
 // It draws only while something moves. The pictures of the earth are the ones the flight uses.
-function globeMap(box,places){
+function globeMap(box,places,start){
   const R=100,RAD=Math.PI/180,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),mix=(a,b,k)=>a+(b-a)*k,still=matchMedia('(prefers-reduced-motion:reduce)').matches,weak=typeof LOOK!=='undefined'&&LOOK.weak;
   const dir=(lon,lat)=>new THREE.Vector3(Math.cos(lat*RAD)*Math.cos(lon*RAD),Math.sin(lat*RAD),-Math.cos(lat*RAD)*Math.sin(lon*RAD));
   const LANDS=[['nepal','Nepal'],['alps','The Alps'],['sicily','Sicily']].map(([id,name])=>{const l=places.filter(p=>p.land===id&&!p.home),lons=l.map(p=>p.lon),lats=l.map(p=>p.lat);return{id,name,n:l.length,face:(l.find(p=>p.star)||l[0]).face,lon:(Math.min(...lons)+Math.max(...lons))/2,lat:(Math.min(...lats)+Math.max(...lats))/2,wide:(Math.max(...lons)-Math.min(...lons))*Math.cos(lats[0]*RAD),tall:Math.max(...lats)-Math.min(...lats)}});
@@ -80,7 +80,7 @@ function globeMap(box,places){
     add(new THREE.SphereGeometry(R*1.035,96,64),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.BackSide,blending:THREE.AdditiveBlending,vertexShader:'varying vec3 n,v;void main(){vec4 m=modelViewMatrix*vec4(position,1.);v=normalize(-m.xyz);gl_Position=projectionMatrix*m;n=normalize(normalMatrix*normalize(position));}',fragmentShader:'varying vec3 n,v;void main(){float a=pow(clamp(-dot(n,v)*3.4,0.,1.),2.2);gl_FragColor=vec4(vec3(.3,.58,1.)*a*.9,1.);}'}),5);
     let k=7;const rnd=()=>(k=k*16807%2147483647)/2147483647,S=[];for(let i=0;i<900;i++){const z=rnd()*2-1,a=rnd()*6.283,q=Math.sqrt(1-z*z);S.push(q*Math.cos(a)*(R+60),z*(R+60),q*Math.sin(a)*(R+60))}
     const sg=new THREE.BufferGeometry;sg.setAttribute('position',new THREE.Float32BufferAttribute(S,3));const sm=new THREE.PointsMaterial({color:0xfff6e4,size:1.6,sizeAttenuation:false,transparent:true,opacity:.8});junk.push(sg,sm);scene.add(new THREE.Points(sg,sm));
-    size();ready=true;box.classList.add('ready');if(still)Object.assign(view,to);else{view.lon=-20;view.far=whole()*1.25;travel({lon:48,lat:32,far:whole()})}draw();last=performance.now();wake();
+    size();ready=true;box.classList.add('ready');if(still)Object.assign(view,to);else{view.lon=-20;view.far=whole()*1.25;travel({lon:48,lat:32,far:whole()})}draw();last=performance.now();wake();if(start)look(start);
     // the sharper photos for close up come afterwards
     const later=async(D,src,lift,order,from)=>{const t=await picture(src);patch(D,t,lift,order,from);wake()};
     await Promise.all([later({W:5.8,E:16.3,S:44.7,N:49.6},weak?'fly/alps-s.webp':'fly/alps.webp',.012,1,.1),

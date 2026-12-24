@@ -278,16 +278,16 @@ const PAGES={
       make('section',{className:'needs3d'},make('h3',{className:'big',textContent:'Walk around in 3D'}),make('div',{className:'tiles'},...VISITS.map(v=>tile((v.id==='tea'?'#visit-':'#fly-v_')+v.id,make('img',{src:'places/'+v.id+'.webp',alt:'',width:480,height:300,loading:'lazy',decoding:'async'}),v.name,v.line,HERE==='v_'+v.id)))),
       hikes('nepal','My hikes in Nepal'),hikes('alps','My hikes in the Alps'),hikes('sicily','My trip to Sicily')]},
   // every place on the globe, with a list in the order the trips happened
-  map(){const flat=!!window.FLAT||!window.THREE,day=h=>Date.parse((/^\d/.test(h.short)?'':'1 ')+h.short);
+  map(at){const flat=!!window.FLAT||!window.THREE,day=h=>Date.parse((/^\d/.test(h.short)?'':'1 ')+h.short);
     const list=HIKES.filter(h=>h.lon).sort((a,b)=>day(a)-day(b)).map(h=>({id:h.id,name:h.name,when:h.when,where:h.where,land:h.land,lon:h.lon,lat:h.lat,sure:h.sure,face:h.dir+h.face+'-s.webp',href:'#trail-'+h.id,year:h.short.slice(-4),star:h.id==='gosaikunda'||h.id==='schrecksee'}));
     const home="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><path fill="#b3341f" d="M0 0h56v56H0z"/><path fill="#fffaf1" d="M28 13 11 28h5v14h9V32h6v10h9V28h5z"/></svg>');
     const ktm={id:'kathmandu',name:'Kathmandu',home:'home before',where:'Where I lived before',land:'nepal',lon:85.32,lat:27.71,face:home,href:flat?'#about':'#visit-nepal'},now={id:'ingolstadt',name:'Ingolstadt',home:'home now',where:'Where I live now',land:'alps',lon:11.4258,lat:48.7651,face:home,href:'#about'},all=[ktm,...list,now];
     const box=make('div',{className:'atlas space'},make('p',{className:'wait-map',textContent:'Loading the globe'}));let globe=null,t=0;
-    load('map.js').then(()=>{if(!box.isConnected)return;endMap?.();globe=globeMap(box,all);endMap=globe.end}).catch(()=>{box.firstChild.textContent='The globe did not load. All places are in the list.'});
+    load('map.js').then(()=>{if(!box.isConnected)return;endMap?.();globe=globeMap(box,all.map(p=>p.home?p:{...p,href:'#photos-'+p.id}),at);endMap=globe.end}).catch(()=>{box.firstChild.textContent='The globe did not load. All places are in the list.'});
     const row=p=>make('a',{className:'stop'+(p.sure===false?' unsure':''),href:p.href,onpointerenter:e=>{if(e.pointerType==='mouse'){clearTimeout(t);t=setTimeout(()=>globe?.look(p.id),180)}},onpointerleave:()=>clearTimeout(t),onfocus:e=>{if(e.target.matches(':focus-visible'))globe?.look(p.id)}},make('img',{src:p.face,alt:'',width:64,height:64,loading:'lazy'}),make('div',{},make('b',{textContent:p.name}),make('span',{textContent:p.when||p.where}),p.when?make('span',{textContent:p.sure===false?'Draft, not checked yet':p.where}):''));
     const play=make('button',{type:'button',className:'go needs3d',textContent:'Play my trips in order',onclick(){if(play.on){globe?.stop();return}if(!globe)return;play.on=true;play.textContent='Stop';globe.play(()=>{play.on=false;play.textContent='Play my trips in order'})}});
     const years=[...new Set(list.map(p=>p.year))];
-    return[top_('Where I\'ve been',flat?'Every hike and trip, in the order I went.':'Every hike and trip has a dot. Drag the globe to turn it, and pick a dot to open it. The houses are my homes.'),
+    return[top_('Where I\'ve been',flat?'Every hike and trip, in the order I went.':'Every hike and trip has a dot. Drag the globe to turn it, and pick a dot to see the photos from there. The list tells the story of each trip. The houses are my homes.'),
       make('div',{className:'been'},make('div',{className:'mapwrap'},box,make('div',{className:'maptop'},play,make('a',{className:'flylink',href:'#trails',textContent:'See the mountains up close'}))),
         make('div',{className:'line'},make('section',{},row(ktm)),...years.map(y=>make('section',{},make('h3',{textContent:y}),...list.filter(p=>p.year===y).map(row))),make('section',{},make('h3',{textContent:'Now'}),row(now))))]},
   trails(){const LANDS=[['nepal','Nepal'],['alps','The Alps'],['sicily','Sicily']],about={sicily:'Etna and the coast around Catania, with their real shape, drawn 1.9 times taller. Drag to turn.',nepal:'Nepal with its real shape, drawn 5 times taller so you can see the mountains. It is not a map for borders. Drag to turn.',alps:'The Alps between the Allgäu and the Inn, with their real shape, drawn 1.9 times taller. Drag to turn.'};
@@ -299,8 +299,9 @@ const PAGES={
     make('div',{className:'mapwrap'},make('div',{className:'maptop'},tabs,make('a',{className:'flylink',href:'#map',textContent:'All of them on the globe'}),fly),hold,note),
     ...LANDS.map(([id,t])=>{const l=HIKES.filter(h=>h.land===id);return make('section',{className:'trip'},make('div',{className:'row'},make('h3',{className:'big',textContent:t}),id==='nepal'?make('a',{className:'needs3d',href:'#visit-nepal',textContent:'Explore Nepal in 3D'}):''),make('div',{className:'hikes real n'+l.length%3},...l.map(card)))})]},
 
-  photos(){return[top_('Photos','From my hikes and trips. Click one to see it large.'),
-    ...HIKES.map(h=>make('section',{className:'trip'},make('div',{className:'row'},make('h3',{className:'big',textContent:h.name}),make('a',{href:'#trail-'+h.id,textContent:h.city?'See this trip':'See this hike'})),gallery(h.pics.map(p=>[h,...p]))))]},
+  // every photo and clip, trip by trip: archive.js
+  photos(id){const box=make('div',{className:'archive'});load('archive.js').then(()=>{if(box.isConnected)ARCHIVE(box,id)}).catch(()=>{const a=make('a',{className:'go',href:'https://sebusubash-rgb.github.io/#photos',textContent:'Open the photos on the live site'});box.replaceChildren(make('div',{className:'fin'},a))});
+    return[top_('Photos','Every trip in order, from 2022 until now. Pick one, or just keep scrolling.'),box]},
 
   about(){return[top_('About me','I\'m Subash Hamal.'),
     make('div',{className:'bio'},...['I\'m from Nepal and lived in Kathmandu before. Now I live in Ingolstadt, Germany.',
