@@ -126,6 +126,7 @@ body.reading #found{display:none}body>#found{position:fixed;z-index:6}
 .row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
 .row h2{font-size:clamp(32px,4.4vw,50px)}
 small{font-size:14px;color:var(--soft);max-width:88ch}
+.reads{color:var(--soft);line-height:2}.reads b{font-weight:500;margin-right:8px}.reads a{display:inline-block;margin-right:14px}
 #list{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}#list:empty{display:none}
 #list .card{position:static;opacity:1;visibility:visible;width:auto;box-shadow:none}
 

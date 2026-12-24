@@ -214,6 +214,10 @@ for(const e of['pointerover','touchstart','focusin'])addEventListener(e,q=>{cons
 // the stops on the climb: height and name. #climb-<height> goes straight to one
 const CLIMB=[[2000,'The river'],[2600,'The tea house'],[3300,'The bridge'],[5364,'Base camp'],[5650,'The icefall'],[6400,'Camp 2'],[7906,'South Col'],[8849,'The summit']];
 const leave=()=>{try{history.pushState(null,'',location.pathname+location.search)}catch{location.hash='climb'}window.openPage()};
+// every hike has a plain address of its own (made by build.mjs), so a shared link shows its picture and name
+const LIVE='https://sebusubash-rgb.github.io',cleanUrl=h=>(window.claude||!/^http/.test(location.protocol)?LIVE:location.origin)+'/trails/'+h.id+'/';
+const shareBtn=h=>{const say='Share this '+(h.city?'trip':'hike'),b=make('button',{type:'button',className:'go plain',textContent:say});
+  b.onclick=async()=>{const url=cleanUrl(h);try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({title:h.name,url});else{await navigator.clipboard.writeText(url);b.textContent='Link copied';setTimeout(()=>b.textContent=say,2000)}}catch(e){if(e?.name!=='AbortError')b.replaceWith(make('a',{href:url,textContent:url}))}};return b};
 const make=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 
 // a rubber stamp, drawn by hand on a canvas
@@ -362,7 +366,7 @@ const PAGES={
     if(h.wish)out.push(make('section',{className:'wish'},make('h3',{textContent:h.wishTitle||'What I wish I knew'}),make('ul',{},...h.wish.map(t=>make('li',{textContent:t})))));
     if(h.lon)out.push(make('section',{className:'mapwrap'},make('h3',{className:'big',textContent:'Where it is'}),make('p',{className:'lead',textContent:h.where+'.'+(h.fact?' '+h.fact:'')}),atlas(h.land,h.id,'zoomed'),h.visit?make('div',{className:'needs3d'},make('a',{className:'go',href:'#visit-'+h.visit,textContent:h.id==='gosaikunda'?'Walk around the real lake in 3D':'Walk around '+h.name+' in 3D'}),h.id==='gosaikunda'?make('p',{className:'lead',textContent:'The lake, the hills and every house stand where they really are. Hotel Tibet, the bells and the tridents are built from my photos. My photos show only one corner of the temple, so the rest of it is a guess.'}):''):''));
     if(h.clips.length)out.push(make('section',{className:h.tall?'films tall':'films'},...h.clips.map(([n,t])=>make('figure',{},clip(h,n,t),make('figcaption',{textContent:t})))));
-    out.push(make('div',{className:'row'},make('a',{className:'go',href:'#card-'+h.id,textContent:h.city?'Send a postcard from here':'Send a postcard from this hike'}),make('a',{className:'next',href:'#trail-'+next.id},photo(next,next.face),make('span',{},next.city?'Next trip':'Next hike',make('b',{textContent:next.name})))),
+    out.push(make('div',{className:'row'},make('a',{className:'go',href:'#card-'+h.id,textContent:h.city?'Send a postcard from here':'Send a postcard from this hike'}),shareBtn(h),make('a',{className:'next',href:'#trail-'+next.id},photo(next,next.face),make('span',{},next.city?'Next trip':'Next hike',make('b',{textContent:next.name})))),
       make('div',{className:'row onward'},make('b',{textContent:'Where to now?'}),make('div',{},canFly(next.id)?make('a',{className:'go needs3d',href:'#fly-'+next.id,textContent:'Fly to '+next.name}):'',' ',canFly(h.id)?make('a',{className:'go plain needs3d',href:'#soar-'+h.id,textContent:'Take off from here'}):'',' ',make('a',{className:'go plain',href:'#world',textContent:'Go anywhere'}),' ',make('a',{className:'go plain needs3d',href:'#climb-8849',textContent:'Top of Everest'}))));
     return out},
 
@@ -378,7 +382,7 @@ const PAGES={
     const blob=()=>new Promise(r=>canvas.toBlob(r,'image/jpeg',.92));
     const form=make('form',{},make('label',{textContent:'Your message'},line),make('label',{textContent:'Your name'},from),make('div',{className:'row'},save),note);
     form.onsubmit=async e=>{e.preventDefault();const b=await blob(),filename='postcard-'+h.id+'.jpg';
-      try{const f=new File([b],filename,{type:'image/jpeg'});if(!window.claude&&navigator.canShare?.({files:[f]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[f],title:h.name,url:location.href});return}
+      try{const f=new File([b],filename,{type:'image/jpeg'});if(!window.claude&&navigator.canShare?.({files:[f]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[f],title:h.name,url:h===SUMMIT?location.origin+'/':cleanUrl(h)});return}
         if(window.claude){const d=await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(r,4000,null))]);if(!d)throw 0;await d.save({filename,data:b});note.textContent='Saved.';return}
         const a=make('a',{href:URL.createObjectURL(b),download:filename});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);note.textContent='Saved.'}
       catch(err){if(err?.name!=='AbortError')note.textContent='To keep it, right-click the picture, or press and hold it on a phone, then choose save.'}};
@@ -389,14 +393,14 @@ const PAGES={
 
 // show the page named in the address, such as #trails or #trail-first
 {
-  const sheet=document.getElementById('sheet'),page=document.getElementById('page');let before=null;const $t=()=>{const h=document.getElementById('sheetTitle');h.tabIndex=-1;return h};
+  const sheet=document.getElementById('sheet'),page=document.getElementById('page');let before=null;const siteTitle=document.title;const $t=()=>{const h=document.getElementById('sheetTitle');h.tabIndex=-1;return h};
   const show=()=>{const [k,id]=location.hash.slice(1).split('-');show.n=(show.n||0)+1;if(k==='fly'&&canFly(id)){load('flight.js').then(()=>FLY.go(id)).catch(leave);return}if(k==='soar'&&canSoar(id)){load('soar.js').then(()=>SOAR.go(id,show.n===1)).catch(leave);return}if(window.SOARING)SOAR.stop();if(window.FLYING)FLY.stop();endMap?.();endMap=null;if(k==='climb'&&+id){leave();HERE='everest';window.climbTo?.(+id);return}if(k==='walk'||(k==='play'&&GAMES.some(g=>g.id===id))||(k==='visit'&&VISITS.some(v=>v.id===id))){leave();HERE=k==='visit'&&id!=='tea'?'v_'+id:'everest';PLAY(k==='walk'?'walk':id);return}
     if(k==='trail'&&HIKES.some(h=>h.id===id&&h.land!=='sicily'))HERE=id;const f=Object.hasOwn(PAGES,k)&&PAGES[k];if(!f&&!HERE.startsWith('v_'))HERE='everest';
     document.querySelectorAll('#bar a').forEach(a=>{const on=a.hash==='#'+k||(a.hash==='#trails'&&k==='trail');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-    document.body.classList.toggle('reading',!!f);
+    document.body.classList.toggle('reading',!!f);if(!f)document.title=siteTitle;
     if(!f){if(!sheet.hidden){sheet.hidden=true;page.replaceChildren();before?.focus?.({preventScroll:true})}window.dispatchEvent(new Event('sheet'));return}
     if(sheet.hidden)before=document.activeElement;
-    sheet.hidden=false;page.replaceChildren(...f(id));sheet.scrollTop=0;if(['trail','trails','world'].includes(k)&&!matchMedia('(pointer:coarse)').matches){clearTimeout(show.t);show.t=setTimeout(()=>{if(!sheet.hidden)readyToFly(...new Set([HERE==='alps'||HIKES.some(h=>h.id===HERE&&h.land==='alps')?'alps':'nepal']))},1800)}$t().focus({preventScroll:true});window.dispatchEvent(new Event('sheet'))};
+    sheet.hidden=false;page.replaceChildren(...f(id));document.title=document.getElementById('sheetTitle').textContent+' | Subash Hamal';sheet.scrollTop=0;if(['trail','trails','world'].includes(k)&&!matchMedia('(pointer:coarse)').matches){clearTimeout(show.t);show.t=setTimeout(()=>{if(!sheet.hidden)readyToFly(...new Set([HERE==='alps'||HIKES.some(h=>h.id===HERE&&h.land==='alps')?'alps':'nepal']))},1800)}$t().focus({preventScroll:true});window.dispatchEvent(new Event('sheet'))};
   addEventListener('hashchange',show);addEventListener('popstate',show);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden){e.preventDefault();leave()}});
   window.openPage=show;

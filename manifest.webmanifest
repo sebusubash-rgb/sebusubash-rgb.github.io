@@ -1,0 +1,44 @@
+{
+ "id": "/",
+ "name": "Subash Hamal",
+ "short_name": "Subash",
+ "description": "Climb Everest in 3D by scrolling, walk around Kathmandu, and read about my real hikes in Nepal and the Alps, with photos, videos, maps and costs.",
+ "lang": "en",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#0d1626",
+ "theme_color": "#18202a",
+ "icons": [
+  {
+   "src": "/icons/192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/512-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Trails",
+   "url": "/trails/"
+  },
+  {
+   "name": "Photos",
+   "url": "/photos/"
+  },
+  {
+   "name": "3D places",
+   "url": "/places/"
+  }
+ ]
+}

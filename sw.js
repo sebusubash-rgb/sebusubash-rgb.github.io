@@ -1,0 +1,14 @@
+// made by build.mjs. Always asks the internet first, so nobody gets an old site. The saved copy is only for when there is no internet.
+// Only these pages and small pictures are kept, never the 3D files or the videos.
+const SAVED='saved-940ee77a88',SEEN='seen-1',SAVE=["/offline/","/trails/","/trails/gosaikunda/","/trails/amayangri/","/trails/sailung/","/trails/catania/","/trails/soinsee/","/trails/seebensee/","/trails/schrecksee/","/trails/herzogstand/","/trails/mittenwald/","/trails/schoenfeld/","/trails/tegernsee/","/photos/","/places/","/about/","/style.css?575cc0a8","/static.css","/static.js","/favicon.svg","/icons/192.png","/hikes/gosaikunda-phone-31-s.webp","/hikes/nepal-jan2025-phone-06-s.webp","/hikes/sailung-phone-010-s.webp","/hikes/sicily-2743-32-s.webp","/hikes/soinsee-2668-15-s.webp","/hikes/austria-2557-14-s.webp","/hikes/schrecksee-2390-71-s.webp","/hikes/herzogstand-2298-13-s.webp","/hikes/mittenwald-2226-13-s.webp","/hikes/schoenfeldhuette-2135-25-s.webp","/hikes/tegernsee-2124-32-s.webp"];
+const NOPIC='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice"><path fill="#d9d1c2" d="M0 0h480v270H0z"/><path fill="#c4baa7" d="M90 220 210 80l48 60 36-36 100 116z"/></svg>';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(SAVED).then(c=>c.addAll(SAVE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>/^(saved|seen)-/.test(k)&&k!==SAVED&&k!==SEEN).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+const page=async u=>{const c=await caches.open(SAVED),p=u.pathname.replace(/index\.html$/,'').replace(/([^/])$/,'$1/');return p!=='/'&&await c.match(p)||c.match('/offline/')};
+// a picture or font somebody already looked at, at most 90 of them
+const keep=async(q,r)=>{const c=await caches.open(SEEN);await c.put(q,r);const l=await c.keys();for(const k of l.slice(0,Math.max(0,l.length-90)))await c.delete(k)};
+self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET')return;
+  if(q.mode==='navigate'){if(u.origin===location.origin&&!/\.(webp|jpg|mp4|xml|txt)$/.test(u.pathname))e.respondWith(navigator.onLine?fetch(q).catch(()=>page(u)):page(u));return}
+  const font=/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname),own=u.origin===location.origin&&(/^\/(static\.(css|js)|style\.css|favicon\.svg|icons\/192\.png)$/.test(u.pathname)||/^\/(hikes\/.*-s|archive\/.*-t|places\/.*)\.webp$/.test(u.pathname));
+  if(!font&&!own)return;
+  e.respondWith(fetch(q).then(r=>{if((r.ok||r.type==='opaque')&&(font||u.pathname.endsWith('.webp')))e.waitUntil(keep(q,r.clone()).catch(()=>{}));return r}).catch(async()=>await caches.match(q,{ignoreVary:true})||await caches.match(q,{ignoreSearch:true,ignoreVary:true})||(u.pathname.endsWith('.webp')?new Response(NOPIC,{headers:{'content-type':'image/svg+xml'}}):Response.error())))});

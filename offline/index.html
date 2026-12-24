@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You are offline | Subash Hamal</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#18202a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Khand:wght@500;600&family=Mukta:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css?575cc0a8">
+<link rel="stylesheet" href="/static.css">
+
+</head>
+<body class="still">
+<header id="bar"><nav aria-label="Pages"><a href="/">Home</a><a href="/trails/">Trails</a><a class="wide" href="/places/">3D places</a><a href="/photos/">Photos</a><a href="/about/">About</a></nav></header>
+<main id="page">
+<script>{const [k,id]=location.hash.slice(1).split('-'),to=k==='trail'&&/^[a-z]+$/.test(id||'')?'/trails/'+id+'/':{trails:1,about:1,photos:1}[k]?'/'+k+'/':'';if(to)location.replace(to)}</script>
+<div class="top"><div><h1>You are offline</h1><p class="lead">The 3D mountains need internet. The hikes are saved here, so you can still read them.</p></div></div>
+<ul class="plainlist"><li><a href="/trails/gosaikunda/">Gosaikunda</a>, Rasuwa, Nepal</li><li><a href="/trails/amayangri/">Ama Yangri</a>, Helambu, Sindhupalchok, Nepal</li><li><a href="/trails/sailung/">Sailung</a>, Dolakha and Ramechhap, Nepal</li><li><a href="/trails/catania/">Catania</a>, On the east coast of Sicily, Italy</li><li><a href="/trails/soinsee/">Soinsee</a>, Mangfall Mountains, Germany</li><li><a href="/trails/seebensee/">Seebensee</a>, Mieming Range, Tyrol, Austria</li><li><a href="/trails/schrecksee/">Schrecksee</a>, Allgäu Alps, Germany</li><li><a href="/trails/herzogstand/">Herzogstand</a>, Bavarian Prealps, Germany</li><li><a href="/trails/mittenwald/">Mittenwald</a>, Below the Karwendel, Germany</li><li><a href="/trails/schoenfeld/">Schönfeldhütte</a>, Mangfall Mountains, Germany</li><li><a href="/trails/tegernsee/">Tegernsee</a>, Upper Bavaria, Germany</li></ul>
+<div class="acts"><button class="go" type="button" onclick="location.reload()">Try again</button></div>
+</main>
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
+</body>
+</html>
