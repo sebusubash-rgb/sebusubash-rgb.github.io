@@ -14,7 +14,7 @@
 #soar .gauge{position:absolute;left:max(12px,2vw);top:max(12px,env(safe-area-inset-top));display:flex;gap:18px;padding:9px 30px 7px 16px;border-radius:5px;background:#18202ae0;pointer-events:none}
 .gauge p{display:grid;min-width:84px}.gauge b,.gauge span{font:600 27px/1 Khand,sans-serif;font-variant-numeric:tabular-nums}.gauge small{font-size:14px;line-height:1.25;color:#cfd5d8}
 .gauge i{position:absolute;right:11px;top:50%;width:6px;height:23px;margin-top:-23px;border-radius:2px;background:#ff9d7a;transform-origin:50% 100%}.gauge i.up{background:#8fe08a}
-#soar .say{position:absolute;left:50%;top:max(84px,11vh);max-width:min(560px,calc(100% - 28px));width:max-content;transform:translateX(-50%);padding:8px 18px;border-radius:5px;background:#18202ae0;font-size:19px;line-height:1.35;text-align:center;opacity:0;transition:opacity .4s;pointer-events:none}
+#soar .say{position:absolute;left:50%;top:max(84px,11vh);right:auto;bottom:auto;max-width:min(560px,calc(100% - 28px));width:max-content;transform:translateX(-50%);padding:8px 18px;border-radius:5px;background:#18202ae0;font-size:19px;line-height:1.35;text-align:center;opacity:0;transition:opacity .4s;pointer-events:none}
 #soar .say.on,#soar .say:last-child{opacity:1}
 #soar .holds{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;padding:0 12px;pointer-events:none}
 .hold{min-height:50px;padding:4px 22px;border:0;border-radius:4px;background:#18202ae0;color:#fffaf3;font:600 17px Mukta,sans-serif;cursor:pointer;pointer-events:auto;touch-action:none}
