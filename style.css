@@ -283,3 +283,6 @@ body.flying :is(#bar,#stage .card,#found,#spots,#ruler,#signs){visibility:hidden
 @media(max-width:700px){#bar a.wide{display:none}}
 .bio{display:grid;gap:14px;font-size:20px;line-height:1.55;max-width:62ch}.bio p{margin:0}.social{display:flex;flex-wrap:wrap;gap:8px}
 .enter3d{margin:1.4rem 0 0}
+
+#busy{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5000;margin:0;padding:.7rem 1.2rem;border-radius:6px;background:rgba(20,28,36,.9);color:#fffaf3;display:flex;align-items:center;gap:.6rem;font-size:1.05rem}#busy[hidden]{display:none}
+#busy i{width:1em;height:1em;border-radius:50%;border:2px solid #fffaf355;border-top-color:#fffaf3;animation:busy .8s linear infinite}@keyframes busy{to{transform:rotate(1turn)}}

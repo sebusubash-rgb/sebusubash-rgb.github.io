@@ -24,7 +24,7 @@ async function makeEverest(gl,{weak,phone,still,CAM}){
   const photo=i=>{const x=new THREE.Texture(i);x.flipY=false;x.minFilter=THREE.LinearMipmapLinearFilter;x.anisotropy=tex.anisotropy;x.needsUpdate=true;return x};
 
   // A fan of points spreading from the viewer, so detail goes where it is seen.
-  const EYE=[CAM[0],CAM[2]+3],cols=weak?401:617,rows=weak?360:440,half=phone?.72:.86;
+  const EYE=[CAM[0],CAM[2]+3],cols=phone?321:weak?401:617,rows=phone?288:weak?360:440,half=phone?.72:.86;
   const pos=new Float32Array(cols*rows*3);
   for(let j=0,p=0;j<rows;j++){
     const d=2.5*Math.pow(46/2.5,j/(rows-1));

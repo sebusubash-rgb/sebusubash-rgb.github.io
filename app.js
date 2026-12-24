@@ -121,16 +121,18 @@ async function start(){
   const [CAM,AIM]=window.TRY||(tallNow?[[-1.2,9.9,18.5],[-.1,6.2]]:[[-1,9.4,17.6],[-.15,6.75]]);
   const gl=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!LOOK.rich,powerPreference:'high-performance'});
   gl.setClearColor(0,0);gl.autoClear=false;gl.outputEncoding=THREE.sRGBEncoding;gl.shadowMap.enabled=true;gl.shadowMap.type=THREE.PCFSoftShadowMap;gl.shadowMap.autoUpdate=false;
-  const E=await makeEverest(gl,{weak,phone,still,CAM}),Y=makeValley({weak,phone});
+  // a short break between the big steps, so the page can paint and scroll while the mountains are made
+  const breathe=()=>new Promise(r=>setTimeout(r,0));
+  const E=await makeEverest(gl,{weak,phone,still,CAM});await breathe();const Y=makeValley({weak,phone});await breathe();
   const {cam,at,ground,top}=E,U=E.U,look=new THREE.Vector3,from=new THREE.Vector3,v=new THREE.Vector3,v2=new THREE.Vector3;
   // the yeti: high on the route, only after dark
   const yeti=makeWild(new THREE.MeshLambertMaterial({vertexColors:true})).yeti(),yg=E.byHeight(6900),yp=at(yg);yeti.o.scale.setScalar(.17);
   {const x=yp.x+(YETI[0]),z=yp.z+(YETI[1]);yeti.o.position.set(x,ground(x,z)-.03,z)}E.scene.add(yeti.o,new THREE.HemisphereLight(0xc9dcff,0x33415c,.75));const ym=new THREE.DirectionalLight(0xdfe9ff,.7);ym.position.set(3,6,5);E.scene.add(ym);
   // the same hiker as in the village
   const walker=makeWild(new THREE.MeshLambertMaterial({vertexColors:true,transparent:true})).person({pack:true,walk:true});E.scene.add(walker.o);
-  const high=makeHigh(E,{phone,weak});const G0=E.byHeight(CAMP);HIGH.PACE[0][1]=G0;const gAt=s=>HIGH.at(routeAt(s));let rung=null,rungs=-1;let step=0,lastG=-1,go=0;ROUTE=u=>Math.max(CAMP,E.altAt(HIGH.at(u)));
+  await breathe();const high=makeHigh(E,{phone,weak});const G0=E.byHeight(CAMP);HIGH.PACE[0][1]=G0;const gAt=s=>HIGH.at(routeAt(s));let rung=null,rungs=-1;let step=0,lastG=-1,go=0;ROUTE=u=>Math.max(CAMP,E.altAt(HIGH.at(u)));
 
-  let W=0,H=0,scale=1,t=still?LENGTH:0,mx=0,my=0,sx=0,sy=0,clock=0,last=0,raf=0,seen=true,scroll=0,target=skyNow(),current=target,lastMix=-1;
+  let W=0,H=0,scale=(()=>{try{return Math.min(1,+sessionStorage.getItem('sharp')||1)}catch{return 1}})(),t=still?LENGTH:0,mx=0,my=0,sx=0,sy=0,clock=0,last=0,raf=0,seen=true,scroll=0,target=skyNow(),current=target,lastMix=-1;
   const B=scrollFor(CAMP),valleyAt=s=>clamp((heightAt(s)-LOW)/(CAMP-LOW));
 
   function light(k){
@@ -242,7 +244,7 @@ async function start(){
     for(let i=0;i<(phone?70:120);i++){const e=r()*2*(w+h),x=e<w?e:e<w+h?w:e<2*w+h?e-w-h:0,y=e<w?0:e<w+h?e-w:e<2*w+h?h:e-2*w-h,corner=1-Math.min(1,Math.min(Math.hypot(x,y),Math.hypot(w-x,y),Math.hypot(x,h-y),Math.hypot(w-x,h-y))/(D*.7));arm(x,y,Math.atan2(h/2-y,w/2-x)+(r()-.5)*1.5,D*(.05+r()*.07+corner*.14),4)}}
 
   let slow=0,count=0,calm=still;
-  function pace(ms){if(ms>250)return;slow+=ms;if(++count<(t<LENGTH?20:30))return;const avg=slow/count;slow=count=0;if(avg>24&&LOOK.slower())size();else if(avg>24&&scale>.5){scale=Math.max(.5,scale*.78);size()}else if(avg>60&&t>=LENGTH)calm=true}
+  function pace(ms){if(ms>250)return;slow+=ms;if(++count<(t<LENGTH?20:30))return;const avg=slow/count;slow=count=0;if(avg>24&&LOOK.slower())size();else if(avg>24&&scale>.5){scale=Math.max(.5,scale*.78);size();try{sessionStorage.setItem('sharp',scale)}catch{}}else if(avg>60&&t>=LENGTH)calm=true}
   function loop(now){
     raf=0;const ms=last?now-last:16;last=now;pace(ms);const dt=Math.min(ms,90)/1000;
     if(audio&&!audio.off&&!indoors()){const y=Y.land.folk.you,[fx,fp]=Y.land.fire,b=scrollFor(CAMP);guitar(clock,takeover?y?Math.exp(-Math.hypot(y.x-fx,y.p-fp)/5):0:ease(scroll,b-.09,b-.01)*(1-ease(scroll,b+.03,b+.055)))}

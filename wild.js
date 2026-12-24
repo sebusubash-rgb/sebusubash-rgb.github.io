@@ -6,9 +6,12 @@ function makeWild(material){
   const ball=new THREE.SphereGeometry(1,LOOK.weak?14:20,LOOK.weak?10:15),cone=new THREE.ConeGeometry(1,1,8),tube=new THREE.CylinderGeometry(1,.8,1,LOOK.weak?12:18),slim=new THREE.CylinderGeometry(1,.55,1,LOOK.weak?12:18);
   const at=(x,y,z,sx,sy=sx,sz=sx,rx=0,ry=0,rz=0)=>new THREE.Matrix4().compose(V(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),V(sx,sy,sz));
   for(const[g,h]of[[ball,'ball'],[cone,'cone'],[tube,'cyl'],[slim,'cyl']])LOOK.hint(g,h);let made=null;
-  const mesh=list=>{const P=[],N=[],C=[],X=[],k=new THREE.Color;
-    for(const[g,m,c]of list){LOOK.tag(X,X.length,g,m,c,made==='person'?(SKINS.has(c)?'skin':LOOK.K.cloth):made==='fur'?LOOK.K.fur:'kit');const q=g.toNonIndexed().applyMatrix4(m);P.push(...q.attributes.position.array);N.push(...q.attributes.normal.array);if(q.attributes.color){C.push(...q.attributes.color.array);continue}k.set(c).convertSRGBToLinear();for(let i=0;i<q.attributes.position.count;i++)C.push(k.r,k.g,k.b)}
-    const g=new THREE.BufferGeometry;[['position',P],['normal',N],['color',C]].forEach(([n,a])=>g.setAttribute(n,new THREE.Float32BufferAttribute(a,3)));g.setAttribute('tx',new THREE.Float32BufferAttribute(X,4));return new THREE.Mesh(g,material)};
+  // every body is many small shapes baked into one: written straight into typed arrays, because phones have to make dozens of them
+  const flat=new WeakMap,open=g=>{let q=flat.get(g);if(!q){const n=g.index?g.toNonIndexed():g,a=n.attributes;flat.set(g,q={P:a.position.array,N:a.normal.array,C:a.color?.array,n:a.position.count})}return q},NM=new THREE.Matrix3;
+  const mesh=list=>{let n=0;for(const q of list)n+=open(q[0]).n;const P=new Float32Array(n*3),N=new Float32Array(n*3),C=new Float32Array(n*3),X=[],k=new THREE.Color;let o=0;
+    for(const[g,m,c]of list){LOOK.tag(X,X.length,g,m,c,made==='person'?(SKINS.has(c)?'skin':LOOK.K.cloth):made==='fur'?LOOK.K.fur:'kit');const q=open(g),A=q.P,B=q.N,e=m.elements,f=NM.getNormalMatrix(m).elements;if(q.C)C.set(q.C,o);else k.set(c).convertSRGBToLinear();
+      for(let i=0,l=q.n*3;i<l;i+=3,o+=3){let x=A[i],y=A[i+1],z=A[i+2];P[o]=e[0]*x+e[4]*y+e[8]*z+e[12];P[o+1]=e[1]*x+e[5]*y+e[9]*z+e[13];P[o+2]=e[2]*x+e[6]*y+e[10]*z+e[14];x=B[i];y=B[i+1];z=B[i+2];const a=f[0]*x+f[3]*y+f[6]*z,b=f[1]*x+f[4]*y+f[7]*z,d=f[2]*x+f[5]*y+f[8]*z,r=1/(Math.sqrt(a*a+b*b+d*d)||1);N[o]=a*r;N[o+1]=b*r;N[o+2]=d*r;if(!q.C){C[o]=k.r;C[o+1]=k.g;C[o+2]=k.b}}}
+    const g=new THREE.BufferGeometry;[['position',P],['normal',N],['color',C]].forEach(([n,a])=>g.setAttribute(n,new THREE.BufferAttribute(a,3)));g.setAttribute('tx',new THREE.Float32BufferAttribute(X,4));return new THREE.Mesh(g,material)};
   const joint=(parent,x,y,z,list)=>{const m=mesh(list);m.position.set(x,y,z);parent.add(m);return m};
   const both=f=>[-1,1].flatMap(f);
 

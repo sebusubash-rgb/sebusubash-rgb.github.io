@@ -126,7 +126,10 @@ const win=id=>{const first=!wonOn(id);if(first)try{localStorage.setItem('won-'+i
 // the walk and the games are only loaded when somebody asks for them
 const load=src=>load[src]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete load[src];no()};document.head.append(s)});
 const world=()=>window.WORLD||window.FLAT?Promise.resolve():new Promise(r=>addEventListener('world',r,{once:true}));
-async function PLAY(id){try{await world();if(window.WORLD){await load('range.js');await Promise.all([load('nepaldata.js'),load('highrange.js')]);await load('places.js');await load('sacred.js');await load('gosaidata.js');await load('gosaikunda.js');await load('nepal.js');await load('walk.js');if(id==='lukla'||id==='bag')await load('play3d.js')}await load('games.js');if(id==='walk')return WALK.enter();if(VISITS.some(v=>v.id===id))return WALK.visit(id);if(id==='bridge')return WALK.on?WALK.startBridge():WALK.enter('bridge');GAMEBOX.open(id)}catch(e){console.error(e)}}
+// all at the same time over the network, but run in this order
+const line=list=>Promise.all(list.map(src=>load[src]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.async=false;s.onload=ok;s.onerror=()=>{delete load[src];no()};document.head.append(s)})));
+const busy=on=>{let b=document.getElementById('busy');if(!b){b=make('p',{id:'busy',role:'status'},make('i',{}),'Getting ready');document.body.append(b)}b.hidden=!on;return on?new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30))):0};
+async function PLAY(id){const first=!load['walk.js'];try{if(first)await busy(true);await world();if(window.WORLD){await line(['range.js','nepaldata.js','highrange.js','places.js','sacred.js','gosaidata.js','gosaikunda.js','nepal.js','walk.js']);if(id==='lukla'||id==='bag')await load('play3d.js')}await load('games.js');if(id==='walk')return WALK.enter();if(VISITS.some(v=>v.id===id))return WALK.visit(id);if(id==='bridge')return WALK.on?WALK.startBridge():WALK.enter('bridge');GAMEBOX.open(id)}catch(e){console.error(e)}finally{if(first)setTimeout(()=>busy(false),500)}}
 const FACE={ // simple faces for the animal stamps
   panda(g){g.beginPath();g.arc(0,-46,40,0,7);g.stroke();for(const s of[-1,1]){g.beginPath();g.moveTo(s*16,-82);g.lineTo(s*44,-102);g.lineTo(s*38,-62);g.stroke();g.beginPath();g.ellipse(s*15,-50,6,8,0,0,7);g.fill();g.beginPath();g.moveTo(s*17,-38);g.lineTo(s*26,-20);g.stroke()}g.beginPath();g.ellipse(0,-34,7,5,0,0,7);g.fill()},
   yak(g){g.beginPath();g.ellipse(0,-42,28,38,0,0,7);g.stroke();for(const s of[-1,1]){g.beginPath();g.moveTo(s*20,-68);g.quadraticCurveTo(s*76,-62,s*58,-110);g.stroke();g.beginPath();g.arc(s*12,-50,5,0,7);g.fill();g.beginPath();g.arc(s*7,-20,3,0,7);g.fill()}g.beginPath();for(let i=-3;i<4;i++){g.moveTo(i*7,-80);g.lineTo(i*6,-62)}g.stroke()},
@@ -219,7 +222,9 @@ function big(list,i){const box=make('dialog',{id:'big'}),row=make('div',{classNa
 const gallery=list=>{const mixed=list.some(p=>p[3]),box=make('div',{className:mixed?'pics mixed':'pics real'},...list.map(([h,n,t,r=1.78],i)=>{const f=make('figure',{},make('button',{type:'button',onclick:()=>big(list,i)},photo(h,n,t)),make('figcaption',{textContent:t}));if(mixed)f.style.setProperty('--r',r);return f}));return box};
 // the 3D map is loaded when a page with a map opens, and thrown away when that page closes
 let endMap=null;const atlas=(land,focus,cls='')=>{const box=make('div',{className:'atlas '+cls},make('p',{className:'wait-map',textContent:'Loading the map'}));
-  Promise.all([load({nepal:'nepalphoto.js',alps:'alpsdata.js',sicily:'sicilydata.js'}[land]),load('alps.js')]).then(()=>{if(box.isConnected){endMap?.();endMap=alpsMap(box,{focus,land})}}).catch(()=>{box.firstChild.textContent='The map did not load. The hikes are listed below.'});return box};
+  const go=()=>Promise.all([load({nepal:'nepalphoto.js',alps:'alpsdata.js',sicily:'sicilydata.js'}[land]),load('alps.js')]).then(()=>{if(box.isConnected){endMap?.();endMap=alpsMap(box,{focus,land})}}).catch(()=>{box.firstChild.textContent='The map did not load. The hikes are listed below.'});
+  // the maps are big files: fetched only when somebody scrolls near them
+  const io=new IntersectionObserver(([v])=>{if(v.isIntersecting){io.disconnect();go()}},{rootMargin:'500px'});io.observe(box);return box};
 
 // links on the About page: ['Instagram','https://...']. Only addresses Subash has confirmed
 const LINKS=[['LinkedIn','https://www.linkedin.com/in/sebusubash'],['TikTok','https://www.tiktok.com/@anibye_']];
