@@ -161,4 +161,4 @@ PLACES.add('gosaikunda',T=>{
     {at:[TW[0]+1.6,TW[1]-1.6],r:1.7,h:2.2,label:'Look at the stone tower',say:'Somebody carried every one of these stones up here.'},
     {at:[-31,-7.4],r:1.5,h:1.7,label:'Bring in the fog',act(){foggy=foggy?0:1;return foggy?'This is how I saw it. August, middle of the monsoon.':'And there it is, all of it.'}},
     {at:[HP[0]+2,HP[1]+1.4],r:1.8,h:2.2,label:'Fly somewhere else',bus:true},{at:w.gate,r:1.8,h:2,label:'Walk out on the trail',out:true}];
-  return w.finish()});
+  w.warm=true;return w.finish()});

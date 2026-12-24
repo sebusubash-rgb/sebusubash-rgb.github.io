@@ -32,10 +32,14 @@ const LOOK=(()=>{
     return h==='cone'||h==='ball'?K.none:K.paint}
   const tint=(g,h)=>(g.hint=h,g),ax=V(0,0,0),bb=V(0,0,0),pv=V(0,0,0);
   // writes, for each corner of a part, where it sits on the part (in real size) and what it is made of
-  function tag(out,o,g0,m,hex,where,big=1){const k=g0.kind||kind(hex,g0,where),e=m.elements,a=g0.attributes.position,n0=g0.index,n=n0?n0.count:a.count,s=[Math.hypot(e[0],e[1],e[2]),Math.hypot(e[4],e[5],e[6]),Math.hypot(e[8],e[9],e[10])].map(q=>q*big),own=g0.attributes.tx;
+  function tag_(out,o,g0,m,hex,where,big=1){const k=g0.kind||kind(hex,g0,where),e=m.elements,a=g0.attributes.position,n0=g0.index,n=n0?n0.count:a.count,s=[Math.hypot(e[0],e[1],e[2]),Math.hypot(e[4],e[5],e[6]),Math.hypot(e[8],e[9],e[10])].map(q=>q*big),own=g0.attributes.tx;
     if(!g0.boundingBox)g0.computeBoundingBox();g0.boundingBox.getSize(bb);const f=(e[12]*3.17+e[13]*7.31+e[14]*5.77)%11,z=[bb.x*s[0],bb.y*s[1],bb.z*s[2]];let r=0;if(k===K.wood||k===K.bark)r=z[0]>=z[1]&&z[0]>=z[2]?1:z[1]>=z[2]?2:0;
-    for(let i=0;i<n;i++){const j=n0?n0.getX(i):i;if(own){out[o++]=own.getX(j);out[o++]=own.getY(j);out[o++]=own.getZ(j);out[o++]=own.getW(j);continue}
-      const x=a.getX(j)*s[0],y=a.getY(j)*s[1],q=a.getZ(j)*s[2];if(r===1){out[o++]=y+f;out[o++]=q;out[o++]=x+f}else if(r===2){out[o++]=x+f;out[o++]=q;out[o++]=y+f}else{out[o++]=x+f;out[o++]=y+(k===K.tile||k===K.tin?0:f);out[o++]=q+f}out[o++]=k}return o}
+    const A=a.array,I=n0?n0.array:null;if(own){const O=own.array;for(let i=0;i<n;i++){const j=(I?I[i]:i)*4;out[o++]=O[j];out[o++]=O[j+1];out[o++]=O[j+2];out[o++]=O[j+3]}return o}
+    return fill(out,o,A,I,n,s[0],s[1],s[2],f,k===K.tile||k===K.tin?0:f,k,r)}
+  // plain lists and typed arrays go separate ways: one function that sees both runs ten times slower
+  function tag(out,o,...a){if(!Array.isArray(out))return tag_(out,o,...a);const g=a[0],t=new Float32Array((g.index?g.index.count:g.attributes.position.count)*4);tag_(t,0,...a);for(let i=0;i<t.length;i++)out[o++]=t[i];return o}
+  // which way round the grain runs: the three numbers say which side goes where
+  function fill(out,o,A,I,n,s0,s1,s2,f,fy,k,r){const a=r===1?1:0,b=r?2:1,c=r===1?0:r===2?1:2,sc=[s0,s1,s2],u=sc[a],v=sc[b],w=sc[c],F1=r?0:fy;for(let i=0;i<n;i++){const j=(I===null?i:I[i])*3;out[o]=A[j+a]*u+f;out[o+1]=A[j+b]*v+F1;out[o+2]=A[j+c]*w+f;out[o+3]=k;o+=4}return o}
 
   // ---------- leaves: a dark core with loose cards of leaves around it
   const lawns=[];let level=rich?2:0;
