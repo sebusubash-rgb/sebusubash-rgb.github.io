@@ -88,9 +88,10 @@ const FLY=(()=>{
     making=(async()=>{const r=rig||await build();for(const i of ids)await ground_(r,i);await breath();await warm(r);rig=r})();try{await making}finally{making=null}}}
   const drop=()=>{const r=rig;if(!r)return;rig=null;for(const l of[...Object.values(r.lands),r.around].filter(Boolean))l.m.geometry.dispose();for(const j of r.junk)j.dispose();r.gl.dispose();r.gl.forceContextLoss()};
 
-  async function go(id){
+  let then=null; // what to open after landing, instead of the page of the place
+  async function go(id,after){
     const top=!!window.WORLD&&document.getElementById('sheet').hidden&&!WORLD.taken()&&scrollY>(document.getElementById('open').offsetHeight-innerHeight)*.8;
-    stop();const B=place(id);if(!B)return end(id);let A=place(top?'everest':window.HERE)||EVEREST;if(id==='nepal'&&A.id==='everest')A=ALPS;if(id==='alps'&&A.land==='alps')A=EVEREST;
+    stop();then=after||null;const B=place(id);if(!B)return end(id);let A=place(top?'everest':window.HERE)||EVEREST;if(id==='nepal'&&A.id==='everest')A=ALPS;if(id==='alps'&&A.land==='alps')A=EVEREST;
     const a=dir(A.lon,A.lat),b=dir(B.lon,B.lat),W=Math.acos(clamp(a.dot(b),-1,1)),KMS=W*6371,far=A.land!==B.land;
     if(window.FLAT||!flights.on||matchMedia('(prefers-reduced-motion:reduce)').matches||!window.THREE||KMS<9)return end(id);
     // the screen over everything, with a ticket
@@ -148,11 +149,11 @@ const FLY=(()=>{
     function arrive(){if(now!==me)return;cancelAnimationFrame(me.raf);if(me.landed)return;me.landed=true;white.style.opacity=1;white.style.visibility='';end(id)}
     function cancel(){if(now!==me)return;stop();history.length>1?history.back():end(id)}
   }
-  function stop(){const me=now;if(!me)return;now=null;window.FLYING=false;cancelAnimationFrame(me.raf);removeEventListener('keydown',me.esc,true);if(me.size)removeEventListener('resize',me.size);window.HOLD=me.held;window.WORLD?.mood?.(null);
-    document.getElementById('view').getAnimations().forEach(a=>a.id==='takeoff'&&a.cancel());document.body.classList.remove('flying');me.box.classList.add('done');setTimeout(()=>{me.box.remove();if(rig?.weak&&!now)drop()},700);window.dispatchEvent(new Event('sheet'))}
+  function stop(on){const me=now;if(!me)return;now=null;window.FLYING=false;cancelAnimationFrame(me.raf);removeEventListener('keydown',me.esc,true);if(me.size)removeEventListener('resize',me.size);if(!on){window.HOLD=me.held;window.WORLD?.mood?.(null)}
+    document.getElementById('view').getAnimations().forEach(a=>a.id==='takeoff'&&a.cancel());if(!on)document.body.classList.remove('flying');me.box.classList.add('done');setTimeout(()=>{me.box.remove();if(rig?.weak&&!now)drop()},700);window.dispatchEvent(new Event('sheet'))}
   // open the page the flight goes to under the clouds, wait until it is really there, then let the clouds go.
   // The flight itself does not stay in the browser's history
-  async function end(id){const me=now,till=async(f,ms)=>{const s=performance.now();while(performance.now()-s<ms&&!f())await new Promise(r=>setTimeout(r,40))},visit=id.startsWith('v_'),home=id==='nepal'||id==='everest';
+  async function end(id){if(then){const me=now,next=then;then=null;window.FLYING=false;const up=next();await Promise.race([up,new Promise(r=>setTimeout(r,15000))]);if(me&&now===me)stop(true);return}const me=now,till=async(f,ms)=>{const s=performance.now();while(performance.now()-s<ms&&!f())await new Promise(r=>setTimeout(r,40))},visit=id.startsWith('v_'),home=id==='nepal'||id==='everest';
     const to=home?location.pathname+location.search:id==='alps'?'#trails':visit?'#visit-'+id.slice(2):'#trail-'+id;if(id==='alps')try{sessionStorage.setItem('land','alps')}catch{}
     try{history.replaceState(null,'',to)}catch{location.hash=home?'climb':to.slice(1)}window.FLYING=false;if(visit)window.HOLD=me?me.held:window.HOLD;if(home)window.climbTo?.(8849,true);window.openPage();
     if(!me)return;if(visit)await till(()=>document.body.classList.contains('walking'),7000);else if(id==='alps')await till(()=>document.querySelector('.atlas.ready'),2500);else if(!home)await Promise.race([document.querySelector('#sheet .hero img')?.decode?.().catch(()=>{}),new Promise(r=>setTimeout(r,900))]);

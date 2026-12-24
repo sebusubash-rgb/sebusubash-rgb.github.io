@@ -203,6 +203,8 @@ const SITE='iamsubashhamal.com.np';
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 window.HERE='everest';
 const canFly=id=>id==='alps'||id==='nepal'||HIKES.some(h=>h.id===id&&h.lon&&h.land!=='sicily')||(id?.startsWith('v_')&&VISITS.some(v=>v.id===id.slice(2)));
+// the free flight, see soar.js: #soar from Pokhara, #soar-alps, #soar-back where the last one ended, #soar-<hike id> and #soar-v_<3D place>
+const canSoar=id=>!id||id==='back'||id==='alps'||(canFly(id)&&id!=='nepal'&&id!=='v_tea');
 const flights={get on(){try{return localStorage.getItem('flights')!=='off'}catch{return true}},set on(v){try{localStorage.setItem('flights',v?'on':'off')}catch{}}};
 // get the flight ready before anybody presses the button. Phones wait until a finger is on it
 const readyToFly=(...lands)=>{if(window.FLAT||!window.THREE||!flights.on||calm)return;load('flight.js').then(()=>FLY.ready(...lands)).catch(()=>{})};
@@ -264,6 +266,9 @@ let endMap=null;const atlas=(land,focus,cls='')=>{const box=make('div',{classNam
   const io=new IntersectionObserver(([v])=>{if(v.isIntersecting){io.disconnect();go()}},{rootMargin:'500px'});io.observe(box);return box};
 
 // links on the About page: ['Instagram','https://...']. Only addresses Subash has confirmed
+// the way into the free flight, on the pages that list places
+const soarBox=(land='nepal')=>make('div',{className:'needs3d soarbox'},make('a',{className:'go',href:land==='alps'?'#soar-alps':'#soar',textContent:land==='alps'?'Fly over the Alps yourself':'Fly over Nepal yourself'}),' ',typeof SOAR!=='undefined'&&SOAR.left?make('a',{className:'go plain',href:'#soar-back',textContent:'Keep flying where you landed'}):make('a',{className:'go plain',href:land==='alps'?'#soar':'#soar-alps',textContent:land==='alps'?'Or over Nepal':'Or over the Alps'}));
+
 const LINKS=[['LinkedIn','https://www.linkedin.com/in/sebusubash'],['TikTok','https://www.tiktok.com/@anibye_']];
 
 const PAGES={
@@ -274,7 +279,7 @@ const PAGES={
     const tile=(href,img,name,line,here)=>{const a=make('a',{className:'tile',href},img,make('b',{textContent:name}),make('span',{textContent:here?'You are here':line}));if(here)a.setAttribute('aria-current','location');return a};
     const hikes=(land,t)=>make('section',{},make('div',{className:'row'},make('h3',{className:'big',textContent:t}),make('a',{href:'#trails',textContent:'See them on the map',onclick(){try{sessionStorage.setItem('land',land)}catch{}}})),make('div',{className:'tiles'},...HIKES.filter(h=>h.land===land).map(h=>tile((canFly(h.id)?'#fly-':'#trail-')+h.id,photo(h,h.face),h.name,h.when,h.id===HERE))));
     const box=make('input',{type:'checkbox',checked:flights.on,onchange:()=>flights.on=box.checked});
-    return[top_('Go anywhere','You are '+at+'. Pick a place and I take you straight there.'),make('label',{className:'switch needs3d'},box,'Show the flight on the way'),climb,
+    return[top_('Go anywhere','You are '+at+'. Pick a place and I take you straight there.'),soarBox(),make('label',{className:'switch needs3d'},box,'Show the flight on the way'),climb,
       make('section',{className:'needs3d'},make('h3',{className:'big',textContent:'Walk around in 3D'}),make('div',{className:'tiles'},...VISITS.map(v=>tile((v.id==='tea'?'#visit-':'#fly-v_')+v.id,make('img',{src:'places/'+v.id+'.webp',alt:'',width:480,height:300,loading:'lazy',decoding:'async'}),v.name,v.line,HERE==='v_'+v.id)))),
       hikes('nepal','My hikes in Nepal'),hikes('alps','My hikes in the Alps'),hikes('sicily','My trip to Sicily')]},
   // every place on the globe, with a list in the order the trips happened
@@ -356,7 +361,7 @@ const PAGES={
     if(h.lon)out.push(make('section',{className:'mapwrap'},make('h3',{className:'big',textContent:'Where it is'}),make('p',{className:'lead',textContent:h.where+'.'+(h.fact?' '+h.fact:'')}),atlas(h.land,h.id,'zoomed'),h.visit?make('div',{className:'needs3d'},make('a',{className:'go',href:'#visit-'+h.visit,textContent:h.id==='gosaikunda'?'Walk around the real lake in 3D':'Walk around '+h.name+' in 3D'}),h.id==='gosaikunda'?make('p',{className:'lead',textContent:'The lake, the hills and every house stand where they really are. Hotel Tibet, the bells and the tridents are built from my photos. My photos show only one corner of the temple, so the rest of it is a guess.'}):''):''));
     if(h.clips.length)out.push(make('section',{className:h.tall?'films tall':'films'},...h.clips.map(([n,t])=>make('figure',{},clip(h,n,t),make('figcaption',{textContent:t})))));
     out.push(make('div',{className:'row'},make('a',{className:'go',href:'#card-'+h.id,textContent:h.city?'Send a postcard from here':'Send a postcard from this hike'}),make('a',{className:'next',href:'#trail-'+next.id},photo(next,next.face),make('span',{},next.city?'Next trip':'Next hike',make('b',{textContent:next.name})))),
-      make('div',{className:'row onward'},make('b',{textContent:'Where to now?'}),make('div',{},canFly(next.id)?make('a',{className:'go needs3d',href:'#fly-'+next.id,textContent:'Fly to '+next.name}):'',' ',make('a',{className:'go plain',href:'#world',textContent:'Go anywhere'}),' ',make('a',{className:'go plain needs3d',href:'#climb-8849',textContent:'Top of Everest'}))));
+      make('div',{className:'row onward'},make('b',{textContent:'Where to now?'}),make('div',{},canFly(next.id)?make('a',{className:'go needs3d',href:'#fly-'+next.id,textContent:'Fly to '+next.name}):'',' ',canFly(h.id)?make('a',{className:'go plain needs3d',href:'#soar-'+h.id,textContent:'Take off from here'}):'',' ',make('a',{className:'go plain',href:'#world',textContent:'Go anywhere'}),' ',make('a',{className:'go plain needs3d',href:'#climb-8849',textContent:'Top of Everest'}))));
     return out},
 
   card(id){const h=id==='summit'?SUMMIT:HIKES.find(x=>x.id===id)||HIKES[0],img=make('img',{alt:'Postcard from '+h.name}),from=make('input',{id:'cardFrom',maxLength:26,autocomplete:'off'}),line=make('input',{id:'cardLine',maxLength:44,autocomplete:'off',value:h===SUMMIT?'I climbed Everest without leaving my chair':'Wish you were here'});
@@ -383,7 +388,7 @@ const PAGES={
 // show the page named in the address, such as #trails or #trail-first
 {
   const sheet=document.getElementById('sheet'),page=document.getElementById('page');let before=null;const $t=()=>{const h=document.getElementById('sheetTitle');h.tabIndex=-1;return h};
-  const show=()=>{const [k,id]=location.hash.slice(1).split('-');if(k==='fly'&&canFly(id)){load('flight.js').then(()=>FLY.go(id)).catch(leave);return}if(window.FLYING)FLY.stop();endMap?.();endMap=null;if(k==='climb'&&+id){leave();HERE='everest';window.climbTo?.(+id);return}if(k==='walk'||(k==='play'&&GAMES.some(g=>g.id===id))||(k==='visit'&&VISITS.some(v=>v.id===id))){leave();HERE=k==='visit'&&id!=='tea'?'v_'+id:'everest';PLAY(k==='walk'?'walk':id);return}
+  const show=()=>{const [k,id]=location.hash.slice(1).split('-');show.n=(show.n||0)+1;if(k==='fly'&&canFly(id)){load('flight.js').then(()=>FLY.go(id)).catch(leave);return}if(k==='soar'&&canSoar(id)){load('soar.js').then(()=>SOAR.go(id,show.n===1)).catch(leave);return}if(window.SOARING)SOAR.stop();if(window.FLYING)FLY.stop();endMap?.();endMap=null;if(k==='climb'&&+id){leave();HERE='everest';window.climbTo?.(+id);return}if(k==='walk'||(k==='play'&&GAMES.some(g=>g.id===id))||(k==='visit'&&VISITS.some(v=>v.id===id))){leave();HERE=k==='visit'&&id!=='tea'?'v_'+id:'everest';PLAY(k==='walk'?'walk':id);return}
     if(k==='trail'&&HIKES.some(h=>h.id===id&&h.land!=='sicily'))HERE=id;const f=Object.hasOwn(PAGES,k)&&PAGES[k];if(!f&&!HERE.startsWith('v_'))HERE='everest';
     document.querySelectorAll('#bar a').forEach(a=>{const on=a.hash==='#'+k||(a.hash==='#trails'&&k==='trail');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
     document.body.classList.toggle('reading',!!f);

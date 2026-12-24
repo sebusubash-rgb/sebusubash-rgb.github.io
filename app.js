@@ -30,6 +30,7 @@ const MODES=['auto','day','gold','night'],LABEL={auto:'Your time',day:'Day',gold
 let mode='auto';try{const m=localStorage.getItem('sky');if(MODES.includes(m))mode=m}catch{}
 const clockHour=()=>{const d=new Date;return d.getHours()+d.getMinutes()/60};
 const skyNow=()=>{if(mode!=='auto')return SKIES[mode];const h=clockHour();for(let i=1;i<HOURS.length;i++)if(h<=HOURS[i][0]){const[a,x]=HOURS[i-1],[b,y]=HOURS[i];return blend(SKIES[x],SKIES[y],(h-a)/(b-a))}return SKIES.night};
+window.SKYNOW=()=>({sky:skyNow(),mode,hour:clockHour(),icon:ICON[mode],label:LABEL[mode]}); // for the free flight, soar.js
 const css=c=>`rgb(${c.map(Math.round)})`;
 
 function drawMoon(){ // tonight's real phase

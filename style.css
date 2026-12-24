@@ -75,7 +75,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 
 /* walking around */
 .flat .needs3d{display:none}
-#more{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:4px}#stroll{padding:9px 14px;min-height:44px;font-weight:500;text-underline-offset:5px}#roam{display:inline-block;min-height:46px;padding:9px 22px;border-radius:4px;background:#b3341f;color:#fffaf3;font-weight:600;text-decoration:none;text-shadow:none}#roam:hover{background:#c9452d}
+#more{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:4px}#stroll{padding:9px 14px;min-height:44px;font-weight:500;text-underline-offset:5px}#soarIn{display:inline-block;min-height:46px;padding:9px 22px;border-radius:4px;background:#fffaf1;color:#1d2420;font-weight:600;text-decoration:none;text-shadow:none}#soarIn:hover{background:#fff}.soarbox{margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}#roam{display:inline-block;min-height:46px;padding:9px 22px;border-radius:4px;background:#b3341f;color:#fffaf3;font-weight:600;text-decoration:none;text-shadow:none}#roam:hover{background:#c9452d}
 body.walking,body.viewing,body.gaming{overflow:hidden}
 .walking #stage,.viewing #stage{position:fixed;inset:0;z-index:2}
 :is(.walking,.viewing) :is(#name,#words,#ruler,#signs,#spots,#invite,#stage .card){display:none!important}
