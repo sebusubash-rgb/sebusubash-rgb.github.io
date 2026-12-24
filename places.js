@@ -21,7 +21,7 @@ const PLACES=(()=>{
   // ---------- one place: a scene, its light, where you can stand, and what you can touch
   function place(id,name){
     const scene=new THREE.Scene,solid=[],lit=[],flags=[],lamps=[],sun=new THREE.DirectionalLight(0xffffff,1),hemi=new THREE.HemisphereLight(0xffffff,0x445533,1);
-    const w={id,name,scene,solid,boxes:[],rounds:[],things:[],go:[],start:[0,0,0],people:[],floor:()=>0,inside:()=>true,ceiling:26,ticks:[],far:[],mid:[0,16],at:[0,0]};
+    const w={id,name,scene,solid,lit,boxes:[],rounds:[],things:[],go:[],start:[0,0,0],people:[],floor:()=>0,inside:()=>true,ceiling:26,ticks:[],far:[],mid:[0,16],at:[0,0]};
     w.add=(g,x,y,p,a,b,c,col,ry,rx,rz)=>solid.push([g,mat4(x,y,p,a,b,c,ry,rx,rz),col]);
     w.shine=(g,x,y,p,a,b,c,col,ry,rx,rz)=>lit.push([g,mat4(x,y,p,a,b,c,ry,rx,rz),col]);
     w.lamp=(x,y,p,s=.16,c='#ffb347')=>lamps.push([x,y,-p,lin(c),s]);
