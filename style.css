@@ -20,7 +20,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 #soundBtn .on,#soundBtn[aria-pressed=true] .off{display:none}#soundBtn[aria-pressed=true] .on{display:inline}
 
 #open{height:1100vh;height:1100svh;position:relative}
-#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d1626}
+#stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#0d1626}
 #stage>*{position:absolute}
 #sky,#view,#poster,#stars,#mist,#shade{position:absolute;inset:0;width:100%;height:100%}
 #mist{opacity:0;pointer-events:none;overflow:hidden;background:color-mix(in srgb,var(--k,#dbe8f0) 86%,transparent)}
@@ -286,3 +286,8 @@ body.flying :is(#bar,#stage .card,#found,#spots,#ruler,#signs){visibility:hidden
 
 #busy{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5000;margin:0;padding:.7rem 1.2rem;border-radius:6px;background:rgba(20,28,36,.9);color:#fffaf3;display:flex;align-items:center;gap:.6rem;font-size:1.05rem}#busy[hidden]{display:none}
 #busy i{width:1em;height:1em;border-radius:50%;border:2px solid #fffaf355;border-top-color:#fffaf3;animation:busy .8s linear infinite}@keyframes busy{to{transform:rotate(1turn)}}
+
+/* phones hide the address bar while you scroll: the picture fills the tallest size, and what sits at the bottom follows the bar */
+.flat #stage{height:100svh}
+body:not(.flat) :is(#words,#load,#air,#stage .card){margin-bottom:calc(100lvh - 100dvh)}
+.flat :is(#air,#frost,#mist){display:none}

@@ -153,7 +153,8 @@ async function start(){
       const u=ease(s,.905,.985); // the reward: come round behind the flag and look out over the Himalaya
       if(u>0){from.lerp(v2.set(top.x-(tall?2.2:1.75)+x*.12,top.y+.95-y*.08,top.z+(tall?1.5:1.2)),u);look.lerp(v2.set(top.x+2.2,top.y-(tall?.75:.42),top.z-1.5),u)}
     }
-    cam.position.copy(from);cam.lookAt(look);if(rung&&s<.9)cam.rotateZ(rung.sway*.022);cam.updateMatrixWorld();
+    cam.position.copy(from);cam.lookAt(look);if(tall){const k=Math.exp(-(((w-.1835)/.075)**2));cam.rotateX(-.12*k);cam.rotateY(-.09*k)} // on a phone the hill by the tea house would cover Everest, so it moves up and aside
+    if(rung&&s<.9)cam.rotateZ(rung.sway*.022);cam.updateMatrixWorld();
   }
   function size(w=stage.clientWidth,h=stage.clientHeight,ratio){
     const cap=Math.sqrt((weak?1.15e6:2.1e6)/(w*h));
@@ -171,7 +172,7 @@ async function start(){
     v.copy(at(g));const big=v.distanceTo(cam.position)*(phone?.05:.044)*cam.fov/34;v2.copy(at(Math.min(1,g+.006))).sub(at(Math.max(0,g-.006)));
     if(lastG>=0&&g!==lastG)go=1;else go*=.9;step+=(g-lastG)*(lastG<0?0:60);lastG=g;
     walker.o.visible=!still&&onRoute>.5&&u<1;walker.o.position.copy(v);walker.o.position.y-=.004;if(rung){high.ladder(g,walker.o.position,clock)}walker.o.rotation.y=Math.atan2(-v2.x,-v2.z);walker.o.scale.setScalar(big*(1-u));walker.o.rotation.z=rung?rung.sway*.13:0;high.tick(clock,g,E.altAt(g),current.stars,walker.o,gl.domElement.height,!still&&onRoute>.01&&!after);walker.step(step,Math.min(1,go));
-    $('mist').style.opacity=still?0:ease(s,B+.024,B+.044)*(1-ease(s,B+.062,B+.095));$('mist').style.setProperty('--k',css(current.mist.map(q=>q*255)));$('mist').style.setProperty('--m',(s-B)*900+'px');
+    $('mist').style.opacity=still?0:ease(s,B+.028,B+.044)*(1-ease(s,B+.058,B+.082))*(tall?.86:1);$('mist').style.setProperty('--k',css(current.mist.map(q=>q*255)));$('mist').style.setProperty('--m',(s-B)*900+'px');
     E.FU.show.value=E.pole.material.opacity=ease(s,.80,.86);
     U.time.value=clock;U.reveal.value=ease(t,0,2.6)*62;E.PU.show.value=ease(t,4.6,7);U.lines.value=1-ease(t,2.8,5);U.body.value=ease(t,1.5,3.4);U.rise.value=clamp((t-1.3)/3.7);
     U.sun.value=mix(-.1,current.sunE,ease(t,3.6,LENGTH))+s*.08;
@@ -212,7 +213,7 @@ async function start(){
       if(ok){v.copy(q.o.position);v.y+=q.up*(own?1:.5)+(own?Y.scene.position.y:0);const far=v.distanceTo(q.cam.position);v.project(q.cam);const x=(v.x/2+.5)*W,y=(.5-v.y/2)*H,d=q.size*H/(Math.tan(q.cam.fov*Math.PI/360)*far);ok=v.z<1&&d>13&&x>0&&x<W&&y>54&&y<H;
         if(ok){const r=Math.max(48,d*1.15);q.b.style.cssText=`width:${r}px;height:${r}px;transform:translate(${x-r/2}px,${y-r/2}px)`}}
       q.b.hidden=!ok}
-    {const b=$('invite'),q=scrollFor(STOPS[0]),o=ease(s,q-.032,q-.014)*(1-ease(s,q+.016,q+.03));b.style.opacity=o;b.style.visibility=o<.02?'hidden':'';if(o>=.02){v.copy(Y.land.host.o.position);v.y+=1.35+Y.scene.position.y;v.project(Y.cam);const half=b.offsetWidth/2+8;b.style.transform=`translate(${clamp((v.x/2+.5)*W,half,W-half)}px,${(.5-v.y/2)*H}px) translate(-50%,-100%)`}}
+    {const b=$('invite'),q=scrollFor(STOPS[0]),o=ease(s,q-.032,q-.014)*(1-ease(s,q+.016,q+.03));b.style.opacity=o;b.style.visibility=o<.02?'hidden':'';if(o>=.02){v.copy(Y.land.host.o.position);v.y+=1.35+Y.scene.position.y;v.project(Y.cam);const half=b.offsetWidth/2+8;b.style.transform=`translate(${clamp((v.x/2+.5)*W,half,W-half)}px,${Math.min((.5-v.y/2)*H,cards[0].offsetTop-14)}px) translate(-50%,-100%)`}}
     thin(s,m);
     // signs and cards
     const V=1-ease(s,B+.024,B+.04);
@@ -282,11 +283,14 @@ async function start(){
   if(!still){
     addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;wake()}},{passive:true});
     addEventListener('scroll',wake,{passive:true});document.addEventListener('visibilitychange',rest);
-    const io=new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)rest()});io.observe(stage);canvas.addEventListener('webglcontextlost',fallback);wake();
+    const io=new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)rest()});io.observe(stage);wake();
+    // a phone that runs short of memory takes the 3D picture away for a moment: show the still one, then carry on where you were
+    let gone=0;const P=$('poster').style;canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();P.cssText='opacity:1;visibility:visible;transition:none';clearTimeout(gone);gone=setTimeout(()=>{P.cssText='';fallback()},9000)});
+    canvas.addEventListener('webglcontextrestored',()=>{if(dead)return;clearTimeout(gone);gl.shadowMap.needsUpdate=true;light(current);size();if(!takeover)draw();P.cssText='';rest()});
   }
   // straight to one height on the climb, from anywhere on the site
   window.climbTo=(m,quiet)=>{if(still)return;let q=scrollFor(m);if(m>=TOP)q=.985;else if(m>CAMP)for(q=LEAVE;q<PEAK_AT&&heightAt(q)<m;)q+=.001;
-    const go=()=>{scrollTo({top:($('open').offsetHeight-innerHeight)*q,behavior:'instant'});scroll=q;t=LENGTH;if(!takeover)draw();rest()};
+    const go=()=>{scrollTo({top:($('open').offsetHeight-stage.clientHeight)*q,behavior:'instant'});scroll=q;t=LENGTH;if(!takeover)draw();rest()};
     if(typeof WALK!=='undefined'&&WALK.on){WALK.exit();setTimeout(go,650);return}if(quiet)return go();
     const e=$('open').firstElementChild;e.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'}).finished.then(a=>{go();a.cancel();e.animate([{opacity:0},{opacity:1}],{duration:520})})};
   $('again').onclick=()=>{scrollTo({top:0,behavior:'instant'});scroll=0;t=0;rest()};
@@ -296,7 +300,7 @@ async function start(){
 }
 
 $('skyBtn').onclick=()=>{mode=MODES[(MODES.indexOf(mode)+1)%4];try{localStorage.setItem('sky',mode)}catch{}skyButton();changeSky()};
-$('hint').onclick=e=>{e.preventDefault();scrollTo({top:still||dead?$('end').offsetTop:($('open').offsetHeight-innerHeight)*scrollFor(2600),behavior:still?'auto':'smooth'})};
+$('hint').onclick=e=>{e.preventDefault();scrollTo({top:still||dead?$('end').offsetTop:($('open').offsetHeight-stage.clientHeight)*scrollFor(2600),behavior:still?'auto':'smooth'})};
 skyButton();drawMoon();setTimeout(shootStar,6000);
 // phones get a lighter copy of the same mountains
 const s=document.createElement('script');s.src=weak?'terrain-lite.js':'terrain.js';s.onerror=fallback;

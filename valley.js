@@ -303,11 +303,11 @@ function makeValley({weak,phone}){
   const camP=v=>mx(-8,campP-15,v);
   function pose(v,x,y,tall){
     const p=camP(v),open=1-sm(v,0,.13),near=(q,w)=>exp(-(((p-q)/w)**2)),t=near(teaP-15,6.5),b=near(bridgeP-19,7.5),c=sm(v,.93,1);
-    const cx=mx(rx(p)*.55+rx(p+10)*.3,rx(p),.5)+t*(tall?3.2:1.8)+x*.9;
-    const cy=max(fy(p)+6.2+open*4.4-t*2.3-b*2.1-c*2-y*.4,ground(cx,p)+1.6);
+    const cx=mx(rx(p)*.55+rx(p+10)*.3,rx(p),.5)+t*(tall?1.6:1.8)+x*.9;
+    const cy=max(fy(p)+6.2+open*4.4-t*(tall?1.6:2.3)-b*2.1-c*2-y*.4,ground(cx,p)+1.6);
     // the horizon sits a little below the middle, which leaves the upper half for Everest
     const L=V(rx(p+26)*.6,cy+(tall?.4:1.1)-open*(tall?.1:.1),-p-26),turn=(q,o,down,k)=>{const d=q-p;L.lerp(V(o,cy-down*d/15,-q),k)};
-    if(t>.01)turn(teaP,tX-(tall?2.1:4.2),tall?3.1:.7,t*.95);
+    if(t>.01)turn(teaP,tX-(tall?6:4.2),tall?2.5:.7,t*(tall?.92:.95));
     if(b>.01)turn(bridgeP,rx(bridgeP)-(tall?0:2),tall?1.6:.9,b*.95);
     if(c>0)turn(campP,rx(campP)-(tall?0:2.4),tall?1.2:.5,c);
     S.far.value=1+open*(tall?.25:.62);cam.position.set(cx,cy,-p);cam.lookAt(L);cam.updateMatrixWorld();
