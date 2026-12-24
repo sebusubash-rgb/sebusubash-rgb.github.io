@@ -268,6 +268,19 @@ const PAGES={
     make('div',{className:'me'},...[['amayangri','nepal-jan2025-phone-06',1.33,'On Ama Yangri'],['schrecksee','phone-00',1.35,'At the Schrecksee'],['gosaikunda','phone-21',1.35,'At Gosaikunda']].map(([id,n,r,t])=>{const h=HIKES.find(x=>x.id===id),a=make('a',{href:'#trail-'+id},photo(h,n,t));a.style.setProperty('--r',r);return a})),
     make('div',{},make('a',{className:'go',href:'#trails',textContent:'See my hikes'}),' ',make('a',{className:'go plain',href:'#map',textContent:'Where I\'ve been'}),' ',make('a',{className:'go plain',href:'#board',textContent:'Visitors\' board'}))]},
 
+  passport(){const at=reached(),leaf=make('div',{className:'leaf'});
+    for(const h of HIKES)leaf.append(make('figure',{},make('a',{href:'#trail-'+h.id},stamp(h)),make('figcaption',{textContent:h.name})));
+    leaf.append(at?make('figure',{},make('a',{href:'#card-summit'},stamp(SUMMIT,at)),make('figcaption',{textContent:'Your own stamp, for climbing this site'})):make('figure',{},make('div',{className:'empty',textContent:'Climb to the top to earn this one'}),make('figcaption',{textContent:'Your stamp'})));
+    leaf.append(make('figure',{},make('div',{className:'empty',textContent:'The next one'}),make('figcaption',{textContent:'Waiting'})));
+    const wild=make('div',{className:'leaf'});for(const w of WILD){const on=foundOn(w.id);wild.append(make('figure',{},on?stamp(w,on):make('div',{className:'empty',textContent:'?'}),make('figcaption',{textContent:on?w.name:w.hint})))}
+    const parts=[top_('Passport','One stamp for every finished hike. The book fills up over the years.'),make('div',{className:'book'},leaf)];
+    if(!window.FLAT)parts.push(make('div',{},make('h3',{className:'big',textContent:'Animals you found'}),make('p',{className:'lead',textContent:'They are hiding on the climb, all '+WILD.length+' of them. Click one to get its stamp.'})),make('div',{className:'book'},wild));
+    const play=make('div',{className:'leaf'});for(const q of GAMES){if(q.id==='bridge'&&window.FLAT)continue;const on=wonOn(q.id);play.append(make('figure',{},make('button',{type:'button',className:'pickup',onclick(){leave();PLAY(q.id)}},on?stamp(q,on):make('div',{className:'empty',textContent:'Play'}),make('b',{textContent:q.title||q.name})),make('figcaption',{textContent:q.line})))}
+    const seen=make('div',{className:'leaf'});for(const q of VISITS){const on=beenTo(q.id);seen.append(make('figure',{},make('button',{type:'button',className:'pickup',onclick(){leave();PLAY(q.id)}},on?stamp(q,on):make('div',{className:'empty',textContent:'Go'}),make('b',{textContent:q.name})),make('figcaption',{textContent:q.line})))}
+    if(!window.FLAT)parts.push(make('div',{},make('h3',{className:'big',textContent:'Places you visited'}),make('p',{className:'lead',textContent:'The bus goes to all of them. So does the big road.'})),make('div',{className:'book'},seen));
+    parts.push(make('div',{},make('h3',{className:'big',textContent:'Games you won'}),make('p',{className:'lead',textContent:'Each one takes about a minute.'})),make('div',{className:'book'},play));
+    return parts},
+
   board(){const KEY='board',read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}},tones=['#fff3c4','#ffd9cf','#d5ebd8','#d3e4f6','#fffaf0'];
     const wood=make('div',{className:'wood'}),name=make('input',{id:'noteName',maxLength:30,autocomplete:'off',required:true}),text=make('textarea',{id:'noteText',maxLength:180,rows:4,required:true}),left=make('span',{className:'soft'}),msg=make('p',{className:'lead'});msg.setAttribute('role','status');
     let tone=0;const pick=make('div',{className:'tones'},...tones.map((c,i)=>{const r=make('input',{type:'radio',name:'tone',value:i,checked:!i,onchange:()=>tone=i});r.setAttribute('aria-label','Paper colour '+(i+1));r.style.background=c;return r}));
