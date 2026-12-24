@@ -2,6 +2,7 @@
 // To add a hike: copy one block, change the words, and it gets its own page, stamp, postcard and place on the map.
 // sure:false shows a draft note on the page until the place and the date are right. ask:'...' shows an open question there: remove it once it is answered.
 // These can be added to any hike, and show up on its page as soon as they are filled in:
+// looked:true says on the page that the facts were looked up and the own story is missing: remove it once the words are Subash's own.
 //   km:'12 km', climb:'900 m', time:'5 hours', cost:[['Train','€ 29'],['Lunch','€ 14']] or 'a few words', there:'How to get there', route:'The way, step by step' or ['Day 1','Day 2'], wish:['What went wrong']
 const HIKES=[
   {id:'gosaikunda',land:'nepal',name:'Gosaikunda',place:'Rasuwa',where:'Rasuwa, Nepal',when:'August 2022',short:'August 2022',lon:85.4155,lat:28.0833,az:.1,color:'#3a4f8f',shape:'round',sure:true,visit:'gosaikunda',
@@ -42,12 +43,24 @@ const HIKES=[
   {id:'catania',land:'sicily',city:true,name:'Catania',place:'Sicily',where:'On the east coast of Sicily, Italy',when:'9 to 11 November 2026',short:'9 Nov 2026',lon:15.087,lat:37.5025,az:.3,color:'#8f3d22',shape:'box',sure:true, // place read off the footage: Porta Garibaldi, the cathedral, the Roman theatre; dates from the camera
    lead:'By bike to the sea, black lava stone, and a Roman theatre between the houses.',
    fact:'The mountain behind the city is Etna, a volcano about 3,400 m high. Its summit is only about 30 km away, and the black stone you see all over the city is its lava.',
+   // Looked up December 2026 (airport bus: AMTS; tickets: the archaeological park's own list; bike lane: opened January 2025). Subash's own story is missing
+   looked:true,
+   there:'The airport is right next to the city. The Alibus goes from the terminal to the centre and the main station in about 15 minutes, roughly every 20 to 25 minutes, from early morning until after midnight.',
+   cost:[['Alibus from the airport','€4'],['Roman theatre and Odeon','€8, reduced €4'],['Roman amphitheatre','€4 to €6'],['The cathedral square and the fish market','free']],
+   route:[['In the old town','The Roman theatre, the cathedral of Sant\'Agata, the Piazza Università and the fish market are all close together, so you can walk between them. The Roman amphitheatre lies in the Piazza Stesicoro, further up the Via Etnea. Porta Garibaldi stands at the western end of the Via Garibaldi, the street that starts at the cathedral square.'],['To the beach by bike','A bike lane of about two kilometres leads from the centre past the port towards the Plaia, the long sandy beach south of the city. It opened in January 2025.']],
+   wishTitle:'Before you go',wish:['The Roman theatre closes at 19:00, with the last entry at 18:30.','On the first Sunday of the month the Roman theatre is free.'],
    dir:'hikes/sicily-',hero:'ride',face:'2743-32',
-   pics:[['wide-11','At the beach'],['2743-32','Porta Garibaldi, a gate in black and white stripes'],['2741-39','The Roman theatre, with houses built right against it'],['phone-10','The bike, on the beach'],['ride-boardwalk','Over the wooden path on the beach'],['2775-61','Sand and waves'],['2756-05','The cathedral of Sant\'Agata'],['2757-27','Two horses on the Piazza Università'],['2780-74','By bike past the cathedral'],['2724-06','Breakfast'],['2751-50','A street in the old town'],['2736-09','The green door above the theatre'],['2778-38','On the bike lane'],['2792-24','The fish market in the evening'],['2791-09','What is left of the Roman amphitheatre, at night'],['phone-09','Pizza'],['phone-08','Pasta'],['2714-10','The plane, in the rain']],
-   clips:[['2739','The Roman theatre'],['2783','Riding through the city in the evening'],['2788','The Piazza Università at night']]},
+   pics:[['wide-11','At the beach'],['2743-32','Porta Garibaldi, a gate in black and white stripes'],['2741-39','The Roman theatre, with houses built right against it'],['phone-10','The bike, on the beach'],['ride-boardwalk','Over the wooden path on the beach'],['2775-61','Sand and waves'],['2756-05','The cathedral of Sant\'Agata'],['2757-27','Two horses on the Piazza Università'],['2780-74','By bike past the cathedral'],['2724-06','Breakfast'],['2751-50','A street in the old town'],['2736-09','The green door above the theatre'],['2778-38','On the bike lane'],['2744-09','Porta Garibaldi from close up'],['2762-61','The sea, with the sun in the picture'],['2723-49','The university, lit up at night'],['2792-24','The fish market in the evening'],['2791-09','What is left of the Roman amphitheatre, at night'],['phone-09','Pizza'],['phone-08','Pasta'],['2714-10','The plane, in the rain']],
+   clips:[['2739','The Roman theatre'],['2783','Riding through the city in the evening'],['2788','The Piazza Università at night'],['2762','Waves on the beach']]},
   {id:'soinsee',land:'alps',name:'Soinsee',place:'Mangfall Mountains',where:'Mangfall Mountains, Germany',near:'Bayrischzell',when:'15 September 2026',short:'15 Sep 2026',lon:11.955,lat:47.6506,az:-.4,color:'#2c6e49',shape:'round',sure:true,
    height:['1,458 m','Height of the lake'],lead:'Blue sky, a gravel road through the forest, and a clear green lake at the end.',
-   fact:'It is a small lake, about 390 m long and never deeper than 10 m.',
+   fact:'It is a small lake of about five hectares, and you can only get there on foot or by bike.',
+   // Looked up December 2026: usual way from Geitau (komoot, gpswandern, mtbsepp, Bavarian lakes administration). Where Subash started is not known
+   looked:true,km:['about 14 km','There and back'],climb:'about 680 m',time:['4 to 5 hours','Usual walking time'],
+   there:'From Munich, the train RB55 to Bayrischzell stops in Geitau, a little over an hour from the main station. From Ingolstadt, add about an hour by regional train to Munich. By car there is a free hikers\' car park in Geitau.',
+   cost:[['Train from Munich or Ingolstadt','in the Deutschlandticket'],['Car park in Geitau','free']],
+   route:'The usual way starts in Geitau, at about 790 m. It is flat at first, past the glider airfield, then into the forest and up beside the stream. After the Mieseben a forest road climbs steadily to the Schellenbergalm. The last stretch to the lake is short and steep. You go back the same way.',
+   wishTitle:'Before you go',wish:['Bring your own food and water. The Großtiefentalalm near the lake does not serve guests.','The lake is frozen for six to eight months of the year.','The lake lies in a protected area, so stay on the paths and take your rubbish home.'],
    dir:'hikes/soinsee-',hero:'2668',face:'2668-15',
    pics:[['2668-15','Sun on the clear water'],['2665-45','The path along the shore'],['2652-28','Early light in the forest'],['2662-10','Coming out of the trees'],['2680-33','One tree at the bend'],['2683-30','The flat valley at the bottom']],
    clips:[['2665','Walking up to the lake'],['2680','The road back down']]},
@@ -65,18 +78,36 @@ const HIKES=[
   {id:'schrecksee',land:'alps',name:'Schrecksee',place:'Allgäu Alps',where:'Allgäu Alps, Germany',near:'Hinterstein',when:'17 June 2026',short:'17 Jun 2026',lon:10.4663,lat:47.4373,az:.5,color:'#2f6b72',shape:'round',sure:true,
    height:['1,813 m','Height of the lake'],lead:'A dark lake with a small island, high above the last trees.',
    fact:'The island was once a peninsula. In the 1950s the lake was dammed for hydropower, and the water rose around it.',
+   // Looked up December 2026 (bergparadiese, bergzeit, die-gams for parking and bus). Subash's own way there is not known
+   looked:true,km:['about 15 km','There and back'],climb:'1,030 to 1,200 m',time:['6 to 7 hours','Usual walking time'],
+   there:'By train to Sonthofen, then bus 48 to Bad Hindelang and bus 49 to Hinterstein. By car, park at Auf der Höh at the end of the village, or at the cheaper car park Säge before the village.',
+   cost:[['Regional train from Munich or Ingolstadt','in the Deutschlandticket'],['Car park Auf der Höh, one day','€10'],['Car park Säge, one day','€7'],['Bus 50, Hinterstein to Giebelhaus','€6.50, cash only']],
+   route:'From Hinterstein, follow the small road towards the Giebelhaus to the power station at Auele. There the mountain path begins, up through the forest to the Taufersalpe at 1,338 m. After that it gets steeper, until you come over the edge and the lake lies in front of you. The sign at the power station says 2 hours 45 minutes to the lake. You go back the same way.',
+   wishTitle:'Before you go',wish:['There is nothing to eat or buy at the lake. Bring enough food and water.','Bus 50 stops at the power station and saves you the road. The Deutschlandticket does not count on it.','Best from June to September. There can still be snow on the path before that.','Camping, fires and drones are forbidden. It is a nature reserve, and there are fines.'],
    dir:'hikes/schrecksee-',hero:'2401',face:'2390-71',
    pics:[['2390-71','The lake and its island'],['2403-40','Wooden boards over the wet meadow'],['2349-24','Flowers beside the path'],['2373-19','Looking back down the valley'],['2384-11','The path crossing the green slope'],['phone-00','Happy, with the island behind'],['2401-42','Down at the water'],['2408-13','The way around the shore'],['2413-23','The valley from above']],
    clips:[['2353','Cold water at the trough'],['2390','Clouds over the island'],['2408','Wind on the lake']]},
   {id:'herzogstand',land:'alps',name:'Herzogstand',place:'Bavarian Prealps',where:'Bavarian Prealps, Germany',near:'Walchensee',when:'31 May 2026',short:'31 May 2026',lon:11.3078,lat:47.6138,az:.15,color:'#b3341f',shape:'box',sure:true,
    height:['1,731 m','Height of the summit'],lead:'A long ridge with a lake on each side and the flat land running out to the horizon.',
    fact:'The ridge goes on to the Heimgarten, 1,790 m. The Kochelsee lies on one side and the Walchensee on the other.',
+   // Looked up December 2026 (herzogstandbahn.de, hoehenrausch, Alpenverein, MVV). Whether Subash walked the whole round or took the cable car is not known
+   looked:true,km:['about 14 km','The whole round'],climb:'1,150 to 1,200 m',time:['6 to 7.5 hours','Usual time for the round'],
+   there:'By train from Munich to Kochel, then bus 328 (it used to be the 9608) to the stop Walchensee Herzogstandbahn. From Ingolstadt, add about an hour by regional train to Munich. By car, park at the valley station on the Walchensee.',
+   cost:[['Train and bus from Munich or Ingolstadt','in the Deutschlandticket'],['Car park, one day','€7'],['Cable car, one way','€12'],['Cable car, up and down','€21']],
+   route:'The classic round starts at the valley station, at about 800 m. A path leads up to the Herzogstandhaus at 1,575 m, and from there to the top of the Herzogstand. Then comes the best known part, the ridge to the Heimgarten, about two hours. From the Heimgarten you go down again to the Walchensee. Some people do it the other way around.',
+   wishTitle:'Before you go',wish:['The cable car has been closed since 26 October 2026, because the valley station is being rebuilt. It should open again around the middle of May 2027. Until then you walk both ways.','The ridge is narrow. In some places there are steel cables, and you need good footing and a head for heights.'],
    dir:'hikes/herzogstand-',hero:'2298',face:'2298-13',
    pics:[['2298-13','The Kochelsee from the ridge'],['2290-60','Straight down to the flat land'],['2288-87','The ridge ahead'],['2299-57','The cross'],['2282-07','Paths over the green hills'],['2285-59','Where the mountains stop'],['2296-50','Clouds over the high Alps'],['2299-11','The Walchensee behind the hills']],
    clips:[['2299','Clouds over the Walchensee'],['2296','The high Alps from the ridge'],['2285','Where the mountains stop']]},
   {id:'mittenwald',land:'alps',name:'Mittenwald',place:'Karwendel',where:'Below the Karwendel, Germany',near:'Mittenwald',when:'24 May 2026',short:'24 May 2026',lon:11.2358,lat:47.4387,az:-.25,color:'#a8641a',shape:'round',sure:true, // Lautersee: Subash thinks so, and church, Laintal waterfall and lake lie on one signed loop, in the order of the photos
    height:['1,013 m','Height of the Lautersee'],fact:'The way up from the church through the Laintal valley passes the waterfall and ends at the Lautersee.',
    lead:'A painted church, a waterfall in the woods, and the Lautersee, green at the edge and blue in the middle.',
+   // Looked up December 2026 (alpenwelt-karwendel.de, hoehenrausch). The order fits the photos
+   looked:true,km:['6.9 km','From the town and back'],climb:['about 130 m','Lowest to highest point'],time:['About 2 hours','Usual walking time'],
+   there:'The regional train goes from Munich to Mittenwald in a bit under two hours, and the walk starts right at the station. From Ingolstadt, add about an hour by regional train to Munich. By car, there is a free car park at the station.',
+   cost:[['Train from Munich or Ingolstadt','in the Deutschlandticket'],['Car park P1 at the station','free']],
+   route:'From the station, walk through the old town, past the painted church of St. Peter and Paul, to the Laintalstraße. The path follows the stream up the Laintal valley, past the waterfall, and reaches the Lautersee after about 45 minutes. A path goes around the lake. Then you go back through the valley. If you want more, the Ferchensee is only a little further.',
+   wishTitle:'Before you go',wish:['In November 2026 the path through the Laintal was closed for construction work. Check with the tourist office in Mittenwald before you go.','You can eat at the lake, for example at the Lautersee-Alm. Check the opening days first.','In summer a hiking bus runs back from the Lautersee to Mittenwald.'],
    dir:'hikes/mittenwald-',hero:'2221',face:'2226-13',
    pics:[['2226-13','The Lautersee between the branches'],['2203-23','The painted church tower'],['2208-30','The waterfall in the Laintal'],['2221-20','The boathouse on the Lautersee'],['2245-34','The Karwendel over the meadow']],
    clips:[['2245','The Karwendel over the meadow']]},
@@ -307,14 +338,15 @@ const PAGES={
 
   trail(id){const h=HIKES.find(x=>x.id===id);if(!h)return PAGES.trails();
     const part=(t,...k)=>make('section',{},make('h3',{textContent:t}),...k),p=t=>make('p',{textContent:t}),i=HIKES.indexOf(h),next=HIKES[(i+1)%HIKES.length],list=h.pics.map(q=>[h,...q]);
-    const nums=[h.height,[h.when,'When'],h.km&&[h.km,'Distance'],h.climb&&[h.climb,'Total climb'],h.time&&[].concat(h.time,'Walking time').slice(0,2),h.near&&[h.near,'Nearest village'],!h.near&&h.place!=='Nepal'&&[h.place,h.city?'Island':'District']].filter(Boolean);
+    const nums=[h.height,[h.when,'When'],h.km&&[].concat(h.km,'Distance').slice(0,2),h.climb&&[].concat(h.climb,'Total climb').slice(0,2),h.time&&[].concat(h.time,'Walking time').slice(0,2),h.near&&[h.near,'Nearest village'],!h.near&&h.place!=='Nepal'&&[h.place,h.city?'Island':'District']].filter(Boolean);
     const out=[top_(h.name,h.lead,'trails'),make('div',{className:'hero film'+(h.upright?' tower':h.films?' own':'')},...(h.upright?[clip(h,...h.upright)]:[h.films?movie(h,...h.films[0]):h.hero?clip(h,h.hero,h.lead):photo(h,h.still,h.lead,true)]),stamp(h)),
-      make('div',{className:'nums'},...nums.map(([a,b])=>make('div',{},make('b',{textContent:a}),make('span',{textContent:b}))))];
+      make('div',{className:nums.length>4?'nums many':'nums'},...nums.map(([a,b])=>make('div',{},make('b',{textContent:a}),make('span',{textContent:b}))))];
     if(h.id==='gosaikunda')out.push(make('div',{className:'needs3d enter3d'},make('a',{className:'go',href:'#visit-gosaikunda',textContent:'Walk around the real lake in 3D'})));
     if(h.upright){const[a,b]=out.splice(1);out.push(make('div',{className:'beside'},a,make('div',{},gallery([[h,...h.beside]]),b)))} // an upright video on the right, a wide photo and the numbers on the left
     if(!h.sure||h.ask)out.push(make('aside',{className:'draft'},make('b',{textContent:h.sure?'One thing to check':'Draft, not checked yet'}),p([!h.sure&&'The place is a guess and not confirmed yet.',h.ask].filter(Boolean).join(' '))));
     if(h.films?.[1])out.push(make('section',{className:'film second'},...h.films.slice(1).map(([n,t])=>make('figure',{},movie(h,n,t),make('figcaption',{textContent:t})))));
     out.push(gallery(list));
+    if(h.looked)out.push(make('aside',{className:'draft'},make('b',{textContent:'My own story is not written yet'}),p('The way, the distances, the times and the prices on this page were looked up in December 2026. Check them again before you go.')));
     const more=[];if(h.there)more.push(part('How to get there',p(h.there)));if(typeof h.route==='string')more.push(part('Route',p(h.route)));
     if(typeof h.cost==='string')more.push(part('Cost',p(h.cost)));else if(h.cost){const t=make('table',{className:'costs'});for(const[a,b]of h.cost){const r=t.insertRow();r.className=/trip|All of it/.test(a)?'sum':'';r.insertCell().textContent=a;r.insertCell().textContent=b}more.push(part('Cost',t))}
     if(more.length)out.push(make('div',{className:'guide'},...more));
