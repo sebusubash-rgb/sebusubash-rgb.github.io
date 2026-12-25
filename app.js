@@ -286,7 +286,9 @@ async function start(){
   window.WORLD={get audio(){return audio},Y,E,gl,weak,phone,still,note,play,get real(){return !!audio?.buf.plane},mood(q){if(audio){audio.mood=q;hear()}},get clock(){return clock},get w(){return W},get h(){return H},get stars(){return current.stars},sky:()=>current,skyMode:()=>mode,hour:clockHour,
     // some festivals are best at night. The visitor's own choice of sky comes back afterwards
     skyFor(m){if(m){kept??=mode;mode=m}else if(kept!==null){mode=kept;kept=null}else return;skyButton();changeSky()},
-    dusk(a,b,t){led=a?blend(SKIES[a],SKIES[b],t):null;target=led||skyNow();lastMix=-1;setSky(1)},take(fn){if(led&&!fn){led=null;target=skyNow();lastMix=-1}takeover=fn;if(fn){t=LENGTH;stage.className='';setSky(1)}else{size();scroll=read();setSky(1);paintSky(current);draw()}rest()},taken:()=>takeover,step:dt=>{clock+=dt;takeover?.(dt)},
+    SKIES,BLEND:blend,
+    // dusk('gold','night',.5) mixes two skies. dusk({...}) takes a finished one, as the real night sky makes it (nightsky.js)
+    dusk(a,b,t){led=a?typeof a==='object'?a:blend(SKIES[a],SKIES[b],t):null;target=led||skyNow();lastMix=-1;setSky(1)},take(fn){if(led&&!fn){led=null;target=skyNow();lastMix=-1}takeover=fn;if(fn){t=LENGTH;stage.className='';setSky(1)}else{size();scroll=read();setSky(1);paintSky(current);draw()}rest()},taken:()=>takeover,step:dt=>{clock+=dt;takeover?.(dt)},
     frame(after,follow){scrollNow=0;hear();render(LENGTH,0,0,0,after,follow)},found:id=>found(WILD.find(w=>w.id===id)),
     visited(id){if(beenTo(id))return;try{localStorage.setItem('been-'+id,today())}catch{}const v=VISITS.find(q=>q.id===id);toast(v,today(),'New stamp: '+v.name,v.line+'.','See your passport')}};
   const read=()=>still?0:clamp(scrollY/Math.max(1,$('open').offsetHeight-H));

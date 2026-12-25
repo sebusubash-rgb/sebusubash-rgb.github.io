@@ -11,7 +11,8 @@ const LOOK=(()=>{
       const X=u*C,Y=v*C,i=floor(X),j=floor(Y);let b=9,w=0;for(let q=-1;q<2;q++)for(let p=-1;p<2;p++){const n=((j+q+C)%C)*C+(i+p+C)%C,e=(i+p+cx[n]-X)**2+(j+q+cy[n]-Y)**2;if(e<b){b=e;w=n}}
       d[k]=min(255,max(0,(r-.48)*1.7+.5)*255);d[k+1]=min(255,sqrt(b)*230);d[k+2]=(f[0](u,v)*.6+f[1](u,v)*.4)*255;d[k+3]=id[w]*255}
     const t=new THREE.DataTexture(d,N,N,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.anisotropy=weak?2:8;t.needsUpdate=true;return t})();
-  const U={grain:{value:grain},envS:{value:V(.6,.7,.8)},envG:{value:V(.1,.1,.06)},sunD:{value:V(.6,.6,.5)},sunK:{value:V(1,1,1)},dark:{value:0}};
+  const U={grain:{value:grain},envS:{value:V(.6,.7,.8)},envG:{value:V(.1,.1,.06)},sunD:{value:V(.6,.6,.5)},sunK:{value:V(1,1,1)},dark:{value:0},starMap:{value:null},starOn:{value:0}}; // starMap: the whole real sky as a round picture, nightsky.js
+
   const Plain=THREE.MeshLambertMaterial;
   if(rich)THREE.MeshLambertMaterial=function(o={}){return new THREE.MeshStandardMaterial({roughness:.94,metalness:0,...o})};
 
@@ -131,6 +132,7 @@ const LOOK=(()=>{
   const WATER=`uniform sampler2D grain;uniform vec3 envS,sunD,sunK;
     vec3 ripple(vec2 p,float t,float k){vec2 e=vec2(.004,0.);vec2 a=p*.045+vec2(t*.006,t*.011),b=p*.13+vec2(-t*.017,t*.013),c=p*.37+vec2(t*.03,-t*.024);
       vec2 g=vec2(texture2D(grain,a+e.xy).r-texture2D(grain,a-e.xy).r,texture2D(grain,a+e.yx).r-texture2D(grain,a-e.yx).r)*1.1+vec2(texture2D(grain,b+e.xy).r-texture2D(grain,b-e.xy).r,texture2D(grain,b+e.yx).r-texture2D(grain,b-e.yx).r)*.8+vec2(texture2D(grain,c+e.xy).b-texture2D(grain,c-e.xy).b,texture2D(grain,c+e.yx).b-texture2D(grain,c-e.yx).b)*.25;return normalize(vec3(-g.x*k,1.,-g.y*k));}
+    uniform sampler2D starMap;uniform float starOn;vec3 starsIn(vec3 r){return starOn>0.&&r.y>.12?texture2D(starMap,r.xz*vec2(1.,1.)/sqrt(1.+r.y)*.5+.5).rgb*starOn*smoothstep(.16,.36,r.y):vec3(0.);}
     float spark(vec3 n,vec3 e,float w){vec3 h=normalize(e+normalize(sunD));return pow(max(dot(n,h),0.),w);}`;
 
   // ---------- speed: nothing is drawn that the camera can't see, and far things use simpler shapes
@@ -188,7 +190,7 @@ const LOOK=(()=>{
       gl_FragColor=vec4(min(vec3(1.),c)*q.a+b*(1.-c*q.a*.6),min(1.,q.a+max(b.r,max(b.g,b.b))*(1.-q.a)*.7));}`,{transparent:true,blending:THREE.NoBlending});
   const target=(w,h)=>{const t=new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false});return t};
   const v2=new THREE.Vector2;
-  function begin(gl){if(!level)return;gl.getDrawingBufferSize(v2);const w=v2.x,h=v2.y;if(!rt||w!==W||h!==H){rt?.depthTexture.dispose();rt?.dispose();small.forEach(t=>t.dispose());W=w;H=h;rt=new THREE.WebGLMultisampleRenderTarget(w,h,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat});rt.samples=4;rt.depthTexture=new THREE.DepthTexture(w,h,THREE.UnsignedIntType);rt.texture.encoding=THREE.sRGBEncoding;const d=(k)=>[max(2,w/k|0),max(2,h/k|0)];small.splice(0,9,target(...d(2)),target(...d(4)),target(...d(4)),target(...d(12)),target(...d(12)))}gl.setRenderTarget(rt)}
+  function begin(gl){if(!level)return;gl.getDrawingBufferSize(v2);const w=v2.x,h=v2.y;if(!rt||w!==W||h!==H){rt?.depthTexture.dispose();rt?.dispose();small.forEach(t=>t.dispose());W=w;H=h;rt=new THREE.WebGLMultisampleRenderTarget(w,h,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,stencilBuffer:true});rt.samples=4;rt.depthTexture=new THREE.DepthTexture(w,h,THREE.UnsignedInt248Type,undefined,undefined,undefined,undefined,undefined,undefined,THREE.DepthStencilFormat);rt.texture.encoding=THREE.sRGBEncoding;const d=(k)=>[max(2,w/k|0),max(2,h/k|0)];small.splice(0,9,target(...d(2)),target(...d(4)),target(...d(4)),target(...d(12)),target(...d(12)))}gl.setRenderTarget(rt)}
   function end(gl,cam,k){if(!level||!rt)return;const[a,b,c,d,e]=small,go=(s,t)=>{gl.setRenderTarget(t);gl.render(s,flatCam)},auto=gl.shadowMap.needsUpdate;T.pic.value=rt.texture;T.dep.value=rt.depthTexture;T.px.value.set(1/W,1/H);T.k.value=level>1&&cam?k:0;
     if(T.k.value>0){T.pr.value.copy(cam.projectionMatrix);T.pi.value.copy(cam.projectionMatrixInverse);go(aoS,a);T.ao.value=a.texture}
     T.px.value.set(1.5/W,1.5/H);go(brightS,b);T.px.value.set(1/W,1/H);const blur=(s,t,x,y)=>{T.src.value=s.texture;T.dir.value.set(x/t.width,y/t.height);go(blurS,t)};blur(b,c,1,0);blur(c,b,0,1);blur(b,d,1,0);blur(d,e,0,1);T.b1.value=b.texture;T.b2.value=e.texture;gl.setRenderTarget(null);gl.render(endS,flatCam);T.b1.value=T.b2.value=T.src.value=T.ao.value=null}
