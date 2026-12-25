@@ -388,17 +388,38 @@ const PAGES={
     parts.push(make('div',{},make('h3',{className:'big',textContent:'Games you won'}),make('p',{className:'lead',textContent:'Each one takes about a minute.'})),make('div',{className:'book'},play));
     return parts},
 
-  board(){const KEY='board',read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}},tones=['#fff3c4','#ffd9cf','#d5ebd8','#d3e4f6','#fffaf0'];
+  // The shared board. Notes live in a small free Cloudflare service (project files visitors-board/). When it can't be reached,
+  // a note waits in the visitor's own browser. This browser keeps {id,key} of its own notes, so only the writer can take one down.
+  board(){const KEY='board',HOME='https://board.subashhamal1999.com.np',read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}},keep=l=>localStorage.setItem(KEY,JSON.stringify(l.slice(-50))),tones=['#fff3c4','#ffd9cf','#d5ebd8','#d3e4f6','#fffaf0'];
     const wood=make('div',{className:'wood'}),name=make('input',{id:'noteName',maxLength:30,autocomplete:'off',required:true}),text=make('textarea',{id:'noteText',maxLength:180,rows:4,required:true}),left=make('span',{className:'soft'}),msg=make('p',{className:'lead'});msg.setAttribute('role','status');
     let tone=0;const pick=make('div',{className:'tones'},...tones.map((c,i)=>{const r=make('input',{type:'radio',name:'tone',value:i,checked:!i,onchange:()=>tone=i});r.setAttribute('aria-label','Paper colour '+(i+1));r.style.background=c;return r}));
+    // shared: the notes everyone sees, null until the service answers. refused: the service said no, away: no answer at all
+    let shared=null,drawn='',busy=false;
+    const uuid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return[h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-')};
+    const ask=async(path,o={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(HOME+path,{...o,signal:c.signal}),b=await r.json();if(!r.ok)throw Object.assign(Error(b.error),r.status<500&&{refused:r.status});return b}finally{clearTimeout(t)}};
+    const change=(id,f)=>{const all=read(),k=all.findIndex(n=>n.id===id);if(k<0)return;f?Object.assign(all[k],f):all.splice(k,1);try{keep(all)}catch{}};
+    const post=async n=>{const{note}=await ask('/notes',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:n.id,key:n.key,name:n.name,text:n.text,tone:n.tone})});change(n.id,{sent:true,waiting:false});shared=[note,...(shared||[]).filter(q=>q.id!==note.id)]};
     const paper=(n,i)=>{const e=make('article',{className:'note'},make('p',{textContent:n.text}),make('b',{textContent:n.name}));e.style.background=tones[n.tone]||tones[0];e.style.rotate=[-2.2,1.4,-.8,2.1,-1.5][i%5]+'deg';
-      if(n.mine){const x=make('button',{type:'button',textContent:'Take it down',onclick:()=>{const all=read();all.splice(n.k,1);try{localStorage.setItem(KEY,JSON.stringify(all))}catch{}draw()}});e.append(make('small',{textContent:'Only you can see it'}),x)}return e};
-    const draw=()=>{const mine=read().map((n,k)=>({name:String(n.name),text:String(n.text),tone:n.tone|0,mine:true,k})).reverse();
-      wood.replaceChildren(...[...mine,{text:'Welcome! Write about a hike, a place, or anything you like. For now a note stays in your own browser, so only you can see it.',name:'Subash',tone:3}].map(paper))};
-    const count=()=>left.textContent=(180-text.value.length)+' letters left';text.oninput=count;count();draw();
-    const form=make('form',{className:'write'},make('h3',{textContent:'Leave a note'}),make('label',{textContent:'Your note'},text),left,make('label',{textContent:'Your name'},name),pick,make('div',{},make('button',{type:'submit',className:'go',textContent:'Pin it to the board'})),msg);
-    form.onsubmit=e=>{e.preventDefault();const n={name:name.value.trim(),text:text.value.trim(),tone};if(!n.name||!n.text){msg.textContent='Write a note and your name first.';return}
-      try{localStorage.setItem(KEY,JSON.stringify([...read(),n].slice(-20)));text.value='';count();draw();msg.textContent='Pinned. For now the note stays in your own browser.';wood.firstChild.scrollIntoView({block:'nearest'})}catch{msg.textContent='Your browser did not let me save the note.'}};
+      if(n.mine){const x=make('button',{type:'button',textContent:'Take it down',onclick:async()=>{if(!n.sent){const all=read();all.splice(n.k,1);try{keep(all)}catch{}return draw()}
+          x.disabled=true;try{await ask('/notes/'+n.id,{method:'DELETE',headers:{authorization:'Bearer '+n.key}});change(n.id);shared=shared&&shared.filter(q=>q.id!==n.id);msg.textContent='';draw()}catch{x.disabled=false;msg.textContent='I could not take it down just now. Try again in a moment.'}}});
+        e.append(make('small',{textContent:n.sent?'Your note':n.waiting?'Only you can see it yet':'Only you can see it'}),x);
+        if(!n.sent&&!n.waiting)e.append(make('button',{type:'button',textContent:'Show it to everyone',onclick:async()=>{const all=read(),m=all[n.k];if(!m)return draw();m.id=m.id||uuid();m.key=m.key||uuid();try{keep(all)}catch{}await send(m)}}))}return e};
+    const draw=()=>{const own=read().map((n,k)=>({id:n.id,key:n.key,sent:!!n.sent,waiting:!!n.waiting,name:String(n.name),text:String(n.text),tone:n.tone|0,mine:true,k})).reverse();
+      const all=[...own.filter(n=>!n.sent||!shared),...(shared||[]).map(n=>own.find(o=>o.sent&&o.id===n.id)||n),{text:'Welcome! Write about a hike, a place, or anything you like. Everyone who comes here can read it.',name:'Subash',tone:3}],now=JSON.stringify(all);
+      if(now!==drawn){drawn=now;wood.replaceChildren(...all.map(paper))}};
+    const send=async n=>{try{await post(n);msg.textContent='Pinned. Everyone can read it now.'}
+      catch(e){if(e.refused){change(n.id,{waiting:false});msg.textContent=e.message}else{change(n.id,{waiting:true});msg.textContent='The shared board does not answer right now. Your note is safe in this browser, and goes up when you open the board again.'}}draw()};
+    const look=async()=>{if(busy)return;busy=true;try{shared=(await ask('/notes')).notes;draw();for(const n of read().filter(n=>n.waiting))await send(n)}catch{draw()}finally{busy=false}};
+    const count=()=>left.textContent=(180-text.value.length)+' letters left';text.oninput=count;count();draw();look();
+    // new notes from others appear by themselves while the board is open and in view
+    const timer=setInterval(()=>{if(!wood.isConnected)clearInterval(timer);else if(!document.hidden)look()},15000);
+    const button=make('button',{type:'submit',className:'go',textContent:'Pin it to the board'});
+    const form=make('form',{className:'write'},make('h3',{textContent:'Leave a note'}),make('label',{textContent:'Your note'},text),left,make('label',{textContent:'Your name'},name),pick,make('p',{className:'soft',textContent:'Everyone can read your note and name. Nothing else about you is shown.'}),make('div',{},button),msg);
+    form.onsubmit=async e=>{e.preventDefault();const n={id:uuid(),key:uuid(),name:name.value.trim(),text:text.value.trim(),tone};if(!n.name||!n.text){msg.textContent='Write a note and your name first.';return}
+      button.disabled=true;msg.textContent='Pinning it...';let saved=true;try{keep([...read(),{...n,waiting:true}])}catch{saved=false}
+      try{await post(n);text.value='';count();msg.textContent='Pinned. Everyone can read it now.'}
+      catch(x){if(x.refused){change(n.id);msg.textContent=x.message}else if(saved){text.value='';count();msg.textContent='The shared board does not answer right now. Your note is safe in this browser, and goes up when you open the board again.'}else msg.textContent='The shared board does not answer right now. Try again in a moment.'}
+      button.disabled=false;draw();wood.firstChild.scrollIntoView({block:'nearest'})};
     return[top_('Visitors\' board','Sit down, have some tea, and write what is on your mind.'),make('div',{className:'boardrow'},wood,form)]},
 
   trail(id){const h=HIKES.find(x=>x.id===id);if(!h)return PAGES.trails();
