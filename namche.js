@@ -91,5 +91,6 @@ PLACES.add('namche',function*(T){
   say(near(EVT,-3,EVT.B/2+5.4),'Order tea on the terrace',{lines:['One tea, and Everest for free. The hotel stands at 3,880 m, and all the stones and beams came up by porter and by helicopter.','You hold the cup with both hands and say nothing for a while.']},2.4);
   say(P(HP[0]-7,HP[1]+3),'Fly somewhere else',{bus:true},2,2.2);say([w.gate[0],w.gate[1]],'Walk down the valley and home',{out:true},2,2);
   w.river=you=>{const x=you.x/K,y=you.p/K;let d=1e9;for(const[a,b]of CREEK)d=min(d,hypot(a-x,b-y));return clamp(1-d/45)};
+  say(P(-61,-148),'Walk down the trail to Lukla, 17 km',{enter:'walklukla'},2.2,2.2);say(P(116,173),'Walk the trail to Tengboche, 9 km',{enter:'walknamche'},2.6,2.2);go('The trail to Tengboche',108,163,.7);w.doors={walklukla:[...w.start],walknamche:[111*K,166*K,-2.35]};
   yield*kit.finish();if(w.horizon)w.horizon(weak?230:520);
   return yield*w.finishing()});

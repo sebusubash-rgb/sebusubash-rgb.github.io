@@ -180,6 +180,7 @@ PLACES.add('tengboche',function*(T){
   say(P(222,118.5),'Do not move','A musk deer. No antlers, but two long teeth, like a very shy vampire. It is rare, because people hunted it for the smell.',3,1.3);
   say(P(118,-4),'Fly somewhere else',{bus:true},2.4,2.2);say([w.gate[0],w.gate[1]],'Walk down the valley and home',{out:true},2,2);
   w.river=you=>0;
+  say(P(-1,-54),'Walk back down the trail to Namche, 9 km',{enter:'walknamche'},2.2,2.2);say(P(141,40),'Walk the trail to base camp, 26 km',{enter:'walkebc'},2.8,2.2);go('The trail to base camp',128,33,1.05);w.doors={walknamche:[...w.start],walkebc:[132*K,35*K,-1.95]};
   yield*kit.finish();
   // on the floor of the hall you stand on the floor, not on the ground under it
   {const f=w.floor,inQ=(x,p)=>{const X=x/K-HQ.x,Y_=p/K-HQ.y,c=cos(HQ.a),s=sin(HQ.a),u=X*c+Y_*s,v=X*s-Y_*c;const e=v-HB/2;return v<-HB/2+.6||e>2.6?0:e<0?abs(u)<HL/2-.6?FLO+.02:0:e<1.74?abs(u)<5.3?FLO+.02:0:abs(u)<3?FLO*(e<2.17?2:1)/3:0};w.floor=(x,p)=>{const h=inQ(x,p);return h?(MH+h)*K:f(x,p)}}

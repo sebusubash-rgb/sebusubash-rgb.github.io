@@ -117,5 +117,6 @@ PLACES.add('luklatown',function*(T){
   say(P(...on(-2,8).slice(0,2)),'Look over the edge',{lines:['The runway just stops. Below you is the valley of the Dudh Koshi.','Every pilot who flies here has to learn it first. You are glad about that.']},2.6);
   {const p=on(392,41);say(P(p[0],p[1]),'Fly somewhere else',{bus:true},2.6,2.4)}say([w.gate[0],w.gate[1]],'Walk down the valley and home',{out:true},2,2);
   w.river=you=>0;
+  say(P(-298,587),'Walk the trail to Namche, 17 km',{enter:'walklukla'},2.6,2.2);w.doors={walklukla:[-297*K,569*K,2.5]};
   yield*kit.finish();if(w.horizon)w.horizon(weak?230:520);
   return yield*w.finishing()});

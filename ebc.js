@@ -202,6 +202,7 @@ PLACES.add('ebc',function*(T){
   say(P(HPAD[0]+6.6,HPAD[1]-4),'Fly over the icefall',{ride:chopper},2.8,2.4);
   {const q=near_(12,-3.4);say(P(q[0],q[1]),'Fly somewhere else',{bus:true},2.2,2.2)}say(w.gate,'Walk down the valley and home',{out:true},2,2);
   w.river=()=>0;
+  say(P(490,512),'Walk down the trail to Tengboche, 26 km',{enter:'walkebc'},2.4,2.2);w.doors={walkebc:[...w.start]};
   yield*kit.finish();
   // on the ice you stand on the ice, and on a ladder on the ladder
   {const f=w.floor,ins=w.inside;const lad=(x,y,o=.2)=>{for(const l of LAD){const X=x-l.A[0],Q=y-l.A[1],a=X*l.ux+Q*l.uy,b=-X*l.uy+Q*l.ux;if(a>-o&&a<l.l*2+o&&abs(b)<.62)return mix(l.ha,l.hb,clamp(a/l.l/2))+.06}return null};
