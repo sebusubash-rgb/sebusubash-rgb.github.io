@@ -290,7 +290,7 @@ async function start(){
     // dusk('gold','night',.5) mixes two skies. dusk({...}) takes a finished one, as the real night sky makes it (nightsky.js)
     dusk(a,b,t){led=a?typeof a==='object'?a:blend(SKIES[a],SKIES[b],t):null;target=led||skyNow();lastMix=-1;setSky(1)},take(fn){if(led&&!fn){led=null;target=skyNow();lastMix=-1}takeover=fn;if(fn){t=LENGTH;stage.className='';setSky(1)}else{size();scroll=read();setSky(1);paintSky(current);draw()}rest()},taken:()=>takeover,step:dt=>{clock+=dt;takeover?.(dt)},
     frame(after,follow){scrollNow=0;hear();render(LENGTH,0,0,0,after,follow)},found:id=>found(WILD.find(w=>w.id===id)),
-    visited(id){if(beenTo(id))return;try{localStorage.setItem('been-'+id,today())}catch{}const v=VISITS.find(q=>q.id===id);toast(v,today(),'New stamp: '+v.name,v.line+'.','See your passport')}};
+    visited(id){const v=VISITS.find(q=>q.id===id);if(!v||beenTo(id))return;try{localStorage.setItem('been-'+id,today())}catch{}toast(v,today(),'New stamp: '+v.name,v.line+'.','See your passport')}};
   const read=()=>still?0:clamp(scrollY/Math.max(1,$('open').offsetHeight-H));
   const reading=()=>!$('sheet').hidden;
   const wake=()=>{if(!raf&&seen&&!document.hidden&&!window.HOLD&&!reading())raf=requestAnimationFrame(loop)};
