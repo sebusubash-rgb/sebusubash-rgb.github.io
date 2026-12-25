@@ -212,7 +212,9 @@ const PLACES=(()=>{
     // hand everything to the graphics card piece by piece: draw each part once, very small
     const s=w.scene,all=s.children.filter(o=>!o.isLight&&!o.target),was=all.map(o=>o.visible),rt=new THREE.WebGLRenderTarget(4,4);rt.texture.encoding=THREE.sRGBEncoding;const free=[];
     for(let i=0;i<all.length;i++){if(!was[i])continue;all.forEach((o,j)=>{o.visible=j===i});all[i].traverse(o=>{if(o.frustumCulled){o.frustumCulled=false;free.push(o)}});const keep=gl.getRenderTarget(),up=gl.shadowMap.needsUpdate;gl.shadowMap.needsUpdate=false;gl.setRenderTarget(rt);gl.render(s,Y.cam);gl.setRenderTarget(keep);gl.shadowMap.needsUpdate=up;all.forEach((o,j)=>{o.visible=was[j]});for(const o of free.splice(0))o.frustumCulled=true;await pause()}rt.dispose();door.port1.close();w.done=true})();
-  // a square far behind you is taken down again, so the memory of a phone never fills up. It is built again when you come back
-  const drop=id=>{const w=made[id];if(!w||!w.done||!(w.joined||w.trek))return;delete made[id];delete ways[id];delete half[id];LOOK.forget(w.scene);WALK.forget(id);w.scene.traverse(o=>{o.geometry?.dispose();o.shadow?.map?.dispose();for(const m of o.material?[].concat(o.material):[]){m.map?.dispose();if(o.isSprite)m.dispose()}})};
-  return{bus,truck,bike,tempo,arch,kit,made,add:(id,f)=>make_[id]=()=>f(kit),get,prepare,drop,has:id=>!!made[id],stuff}
+  // a place far behind you is taken down again, so the memory of a phone never fills up. It is built again when you come back
+  const STAY=['nepal','ktm'],used=[],drop=id=>{const w=made[id];if(!w||!w.done||STAY.includes(id))return;delete made[id];delete ways[id];delete half[id];LOOK.forget(w.scene);WALK.forget(id);w.scene.traverse(o=>{o.geometry?.dispose();if(o.isInstancedMesh)o.dispose();o.shadow?.map?.dispose();for(const m of o.material?[].concat(o.material):[]){m.map?.dispose();if(o.isSprite)m.dispose()}})};
+  // you have arrived somewhere: only that place and, on a computer, the one before it stay
+  const tidy=id=>{if(!STAY.includes(id)&&made[id]){const i=used.indexOf(id);if(i>=0)used.splice(i,1);used.unshift(id)}const inTown=CITY.on&&(id==='ktm'||CITY.IDS.includes(id));used.length=min(used.length,weak?1:2);for(const k in made)if(k!==id&&!used.includes(k)&&!(inTown&&made[k].joined))drop(k)};
+  return{tidy,bus,truck,bike,tempo,arch,kit,made,add:(id,f)=>make_[id]=()=>f(kit),get,prepare,drop,has:id=>!!made[id],stuff}
 })();

@@ -143,7 +143,7 @@ const LOOK=(()=>{
       const sph=b.getBoundingSphere(new THREE.Sphere),im=new THREE.InstancedBufferAttribute(a,16),ic=c&&new THREE.InstancedBufferAttribute(c,3),make=g=>{const q=new THREE.InstancedMesh(shape(g,sph),m.material,0);q.count=ids.length;q.instanceMatrix=im;q.instanceColor=ic;q.castShadow=m.castShadow;q.receiveShadow=m.receiveShadow;return q},near=make(m.geometry),low=far&&make(far);if(low)low.visible=false;out.push(near,...(low?[low]:[]));pieces.push({near,low,at,order,c:sph.center,r:sph.radius,scene:null})}
     return out}
   // a place that is taken down
-  const forget=scene=>{for(let i=pieces.length;i--;){let o=pieces[i].near;while(o.parent)o=o.parent;if(o===scene)pieces.splice(i,1)}};
+  const forget=scene=>{const top=o=>{while(o.parent)o=o.parent;return o};for(let i=pieces.length;i--;)if(top(pieces[i].near)===scene)pieces.splice(i,1);for(let i=lawns.length;i--;)if(top(lawns[i])===scene)lawns.splice(i,1)};
   // called before each picture: choose the simple or the detailed shape, and draw the near pieces first
   function lod(scene,cam){for(const q of pieces){if(!q.scene){let o=q.near;while(o.parent)o=o.parent;q.scene=o}if(q.scene!==scene)continue;const d=max(0,cam.position.distanceTo(q.c)-q.r);if(q.low){const f=q.low.visible?d>q.at-2:d>q.at;q.low.visible=f;q.near.visible=!f;q.low.renderOrder=q.order+d*.004}q.near.renderOrder=q.order+d*.004}}
   // one big ground, cut into strips along its rows
