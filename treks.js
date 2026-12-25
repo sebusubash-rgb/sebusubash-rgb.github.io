@@ -112,9 +112,7 @@ TREK.add('walksailung',{file:'sai',name:'The road to Sailung',line:'By motorbike
   tone:{grass:'#5d7a35',shrub:'#55693a'},trees:{kinds:m=>m>2900?[.35,.65]:[.5,.5]},end:'The top of Sailung, 3,146 m. A hundred hills, and prayer flags on every one of them.',
   mine:{on:'My weather',off:'Clear sky',say:'We started at 9, in the rain, and it took us 2 hours to Sailung. It was the most beautiful thing.',fog:6,rain:[[['Kharidhunga',0],['Kalapani',0]]]},
   photos:[
-    {at:['Kharidhunga',45],img:'sailung-phone-150',cap:'By the lake at Kharidhunga, in the evening',r:.75},
     {at:['Kharidhunga',105],img:'sailung-e3-372',cap:'The last light on the lake',r:1.78},
-    {at:['Kharidhunga',420],img:'sailung-phone-125',cap:'On an old motorbike',r:1.33,near:true},
     {at:['Kharidhunga',900],img:'sailung-e3-009',cap:'Three stone towers and prayer flags',r:1.78,near:'From the first day, around Kharidhunga. The exact spot is a guess.'},
     {at:['Kharidhunga',1700],img:'sailung-e3-041',cap:'Stone steps up to a small stupa',r:1.78,near:'From the first day, around Kharidhunga. The exact spot is a guess.'},
     {at:['Mude',2600],img:'sailung-e3-342',cap:'A stream in the forest',r:1.78,near:true},
@@ -125,8 +123,7 @@ TREK.add('walksailung',{file:'sai',name:'The road to Sailung',line:'By motorbike
     {at:['Sailung top',-560],img:'sailung-phone-076',cap:'On the green hills',r:1.33,near:true},
     {at:['Sailung top',-330],img:'sailung-phone-038',cap:'A break in the grass',r:.75,near:true},
     {at:['Sailung top',-90],img:'sailung-e4-187',cap:'A white stupa in the fog',r:1.78},
-    {at:['Sailung top',-45],img:'sailung-phone-008',cap:'Under the prayer flags',r:.75},
-    {at:['Sailung top',-14],img:'sailung-phone-010',cap:'Sitting by the old stones',r:.75,v:'hikes/sailung-film-2.mp4'}],
+    {at:['Sailung top',-45],img:'sailung-phone-008',cap:'Under the prayer flags',r:.75,v:'hikes/sailung-film-2.mp4'}],
   notes:[
     {at:['Kharidhunga',12],who:'Subash',text:'There is a beautiful small lake, and the hotel was good too. We left our bags here and slept in the hotel.'},
     {at:['Kharidhunga',650],who:'Subash',text:'We started at 9, in the rain. Take a proper raincoat and proper shoes if you go in the rainy season.'},
