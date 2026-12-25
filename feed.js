@@ -5,8 +5,8 @@ const FEED=(box,links)=>{
   const KINDS=[
     {name:'TikTok',from:'https://www.tiktok.com',at:/^https:\/\/www\.tiktok\.com\/@([\w.]+)\/?$/,src:n=>`https://www.tiktok.com/embed/@${n}?lang=en-US`,shown:n=>'@'+n},
     {name:'Instagram',from:'https://www.instagram.com',at:/^https:\/\/www\.instagram\.com\/([\w.]+)\/?$/,src:n=>`https://www.instagram.com/${n}/embed/`,shown:n=>'@'+n}];
-  // boxes that stay off although their link is on the page. TikTok: its newest post shows a face, off until Subash says yes. Empty the list to switch it on
-  const OFF=['TikTok'];
+  // boxes that stay off although their link is on the page, for example ['TikTok']
+  const OFF=[];
   const list=KINDS.flatMap(k=>{const href=links.find(u=>k.at.test(u));return href&&!OFF.includes(k.name)?[{...k,href,id:href.match(k.at)[1]}]:[]});
   if(!list.length){box.hidden=true;return}
   const el=(tag,o={},...kids)=>{const e=Object.assign(document.createElement(tag),o);e.append(...kids);return e};
