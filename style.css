@@ -417,3 +417,8 @@ body.riding #walk>:not(.pad,.veil,#ride,.say),body.riding #found{visibility:hidd
 #who.valleymap .me{position:absolute;width:0;height:0;border:11px solid transparent;border-top:0;border-bottom:26px solid #2f62ff;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px #fff);pointer-events:none;z-index:3}
 #walk #who.valleymap>p{position:static;transform:none;width:auto;max-width:none;margin:0;padding:8px 16px 12px;color:#fffaf3;background:none;font:500 16px/1.35 Mukta,sans-serif;text-align:left;white-space:normal}
 #who.stops .wide{max-width:560px}#who.stops .wide b{display:block}
+/* the helicopter: up above down, for the right thumb */
+#walk.chopping .up{bottom:178px}#walk.chopping .sink{bottom:84px}
+@media(max-width:900px){#walk.chopping .up{bottom:262px}#walk.chopping .sink{bottom:178px}}
+@media(max-height:500px){#walk.chopping .up{bottom:154px;width:66px;height:66px}#walk.chopping .sink{bottom:80px}}
+#walk.chopping .fest{visibility:hidden}
