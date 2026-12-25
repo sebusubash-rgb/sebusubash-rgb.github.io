@@ -268,8 +268,14 @@ async function start(){
     if(rung&&rung.on>.5&&Math.abs(scroll-read())>.0004){const k=Math.floor(gAt(s)*620);if(k!==rungs){rungs=k;note(1500+(k%3)*140,.22,.035,[1,2.7,4.2])}}
   }
 
-  let slow=0,count=0,calm=still;
-  function pace(ms){if(ms>250)return;slow+=ms;if(++count<(t<LENGTH?20:30))return;const avg=slow/count;slow=count=0;if(avg>24&&LOOK.slower())size();else if(avg>24&&scale>.5){scale=Math.max(.5,scale*.78);size();try{sessionStorage.setItem('sharp',scale)}catch{}}else if(avg>60&&t>=LENGTH)calm=true}
+  let slow=0,count=0,calm=still,before=0,useless=0;
+  const sharp=k=>{scale=k;size();try{sessionStorage.setItem('sharp',scale)}catch{}};
+  // too slow: first fewer effects, then fewer pixels. If fewer pixels don't make it faster, the sharp picture comes back
+  function pace(ms){if(ms>250)return;slow+=ms;if(++count<(t<LENGTH?20:30))return;const avg=slow/count,was=before;slow=count=before=0;
+    if(avg>24&&LOOK.slower())return size();
+    if(was&&avg>was*.88){useless=avg;return sharp(Math.min(1,scale/.78))}
+    if(avg>24&&scale>.5&&avg>useless*1.5){before=avg;return sharp(Math.max(.5,scale*.78))}
+    if(avg>60&&t>=LENGTH)calm=true}
   function loop(now){
     if(window.RESTING){raf=0;last=0;setTimeout(wake,30);return} // a 3D place is being built: leave it the whole computer
     raf=0;const ms=last?now-last:16;last=now;pace(ms);const dt=Math.min(ms,90)/1000;
