@@ -257,7 +257,7 @@ const WALK=(()=>{
     lawn.tick(you.x,you.p);W.frame(()=>{Y.S.far.value=1;look(eye,to);if(!inR)return;room.tick(W.clock);gl.clear();gl.render(E.scene,E.cam);gl.clearDepth();gl.render(room.s,cam);return false},you.area==='room'?undefined:you.p)}
 
   // draw one of the bus places instead of the village
-  function show(w,dt){const n=w.count?.(you),street=n==null&&(you.air?HELI.label(you):w.label?.(you));ui.steps.hidden=n==null&&!street;ui.steps.classList.toggle('street',!!street);if(n!=null)ui.steps.textContent=`Step ${n} of 365`;else if(street)ui.steps.textContent=you.air&&HELI.label(you)||street;ui.map.hidden=ui.find.hidden=!city();ui.fest.hidden=!(w.id==='ktm'||CITY.IDS.includes(w.id));if(city())return showCity(w,dt);
+  function show(w,dt){const n=w.count?.(you),street=n==null&&(you.air?HELI.label(you):w.label?.(you));ui.steps.hidden=n==null&&!street;ui.steps.classList.toggle('street',!!street);if(n!=null)ui.steps.textContent=`Step ${n} of 365`;else if(street){const t=you.air&&HELI.label(you)||street+(w.part?.()?', '+w.part():'');if(ui.steps.textContent!==t)ui.steps.textContent=t}ui.map.hidden=ui.find.hidden=!city();ui.fest.hidden=!(w.id==='ktm'||CITY.IDS.includes(w.id));if(city())return showCity(w,dt);
     W.frame(()=>{if(!you.swoop&&cam.far!==(w.sight||170)){cam.far=w.sight||170;cam.updateProjectionMatrix()}Y.S.far.value=you.swoop||w.fade||1;Y.S.near.value=0;w.at[0]=you.x;w.at[1]=you.p;w.light();w.tick(W.clock,dt,you);look(eye,to);gl.clear();
       LOOK.sky(gl,cam,W.clock,window.NIGHT?NIGHT.draw(cam,w):1);
       LOOK.lod(w.scene,cam);gl.render(w.scene,cam);return false})}
