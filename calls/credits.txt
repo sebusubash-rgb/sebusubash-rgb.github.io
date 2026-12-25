@@ -1,0 +1,69 @@
+Animal calls: who recorded them
+
+All clips here are cut out of longer recordings, cleaned of low noise, made mono and set to one loudness. The clips made from xeno-canto recordings are shared under the same licence as the recording: free to use with the name, not for money.
+
+danphe-1.mp3: Himalayan Monal (danphe), Daniel Danckwerts, Bhutan. https://xeno-canto.org/523178 (seconds 0.75 to 2.1). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+danphe-2.mp3: Himalayan Monal (danphe), Daniel Danckwerts, Bhutan. https://xeno-canto.org/523178 (seconds 9.6 to 11). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+danphe-3.mp3: Himalayan Monal (danphe), vir joshi, India. https://xeno-canto.org/138649 (seconds 1.9 to 3.5). Licence CC BY-NC-SA 3.0 https://creativecommons.org/licenses/by-nc-sa/3.0/
+langur-1.mp3: Bengal Sacred Langur, Swami Bogim, India. https://xeno-canto.org/1037336 (seconds 25.2 to 25.75). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+langur-2.mp3: Bengal Sacred Langur, Swami Bogim, India. https://xeno-canto.org/1037336 (seconds 8.93 to 9.35). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+langur-3.mp3: Bengal Sacred Langur, Swami Bogim, India. https://xeno-canto.org/1037336 (seconds 15.53 to 15.95). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+macaque-1.mp3: Rhesus Macaque, Swami Bogim, India. https://xeno-canto.org/1006942 (seconds 3.9 to 5.3). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+macaque-2.mp3: Rhesus Macaque, Swami Bogim, India. https://xeno-canto.org/1006942 (seconds 5.42 to 6.1). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+macaque-3.mp3: Rhesus Macaque, Dave Guo, China. https://xeno-canto.org/1047250 (seconds 2.75 to 3.35). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+macaque-4.mp3: Rhesus Macaque, Dave Guo, China. https://xeno-canto.org/1047250 (seconds 3.9 to 5.2). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+yak-1.mp3: Domestic Yak, Lars Lachmann, India (Ladakh). https://xeno-canto.org/1172998 (seconds 0.75 to 1.75). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+yak-2.mp3: Domestic Yak, Lars Lachmann, India (Ladakh). https://xeno-canto.org/1172998 (seconds 2.4 to 5.2). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+yak-3.mp3: Domestic Yak, Lars Lachmann, India (Ladakh). https://xeno-canto.org/1172998 (seconds 19.2 to 20.9). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+bells-1.mp3: Cattle bells, Esperanza Poveda, Spain. https://xeno-canto.org/1191735 (seconds 200.2 to 203.8). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+bells-2.mp3: Cattle bells, Esperanza Poveda, Spain. https://xeno-canto.org/1191735 (seconds 60.4 to 63.4). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+chital-1.mp3: Chital, Meena Haribal, India. https://xeno-canto.org/1065159 (seconds 6 to 7.3). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+chital-2.mp3: Chital, Meena Haribal, India. https://xeno-canto.org/1065159 (seconds 7.5 to 9.2). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+chital-3.mp3: Chital, Meena Haribal, India. https://xeno-canto.org/1065159 (seconds 19 to 21). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+sambar-1.mp3: Sambar, Duncan Breen, India. https://xeno-canto.org/1163190 (seconds 4 to 5). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+sambar-2.mp3: Sambar, Duncan Breen, India. https://xeno-canto.org/1163190 (seconds 29.95 to 31.2). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+otter-1.mp3: Eurasian Otter, Aurélien Audevard, France. https://xeno-canto.org/1071473 (seconds 4.3 to 6.1). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+otter-2.mp3: Eurasian Otter, Aurélien Audevard, France. https://xeno-canto.org/1071473 (seconds 18.8 to 19.7). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+otter-3.mp3: Eurasian Otter, Lars Edenius, Sweden. https://xeno-canto.org/961005 (seconds 2.7 to 4). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+peafowl-1.mp3: Indian Peafowl, Uku Paal, Sri Lanka. https://xeno-canto.org/1096595 (seconds 1.2 to 4.9). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+peafowl-2.mp3: Indian Peafowl, Uku Paal, Sri Lanka. https://xeno-canto.org/1096596 (seconds 2.6 to 6.8). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+junglefowl-1.mp3: Red Junglefowl, Michael John O Mahony, Malaysia. https://xeno-canto.org/1048462 (seconds 0.9 to 2.6). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+junglefowl-2.mp3: Red Junglefowl, Michael John O Mahony, Malaysia. https://xeno-canto.org/1048462 (seconds 18.7 to 20.5). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+hornbill-1.mp3: Great Hornbill, Lars Lachmann, India. https://xeno-canto.org/883592 (seconds 0.1 to 5.3). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+hornbill-2.mp3: Great Hornbill, Lars Lachmann, India. https://xeno-canto.org/883592 (seconds 8.3 to 11). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+kingfisher-1.mp3: White-throated Kingfisher, Christian Kerihuel, India. https://xeno-canto.org/1077505 (seconds 3.3 to 7). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+kingfisher-2.mp3: White-throated Kingfisher, David Darrell-Lambert, India. https://xeno-canto.org/980502 (seconds 0.6 to 2.4). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+shelduck-1.mp3: Ruddy Shelduck, Meena Haribal, Mongolia. https://xeno-canto.org/1182281 (seconds 3.4 to 6.4). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+shelduck-2.mp3: Ruddy Shelduck, Meena Haribal, Mongolia. https://xeno-canto.org/1182281 (seconds 7 to 10.8). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+egret.mp3: Eastern Cattle Egret, Greg McLachlan, Australia. https://xeno-canto.org/393573 (seconds 8 to 9.3). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+parakeet-1.mp3: Rose-ringed Parakeet, Uku Paal, Singapore. https://xeno-canto.org/1192372 (seconds 1.75 to 4). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+parakeet-2.mp3: Rose-ringed Parakeet, Uku Paal, Singapore. https://xeno-canto.org/1192372 (seconds 4.1 to 5.5). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+parakeet-3.mp3: Rose-ringed Parakeet, Uku Paal, Singapore. https://xeno-canto.org/1192373 (seconds 1.05 to 1.55). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+lapwing-1.mp3: Red-wattled Lapwing, Rojin Maharjan, Chitwan, Nepal. https://xeno-canto.org/1189224 (seconds 2.45 to 5.1). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+lapwing-2.mp3: Red-wattled Lapwing, Rojin Maharjan, Chitwan, Nepal. https://xeno-canto.org/1189224 (seconds 6.4 to 9.2). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+owlet-1.mp3: Spotted Owlet, Christian Kerihuel, India. https://xeno-canto.org/1077499 (seconds 7.1 to 8.9). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+owlet-2.mp3: Spotted Owlet, Rojin Maharjan, Kathmandu, Nepal. https://xeno-canto.org/1189234 (seconds 1.35 to 5). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+nightjar.mp3: Large-tailed Nightjar, Kim Chuah Lim, Singapore. https://xeno-canto.org/1200387 (seconds 3 to 8). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+crow-1.mp3: Large-billed Crow, Zsombor Károlyi, Bhutan. https://xeno-canto.org/1164575 (seconds 4.85 to 6.8). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+crow-2.mp3: Large-billed Crow, Zsombor Károlyi, Bhutan. https://xeno-canto.org/1164575 (seconds 9.15 to 11.05). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+crow-3.mp3: Large-billed Crow, Zsombor Károlyi, Bhutan. https://xeno-canto.org/1164575 (seconds 13.2 to 14.1). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+crow-4.mp3: Large-billed Crow, Zsombor Károlyi, Bhutan. https://xeno-canto.org/1164575 (seconds 0.4 to 2.8). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+pigeon-1.mp3: Rock Dove, Olivier SWIFT, France. https://xeno-canto.org/726245 (seconds 9.1 to 12.3). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+pigeon-2.mp3: Rock Dove, Olivier SWIFT, France. https://xeno-canto.org/726245 (seconds 18.1 to 21.4). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+boar-1.mp3: Wild Boar, Stanislas Wroza, France. https://xeno-canto.org/790812 (seconds 2.8 to 6.5). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+boar-2.mp3: Wild Boar, Olivier SWIFT, France. https://xeno-canto.org/992312 (seconds 1.2 to 3.8). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+dog-1.mp3: Domestic Dog, Olivier SWIFT, France. https://xeno-canto.org/993966 (seconds 2.35 to 4). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+dog-2.mp3: Domestic Dog, Olivier SWIFT, France. https://xeno-canto.org/993966 (seconds 6.25 to 7.5). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+dog-3.mp3: Domestic Dog, Lars Lachmann, Poland. https://xeno-canto.org/1045485 (seconds 4.6 to 5.95). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+cow-1.mp3: Cattle, Guilherme Melo, Cuba. https://xeno-canto.org/987237 (seconds 1.2 to 3.4). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+cow-2.mp3: Cattle, Guilherme Melo, Cuba. https://xeno-canto.org/987237 (seconds 16.6 to 18.2). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+cow-3.mp3: Cattle, Guilherme Melo, Cuba. https://xeno-canto.org/987237 (seconds 24.6 to 26.6). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+goat-1.mp3: Domestic Goat, Clément Bruneau, France. https://xeno-canto.org/1178311 (seconds 0.2 to 1.4). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+goat-2.mp3: Domestic Goat, Clément Bruneau, France. https://xeno-canto.org/1178311 (seconds 6.3 to 7.3). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+goat-3.mp3: Herd of goats, stephan, public domain. https://commons.wikimedia.org/wiki/File:Herd_of_goats_bleating.ogg (seconds 13.3 to 14.8)
+horse-1.mp3: Domestic Horse, Stanislas Wroza, Mongolia. https://xeno-canto.org/764981 (seconds 1.4 to 5.3). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+horse-2.mp3: Domestic Horse, Stanislas Wroza, Mongolia. https://xeno-canto.org/764981 (seconds 5.3 to 8.1). Licence CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+bear-1.mp3: Bear cub, kind of bear not named, Shizhao, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ https://commons.wikimedia.org/wiki/File:Bear_growl.ogg (seconds 3.25 to 4.1)
+bear-2.mp3: Bear cub, kind of bear not named, Shizhao, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ https://commons.wikimedia.org/wiki/File:Bear_growl.ogg (seconds 6.9 to 7.75)
+bear-3.mp3: Bear cub, kind of bear not named, Shizhao, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ https://commons.wikimedia.org/wiki/File:Bear_growl.ogg (seconds 0.1 to 1)
+elephant.mp3: Elephant, kind not named, தகவலுழவன், CC0. https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg (seconds 0.14 to 1.4)

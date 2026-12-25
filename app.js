@@ -283,7 +283,7 @@ async function start(){
   }
   // walking and games borrow the scene: they get called each frame instead of the climb
   let takeover=null;
-  window.WORLD={get audio(){return audio},Y,E,gl,weak,phone,still,note,play,get real(){return !!audio?.buf.plane},mood(q){if(audio){audio.mood=q;hear()}},get clock(){return clock},get w(){return W},get h(){return H},get stars(){return current.stars},sky:()=>current,skyMode:()=>mode,hour:clockHour,
+  window.WORLD={get audio(){return audio},indoors,Y,E,gl,weak,phone,still,note,play,get real(){return !!audio?.buf.plane},mood(q){if(audio){audio.mood=q;hear()}},get clock(){return clock},get w(){return W},get h(){return H},get stars(){return current.stars},sky:()=>current,skyMode:()=>mode,hour:clockHour,
     // some festivals are best at night. The visitor's own choice of sky comes back afterwards
     skyFor(m){if(m){kept??=mode;mode=m}else if(kept!==null){mode=kept;kept=null}else return;skyButton();changeSky()},
     SKIES,BLEND:blend,

@@ -259,7 +259,7 @@ function makeValley({weak,phone}){
   // the animals of the river and the forest (beasts.js)
   const beasts=makeBeasts(wild).map((b,k)=>{const x=rx(b.p)+b.o,g=new THREE.Group,wet=abs(b.o)<wide(b.p)*1.05,base=wet?max(drawn(x,b.p),fy(b.p)-.95):drawn(x,b.p),big=b.scale;let y=base;
     if(b.rock){const m=new THREE.Mesh(bake([[ball,M(0,0,0,.4+k,b.rock*1.55,b.rock,b.rock*1.2),'#77736c'],[ball,M(.95*b.rock,-.28,.3,1.2,b.rock*.8,b.rock*.6,b.rock*.7),'#85807a']]),patch(new THREE.MeshLambertMaterial({vertexColors:true})));m.position.set(x,base,-b.p);m.castShadow=m.receiveShadow=true;scene.add(m);y=base+b.rock*.93}
-    g.position.set(x,y,-b.p);scene.add(g);for(const[dx,dz,q,turn=0,low]of b.all){q.o.scale.multiplyScalar(big);const px=x+dx*big,pz=-b.p+dz*big,gy=wet||b.rock&&!low?0:drawn(px,-pz)-y;q.o.position.set(dx*big,gy,dz*big);q.o.rotation.y=b.turn+turn;q.o.traverse(m=>{m.castShadow=m.receiveShadow=true});g.add(q.o)}
+    g.position.set(x,y,-b.p);scene.add(g);for(const[dx,dz,q,turn=0,low]of b.all){q.o.scale.multiplyScalar(big);const px=x+dx*big,pz=-b.p+dz*big,gy=wet||b.rock&&!low?0:drawn(px,-pz)-y;q.o.position.set(dx*big,gy,dz*big);q.o.rotation.y=b.turn+turn;q.o.traverse(m=>{m.castShadow=m.receiveShadow=true});q.o.userData.voice=b.id;g.add(q.o)}
     obs.push([x,b.p,b.rock?b.rock*1.7:.8]);return{id:b.id,o:g,tick:t=>{for(const q of b.all)q[2].tick(t)},p:b.p,size:big}});
   // it walks up the path a little, turns round, and comes back
   const walkYak=time=>{const T=46,q=(time/T)%1,out=q<.5,k=(q*2)%1,go=sm(k,.0,.08)*(1-sm(k,.86,.94)),f=sm(k,.02,.92),p=mx(59.5,70,out?f:1-f),x=tx(p)+.1,d=.4,turn=sm(k,.92,1);

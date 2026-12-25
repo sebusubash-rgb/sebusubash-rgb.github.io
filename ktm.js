@@ -245,6 +245,7 @@ CITY.build=function*(T,w){
   // the stops of the long rides
   for(const id of CITY.IDS){const[x,p]=D.stop[id];let best=null;for(let a=0;a<12;a++)for(const r of[1.6,2.2,2.9,3.6]){const X=x+cos(a*PI/6)*r,P=p+sin(a*PI/6)*r;if(houseAt(X,P,.5)<0&&!roadAt(X,P,0)&&dry(X,P)&&!coreAt(X,P)&&(!best||r<best[2]))best=[X,P,r]}best??=[x,p,0];SPOTS.push({x:best[0],p:best[1],kind:'bus',a:atan2(x-best[0],p-best[1]),stop:id})}
   let nst=0;for(const z of SPOTS){if(z.kind==='stall'){z.st=Q.STALLS[nst++%5];let n=-1;const fx=sin(z.a),fp=cos(z.a);things.push({at:[z.x+fx*.9,z.p+fp*.9],r:1.4,h:2.3,label:z.st.label,lines:z.st.say})}else if(z.kind==='bus')things.push({at:[z.x+sin(z.a)*.5,z.p+cos(z.a)*.5],r:1.7,h:2,label:'Take the bus',bus:true});else things.push({at:[z.x,z.p],r:1.5,h:1.4,label:'Greet the cow',lines:['She stands in the road, and the whole road goes around her.','She will move when she wants to.','A shopkeeper gives her the outside leaves of a cabbage.']})}
+  (w.voices??=[]).push(...SPOTS.filter(z=>z.kind==='cow').map(z=>({kind:'cow',at:()=>[z.x,z.p]})));
   const spotsIn=new Map;for(const z of SPOTS){const k=floor(z.x/C)*4096+floor(z.p/C);(spotsIn.get(k)||spotsIn.set(k,[]).get(k)).push(z);w.rounds.push([z.x,z.p,z.kind==='bus'?.12:z.kind==='cow'?.55:.6,H0(z.x,z.p)+1.6])}
   const roadsIn=new Map;for(const r of M.roads){const k=floor(r.x/C)*4096+floor(r.p/C);(roadsIn.get(k)||roadsIn.set(k,[]).get(k)).push(r)}yield;
   const SIGN=make([[as(lc,N.paint),at(0,.95,0,.07,1.9,.07),'#8a8f94'],[as(box,N.paint),at(0,1.75,0,.62,.5,.05),'#2f62b5'],[as(box,N.paint),at(0,1.78,.03,.36,.22,.02),'#f4f1ea']]);
@@ -311,7 +312,7 @@ CITY.life=function*(T,w){
   const ends=new Map,ek=(x,p)=>Math.round(x*4)*65536+Math.round(p*4),addEnd=(x,p,r,e)=>{const k=ek(x,p);(ends.get(k)||ends.set(k,[]).get(k)).push([r,e])};for(const r of M.roads){addEnd(...r.P[0],r,0);addEnd(...r.P[r.P.length-1],r,1)}
   const RW=weak?46:85,walkers=[],bodies=[...PEOPLE.map((g,i)=>({g,m:GAIT,n:weak?4:9,amp:SKIRT[i]?.5:.95,v:[.75,1.2],s:1.03})),{g:Q.dogG,m:TROT,n:weak?3:7,amp:1.1,v:[.8,1.6],s:1,dog:true}];
   for(const b of bodies){b.o=crowd(b.g,b.m,b.n,1);b.o.frustumCulled=false;b.o.castShadow=!weak;b.o.geometry.setAttribute('gait',b.a=new THREE.InstancedBufferAttribute(new Float32Array(b.n*2),2));for(let i=0;i<b.n;i++){b.o.setMatrixAt(i,ZERO);walkers.push({b,i,r:null,s:0,d:1,x:0,p:-9999,h:0,ph:rnd()*6,v:1,off:0,stop:0,k:rnd()})}scene.add(b.o)}
-  const dogs=walkers.filter(q=>q.b.dog);let fresh=true;
+  const dogs=walkers.filter(q=>q.b.dog);(w.voices??=[]).push(...dogs.map(q=>({kind:'dog',at:()=>q.r?[q.x,q.p]:null})));let fresh=true;
   const appear=(q,you)=>{for(let t=0;t<5;t++){const a=rnd()*TAU,d=RW*(fresh?rr(.05,1):rr(.62,1)),l=Q.roadsIn.get(ck(floor((you.x+sin(a)*d)/C),floor((you.p+cos(a)*d)/C)));if(!l)continue;const r=l[floor(rnd()*l.length)];if(r.w<1.1||r.len<2)continue;const s=rnd()*r.len;along(r,s,A);const e=hypot(A[0]-you.x,A[1]-you.p);if(e>RW||(!fresh&&e<RW*.5)||coreAt(A[0],A[1],-3))continue;Object.assign(q,{r,s,d:rnd()<.5?1:-1,x:A[0],p:A[1],v:rr(...q.b.v),off:null,stop:0});return}};
   const stroll=(dt,you,here,t)=>{for(const q of walkers){const b=q.b;if(!q.r){if(fresh||rnd()<dt*2)appear(q,you);if(!q.r){b.o.setMatrixAt(q.i,ZERO);continue}}
       q.stop-=dt;const mv=q.stop>0?0:q.v;if(q.stop<-6&&rnd()<dt*.03)q.stop=rr(1.5,5);q.s+=mv*q.d*dt;

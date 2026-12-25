@@ -151,5 +151,6 @@ function makeWild(material){
     const wing=s=>joint(o,s*.11,.09,.04,[[ball,at(s*.17,0,0,.2,.022,.14),B],[ball,at(s*.15,.012,.05,.16,.02,.07),GN],...Array.from({length:6},(_,i)=>[ball,at(s*(.3+i*.045),-.004,-.06-.02*i+.02*(i>3),.11,.011,.045,0,s*(.5-.1*i)),i%2?P:'#22306f'])]),L=wing(-1),R=wing(1);
     return{o,head,step(t,go,up=0){const f=go>.02?sin(t*13)*(.55+up*.35)*Math.min(1,go*2):0,fold=1-Math.min(1,go*3);L.rotation.set(0,-fold*1.25,-f-.1*(1-fold)+fold*.25);R.rotation.set(0,fold*1.25,f+.1*(1-fold)-fold*.25);const k=1-fold*.35;L.scale.setScalar(k);R.scale.setScalar(k);head.rotation.x=sin(t*2.3)*.12*fold;head.rotation.y=sin(t*.9)*.6*fold}}}
   const as=(m,f)=>(...a)=>{const k=made;made=m;try{return f(...a)}finally{made=k}};
-  return{person:as('person',person),prowler:as('fur',prowler),danphe:as('fur',danphe),panda:as('fur',panda),yak:as('fur',yak),leopard:as('fur',leopard),yeti:as('fur',yeti),kit:{furry:f=>{const k=made;made='fur';try{return f()}finally{made=k}},mesh,joint,ball,cone,tube,slim,at,both}};
+  const said=(v,f)=>(...a)=>{const q=f(...a);q.o.userData.voice=v;return q}; // what it sounds like, for voices.js
+  return{person:as('person',person),prowler:as('fur',prowler),danphe:said('danphe',as('fur',danphe)),panda:said('panda',as('fur',panda)),yak:said('yak',as('fur',yak)),leopard:said('leopard',as('fur',leopard)),yeti:as('fur',yeti),kit:{furry:f=>{const k=made;made='fur';try{return f()}finally{made=k}},mesh,joint,ball,cone,tube,slim,at,both}};
 }
