@@ -140,6 +140,11 @@ const TREK=window.TREK=(()=>{
     const STONE=[0,1].map(k=>{dice(k+77);const g=new THREE.IcosahedronGeometry(.5,1),a=g.attributes.position,t=new Map;for(let i=0;i<a.count;i++){const v=V(0,0,0).fromBufferAttribute(a,i),e=[v.x,v.y,v.z].map(q=>q.toFixed(2)).join(),f=t.get(e)||t.set(e,.7+rnd()*.45).get(e);v.multiplyScalar(f);v.y*=.7+k*.2;a.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();g.kind=4;return bake([[g,new THREE.Matrix4,'#ffffff']],stuff).geometry});
     // the simple trees take over where the good ones end, without a jump
     const NEAR=weak?46:86,FAR=c.trees?.far||(weak?300:560),swap=(a,b,flip)=>`{float cd=distance(${EYE}.xz,instanceMatrix[3].xz);transformed*=${flip?`1.-smoothstep(${a}.,${b}.,cd)`:`smoothstep(${a}.,${b}.,cd)*(1.-smoothstep(${FAR-60}.,${FAR}.,cd))`};}`,TM=lambert({side:THREE.DoubleSide},{move:swap(NEAR-10,NEAR,true)}),LM=lambert({},{move:swap(NEAR-14,NEAR-3,false)}),BM=lambert({side:THREE.DoubleSide},{move:swap(NEAR*.55|0,NEAR*.72|0,true)}),RM=lambert({},{move:swap(NEAR-12,NEAR,true)});
+    // the map gives a house with a corner cut out as a full rectangle, and then it stands on the trail. Take back the side that is in the way, so that 1.5 m stay free
+    if(!D.free){D.free=true;const G=.92;for(const q of D.houses){let l=max(1.4,q[2]),b=max(1.2,q[3]);const t=whole(q[0],q[1]);if(t.d>hypot(l,b)/2+G)continue;const C=cos(q[4]),S=sin(q[4]),pts=[];for(let s=max(0,t.s-45);s<min(LEN,t.s+45);s+=.25){const o=on(s),dx=o.x-q[0],dp=o.p-q[1];pts.push([dx*C+dp*S,dx*S-dp*C])}
+      const R=[-l/2,l/2,-b/2,b/2],inside=pts.filter(([u,f])=>u>R[0]-G&&u<R[1]+G&&f>R[2]-G&&f<R[3]+G);if(!inside.length)continue;
+      let best=null;for(let i=0;i<4;i++){const k=i>>1,v=inside.map(o=>o[k]),N=[...R];N[i]=i&1?Math.min(...v)-G:Math.max(...v)+G;const size=N[2*k+1]-N[2*k],full_=k?b:l,least=min(full_,max(2.6,full_*.4));if(size<least)N[i^1]=N[i]+(i&1?-least:least);const cost=(full_-max(size,least))*(k?l:b)+max(0,least-size)*(k?l:b)*2;if(!best||cost<best[0])best=[cost,N]}
+      const N=best[1],u=(N[0]+N[1])/2,f=(N[2]+N[3])/2;q[0]+=u*C+f*S;q[1]+=u*S-f*C;q[2]=N[1]-N[0];q[3]=N[3]-N[2]}}
     const CELL=40,full=c.trees?.many||(weak?24:44),HOUSE=new Map;D.houses.forEach(q=>{const k=floor(q[0]/20)*65536+floor(q[1]/20);(HOUSE.get(k)||HOUSE.set(k,[]).get(k)).push(q)});const houseNear=(x,p,r)=>{for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const q of HOUSE.get((floor(x/20)+i)*65536+floor(p/20)+j)||[])if(hypot(x-q[0],p-q[1])<r+hypot(q[2],q[3])/2)return true;return false};
     const clear=(x,p,r)=>{for(const q of c.clear_||[])if(hypot(x-q[0],p-q[1])<q[2]+r)return true;return false};
     // what grows in one square: the same answer every time
@@ -180,10 +185,12 @@ const TREK=window.TREK=(()=>{
       const tin=pick(st==='white'?['#8d979c','#2f6fb0','#8d979c']:TINS);
       if(st==='town'&&(floors>1||rnd()<.5)){e(K.PLASTER,0,H+.05,0,l+.3,.12,b+.3,'#a8a195');for(const s of[-1,1]){e(K.PLASTER,0,H+.28,s*(b/2),l,.4,.1,wall);e(K.PLASTER,s*(l/2),H+.28,0,.1,.4,b,wall)}if(near)for(const s of[-1,1])for(const f of[-1,1])e(K.PIPE,s*(l/2-.15),H+.75,f*(b/2-.15),.05,.7,.05,'#7a4a36');if(rnd()<.6)e(as(cyl,14),l*.25,H+.75,-b*.15,.7,.85,.7,'#1d2024');if(rnd()<.35&&!small)e(K.TIN,-l*.18,H+1.05,0,l*.5,.05,b*.7,tin,{rx:.12})}
       else gable(m,e,l,b,H,b*.2+.18,tin,st==='shed'?.2:.4,wall);
-      if(near&&st!=='shed'&&st!=='town'&&q.near<40){if(rnd()<.7){e(K.STONE,0,.08,b/2+.5,l,.2,.9,'#8d8577');for(const s of[-1,1])e(K.POLE,s*(l/2-.2),H*.5,b/2+.75,.09,H,.09,'#5a4632')}if(rnd()<.5)for(let k=0;k<12;k++)e(K.POLE,l/2+.18,.1+floor(k/4)*.15,-b*.3+(k%4)*.16,.14,.9,.14,'#7d6248',{rx:PI/2})}
+      // how much room is there between the front and the trail? Enough for a porch or not
+      const C_=cos(a),S_=sin(a);let ok=true,room=9;if(q.near<34)for(let s=q.s-40;s<q.s+40;s+=.5){const o=on(s),dx=o.x-x,dp=o.p-p,u=abs(dx*C_+dp*S_)-l/2,f=dx*S_-dp*C_;if(u<.3&&abs(f)<b/2+.3)ok=false;if(u<.6&&f>0)room=min(room,f-b/2)}
+      if(near&&st!=='shed'&&st!=='town'&&q.near<40){if(rnd()<.7&&room>1.7){e(K.STONE,0,.08,b/2+.5,l,.2,.9,'#8d8577');for(const s of[-1,1])e(K.POLE,s*(l/2-.2),H*.5,b/2+.75,.09,H,.09,'#5a4632')}if(rnd()<.5)for(let k=0;k<12;k++)e(K.POLE,l/2+.18,.1+floor(k/4)*.15,-b*.3+(k%4)*.16,.14,.9,.14,'#7d6248',{rx:PI/2})}
       if(name&&q.near<45&&near)board(m,e,0,min(H-.18,FH+.12),b/2+(st==='town'&&floors>1?.5:.14),min(l*.86,3.4),.42,name.replace(/ & Lodge| and Lodge/,' Lodge'),pick(['#2a6cae','#2f7d4a','#a03428','#3d3a7a']));
       // the walls stop you, only not where the map lets the trail touch the house
-      {const C=cos(a),S=sin(a),s0=whole(x,p).s;let ok=true;for(let s=s0-40;s<s0+40&&ok;s+=.5){const o=on(s),dx=o.x-x,dp=o.p-p;if(abs(dx*C+dp*S)<l/2+.3&&abs(dx*S-dp*C)<b/2+.3)ok=false}q.hit=ok?[C,S,l/2+.24,b/2+.24,y+H+1]:null}return e};
+      q.hit=ok?[C_,S_,l/2+.24,b/2+.24,y+H+1]:null;return e};
     {const cells=new Map;for(const q of D.houses){if(c.skip?.(q))continue;const k=floor(q[0]/34)*65536+floor(q[1]/34);(cells.get(k)||cells.set(k,[]).get(k)).push(q)}for(const L of cells.values()){const x=L.reduce((a,q)=>a+q[0],0)/L.length,p=L.reduce((a,q)=>a+q[1],0)/L.length,o=lot(x,p,weak?150:260,function*(v){const m=mini();for(const q of L){if(c.house?.(m,q,v,home)!==true)home(m,q,v);yield}return yield*wrap(m)},weak?18:40);o.hx=o.hp=14}}
     yield;// ==================== what is special about this walk
     const S={};D.stops.forEach(([n,s,m],i)=>S[n]=w.stop=S[n]||{name:n,s,m,i});const STOPS=D.stops.map(([n,s,m])=>({n,s,m})),place_=at=>typeof at==='number'?at:S[at[0]].s+(at[1]||0)/U;w.S=place_;w.spots=D.spots;
@@ -246,7 +253,7 @@ const TREK=window.TREK=(()=>{
         if(M.sky&&here.mine){let s_=null;for(const[q,v]of M.sky)if(here.s>=at_(q))s_=v;if(s_!==here.sky){here.sky=s_;W.skyFor(s_)}}w.wet=R_?1:0})}
     // the first look, before the curtain opens
     const st=on(c.start||5);w.start=[st.x,st.p,along((c.start||5)+4,6)];w.doors={};for(const[k,s]of Object.entries(c.doors||{})){const q=on(place_(s));w.doors[k]=[q.x,q.p,along(q.s,6)+PI]}
-    w.go=STOPS.map((q,i)=>[q.n,()=>{const s=clamp(q.s+(i?1.5:5),2,LEN-3),o=on(s);here.s=s;return[o.x,o.p,along(s,6)]}]);
+    w.go=STOPS.map((q,i)=>[q.n,()=>{const s=clamp(q.s+(i?1.5:c.start||5),2,LEN-3),o=on(s);here.s=s;return[o.x,o.p,along(s,6)]}]);
     here.s=c.start||5;for(let i=0;i<60;i++){if(lay(w.start[0],w.start[1],0,26))break;yield}for(let i=0;i<400;i++){if(tend(w.start[0],w.start[1],22))break;yield}solids();solidAt='ok';
     if(c.speech)w.speech=c.speech;w.stats=()=>({tiles:tiles.size,shown:shown.length,lots:active.size,of:lots.length,lat:lat.size});
     const g=w.finishing();for(const _ of g)yield;w.things.unshift({at:[...side(3,2.6)],r:1.6,h:1.9,label:'Go somewhere else',bus:true});return w}

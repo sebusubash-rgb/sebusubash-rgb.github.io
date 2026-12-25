@@ -33,7 +33,7 @@ const parts=(w,T)=>{const{box,cyl,cone,ball,dome,frus,GOLD,mat4}=T,K=w.kit,{sin,
   Q.at=at;Q.K=K;return Q};
 
 // ==================================================================== Gosaikunda, August 2022
-TREK.add('walkgosaikunda',{file:'gos',name:'The way to Gosaikunda',line:'The whole trail from Dhunche to the holy lake: 17 km, and 2,500 m up.',map:'gosaikunda',doors:{gosaikunda:['Gosaikunda',-14]},sea:2950,treeline:3950,
+TREK.add('walkgosaikunda',{file:'gos',name:'The way to Gosaikunda',line:'The whole trail from Dhunche to the holy lake: 17 km, and 2,500 m up.',start:12,map:'gosaikunda',doors:{gosaikunda:['Gosaikunda',-14]},sea:2950,treeline:3950,
   houses:(q,m,pick,rnd)=>q[1]>0&&m<2230?'town':q[6]?'lodge':rnd()<.25?'shed':'lodge',
   tone:{rock:'#8a7a66'},end:'You made it. The lake is right in front of you: go on to the shore.',
   mine:{on:'My weather',off:'Clear sky',say:'This is how I had it. Rain, fog, and I had never done this before.',fog:9,rain:[[['Dhimsa',0],['Lauribinayak',0]]]},
