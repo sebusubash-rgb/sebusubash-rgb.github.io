@@ -29,7 +29,7 @@ const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));for(const k in SKIES)SK
 const blend=(a,b,t)=>Array.isArray(a)?a.map((x,i)=>blend(x,b[i],t)):typeof a==='object'?Object.fromEntries(Object.keys(a).map(k=>[k,blend(a[k],b[k],t)])):mix(a,b,t);
 const HOURS=[[0,'night'],[5,'night'],[6.2,'gold'],[7.4,'gold'],[9,'day'],[15.8,'day'],[17,'gold'],[18.4,'gold'],[19.7,'night'],[24,'night']];
 const MODES=['auto','dawn','day','gold','night'],LABEL={auto:'Your time',dawn:'Morning',day:'Day',gold:'Golden hour',night:'Night'};
-let kept=null,mode='auto';try{const m=localStorage.getItem('sky');if(MODES.includes(m))mode=m}catch{}
+let kept=null,led=null,mode='auto';try{const m=localStorage.getItem('sky');if(MODES.includes(m))mode=m}catch{}
 const clockHour=()=>{const d=new Date;return d.getHours()+d.getMinutes()/60};
 const skyNow=()=>{if(mode!=='auto')return SKIES[mode];const h=clockHour();for(let i=1;i<HOURS.length;i++)if(h<=HOURS[i][0]){const[a,x]=HOURS[i-1],[b,y]=HOURS[i];return blend(SKIES[x],SKIES[y],(h-a)/(b-a))}return SKIES.night};
 window.SKYNOW=()=>({sky:skyNow(),mode,hour:clockHour(),icon:ICON[mode],label:LABEL[mode]}); // for the free flight, soar.js
@@ -286,7 +286,7 @@ async function start(){
   window.WORLD={get audio(){return audio},Y,E,gl,weak,phone,still,note,play,get real(){return !!audio?.buf.plane},mood(q){if(audio){audio.mood=q;hear()}},get clock(){return clock},get w(){return W},get h(){return H},get stars(){return current.stars},sky:()=>current,skyMode:()=>mode,hour:clockHour,
     // some festivals are best at night. The visitor's own choice of sky comes back afterwards
     skyFor(m){if(m){kept??=mode;mode=m}else if(kept!==null){mode=kept;kept=null}else return;skyButton();changeSky()},
-    take(fn){takeover=fn;if(fn){t=LENGTH;stage.className='';setSky(1)}else{size();scroll=read();setSky(1);paintSky(current);draw()}rest()},taken:()=>takeover,step:dt=>{clock+=dt;takeover?.(dt)},
+    dusk(a,b,t){led=a?blend(SKIES[a],SKIES[b],t):null;target=led||skyNow();lastMix=-1;setSky(1)},take(fn){if(led&&!fn){led=null;target=skyNow();lastMix=-1}takeover=fn;if(fn){t=LENGTH;stage.className='';setSky(1)}else{size();scroll=read();setSky(1);paintSky(current);draw()}rest()},taken:()=>takeover,step:dt=>{clock+=dt;takeover?.(dt)},
     frame(after,follow){scrollNow=0;hear();render(LENGTH,0,0,0,after,follow)},found:id=>found(WILD.find(w=>w.id===id)),
     visited(id){if(beenTo(id))return;try{localStorage.setItem('been-'+id,today())}catch{}const v=VISITS.find(q=>q.id===id);toast(v,today(),'New stamp: '+v.name,v.line+'.','See your passport')}};
   const read=()=>still?0:clamp(scrollY/Math.max(1,$('open').offsetHeight-H));
@@ -300,7 +300,7 @@ async function start(){
     if(k.stars){let r=5;const n=()=>(r=r*16807%2147483647)/2147483647;g.fillStyle='#fffaf0';for(let i=0;i<150;i++){g.globalAlpha=.3+n()*.7;g.beginPath();g.arc(n()*w,n()*h*.5,.5+n()*1.1,0,7);g.fill()}g.globalAlpha=1;g.drawImage($('moon'),w*.12,h*.09,h*.13,h*.13)}
     g.drawImage(canvas,0,0,w,h);light(keep[0]);size();draw();return c};
 
-  changeSky=()=>{target=skyNow();lastMix=-1;pageColours();if(takeover)setSky(1);else draw();wake()};
+  changeSky=()=>{target=led||skyNow();lastMix=-1;pageColours();if(takeover)setSky(1);else draw();wake()};
   if(still)flat();
   size();pageColours();stage.className='';draw();
   new ResizeObserver(()=>{if(stage.clientWidth!==W||stage.clientHeight!==H){size();if(!takeover)draw()}}).observe(stage);
