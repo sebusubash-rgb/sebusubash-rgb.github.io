@@ -46,7 +46,7 @@ window.HELI=(()=>{
     if(!you.air){S.spin=mix(S.spin,.25,min(1,dt*1.2));S.v=S.vy=0;S.turn=mix(S.turn,0,min(1,dt*6));you.yaw+=mx*1.6*dt;if(lift>0||my>.2){S.up=(S.up||0)+dt;S.spin=mix(S.spin,1,min(1,dt*5));if(S.up>.45){if(you.area!=='ktm')WALK.shift('ktm');you.air=1;S.up=0;S.free=1.5;S.vy=3}}else S.up=0;pose(dt,you,0);return}
     S.spin=mix(S.spin,1,min(1,dt*3));S.free=max(0,(S.free||0)-dt);
     if(S.land&&(abs(mx)>.15||abs(my)>.15||lift>0))S.land=null;
-    const here=CITY.H0(you.x,you.p),agl=max(0,you.y-here),top=mix(SLOW,FAST,ease(agl,9,150));let want=my>=0?top*my:9*my,rise=lift*(lift>0?mix(11,34,ease(agl,4,120)):mix(9,36,ease(agl,6,130))),down=lift<0;
+    const here=CITY.H0(you.x,you.p),agl=max(0,you.y-here),top=mix(SLOW,FAST,ease(agl,6,105));let want=my>=0?top*my:9*my,rise=lift*(lift>0?mix(11,34,ease(agl,4,120)):mix(9,36,ease(agl,6,130))),down=lift<0;
     // up and down come from where you look, as far as you really fly forward
     if(!S.land&&my>.1&&S.v>2){const e=you.tilt-LEVEL,k=abs(e)<.05?0:e-.05*Math.sign(e);rise+=clamp(sin(k*1.5)*S.v,-60,60)}
     // the ground comes up towards you: go up with it, no more than it does
