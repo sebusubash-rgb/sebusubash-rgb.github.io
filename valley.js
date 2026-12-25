@@ -36,7 +36,7 @@ function makeValley({weak,phone}){
   const S={haze:{value:V(.8,.85,.9)},all:{value:1},time:{value:0},far:{value:1},near:{value:0},air:{value:1}};
   const patch=(m,extra)=>{m.transparent=true;const own=JSON.stringify(extra||'');m.customProgramCacheKey=()=>own; // different paint needs a different program
     m.onBeforeCompile=sh=>{LOOK.dress(m,sh,extra);
-    Object.assign(sh.uniforms,{haze:S.haze,vis:S.all,time:S.time,far:S.far,near:S.near,air:S.air});
+    Object.assign(sh.uniforms,{haze:S.haze,vis:S.all,time:S.time,far:S.far,near:S.near,thick:S.air});
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float dep;varying vec3 wp;uniform float time;'+(extra?.head||''))
       .replace('#include <begin_vertex>','#include <begin_vertex>\n'+(extra?.move||''))
       .replace('#include <project_vertex>',`#include <project_vertex>
@@ -46,11 +46,11 @@ function makeValley({weak,phone}){
         #endif
         wp=(modelMatrix*w4).xyz;`);
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
-      varying float dep;varying vec3 wp;uniform vec3 haze;uniform float vis,far,near,air;
+      varying float dep;varying vec3 wp;uniform vec3 haze;uniform float vis,far,near,thick;
       float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
       float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}`)
       .replace('#include <color_fragment>','#include <color_fragment>\n'+(extra?.ground?extra.cut||'':extra?.paint||''))
-      .replace('#include <fog_fragment>',`float hf=1.-exp(-max(dep*min(far,1.)-14.,0.)*.0165*air);
+      .replace('#include <fog_fragment>',`float hf=1.-exp(-max(dep*min(far,1.)-14.,0.)*.0165*thick);
         gl_FragColor.rgb=mix(gl_FragColor.rgb,haze,clamp(hf,0.,.93));
         gl_FragColor.a*=(1.-smoothstep(82.,118.,dep*far))*vis;`);
   };return m};
