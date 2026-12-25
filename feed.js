@@ -5,7 +5,9 @@ const FEED=(box,links)=>{
   const KINDS=[
     {name:'TikTok',from:'https://www.tiktok.com',at:/^https:\/\/www\.tiktok\.com\/@([\w.]+)\/?$/,src:n=>`https://www.tiktok.com/embed/@${n}?lang=en-US`,shown:n=>'@'+n},
     {name:'Instagram',from:'https://www.instagram.com',at:/^https:\/\/www\.instagram\.com\/([\w.]+)\/?$/,src:n=>`https://www.instagram.com/${n}/embed/`,shown:n=>'@'+n}];
-  const list=KINDS.flatMap(k=>{const href=links.find(u=>k.at.test(u));return href?[{...k,href,id:href.match(k.at)[1]}]:[]});
+  // boxes that stay off although their link is on the page. TikTok: its newest post shows a face, off until Subash says yes. Empty the list to switch it on
+  const OFF=['TikTok'];
+  const list=KINDS.flatMap(k=>{const href=links.find(u=>k.at.test(u));return href&&!OFF.includes(k.name)?[{...k,href,id:href.match(k.at)[1]}]:[]});
   if(!list.length){box.hidden=true;return}
   const el=(tag,o={},...kids)=>{const e=Object.assign(document.createElement(tag),o);e.append(...kids);return e};
   const KEY='feed-ok',said=()=>{try{return localStorage.getItem(KEY)==='1'}catch{return false}},say=v=>{try{v?localStorage.setItem(KEY,'1'):localStorage.removeItem(KEY)}catch{}};
@@ -20,7 +22,7 @@ const FEED=(box,links)=>{
     const near=new IntersectionObserver(([v])=>{if(!v.isIntersecting)return;near.disconnect();f.src=k.src(k.id);t=setTimeout(()=>{if(!works)show(false)},15000)},{rootMargin:'400px'});near.observe(f);
     return el('section',{},el('p',{className:'feedhead'},el('b',{textContent:k.name}),el('a',{href:k.href,target:'_blank',rel:'me noopener',textContent:k.shown(k.id)})),f,none)};
   const open=()=>hold.replaceChildren(el('div',{className:'feeds'},...list.map(frame)),el('button',{type:'button',className:'feedoff',textContent:`Stop loading ${names}`,onclick(){say(false);ask();hold.querySelector('button').focus()}}));
-  const ask=()=>hold.replaceChildren(el('div',{className:'feedask'},el('p',{textContent:`They come straight from ${names}, who may set cookies. So they load only if you want them.`}),el('button',{type:'button',className:'go',textContent:'Show my posts',onclick(){say(true);open()}})));
+  const ask=()=>hold.replaceChildren(el('div',{className:'feedask'},el('p',{textContent:`They come straight from ${names}, and that may set cookies. So they load only if you want them.`}),el('button',{type:'button',className:'go',textContent:'Show my posts',onclick(){say(true);open()}})));
   box.replaceChildren(el('h2',{className:'big',textContent:'My newest posts'}),hold);
   if(!said()){ask();return}
   // somebody who said yes before gets the posts without asking, once they scroll near
