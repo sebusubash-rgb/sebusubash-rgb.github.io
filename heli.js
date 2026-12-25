@@ -41,20 +41,20 @@ window.HELI=(()=>{
   function wait(m,you){if(!left||!CITY.w)return false;const o=CITY.org(you.area);m.position.set(left.x-o.ox,left.y-o.oy,-(left.p-o.op));m.rotation.set(0,PI-left.face,0,'YXZ');disc.material.opacity=0;return true}
   function board(you){clean();Object.assign(S,{v:0,vy:0,turn:0,spin:.25,lean:0,nose:0,land:null});you.air=0}
   // a tap on Land: look for the nearest free spot and go there by itself
-  function land(you){const k=min(1.1,S.v/60),x=you.x+sin(you.face)*S.v*k,p=you.p+cos(you.face)*S.v*k,s=find(x,p)||find(you.x,you.p,560);if(!s){WALK.say('No free ground down there. Fly on to a field, a square or a wide road.');return}S.land={x:s[0],p:s[1],look:0,n:0}}
+  function land(you,held){const k=min(1.1,S.v/60),x=you.x+sin(you.face)*S.v*k,p=you.p+cos(you.face)*S.v*k,s=(held&&find_(x,p,70,TIGHT))||find(x,p)||find(you.x,you.p,560);if(!s){S.told=5;WALK.say('No free ground down there. Fly on to a field, a square or a wide road.');return}S.land={x:s[0],p:s[1],look:0,n:0,held}}
   function step(dt,you,mx,my,lift){dt=min(dt,.06);let v0=S.v;
     if(!you.air){S.spin=mix(S.spin,.25,min(1,dt*1.2));S.v=S.vy=0;S.turn=mix(S.turn,0,min(1,dt*6));you.yaw+=mx*1.6*dt;if(lift>0||my>.2){S.up=(S.up||0)+dt;S.spin=mix(S.spin,1,min(1,dt*5));if(S.up>.45){if(you.area!=='ktm')WALK.shift('ktm');you.air=1;S.up=0;S.free=1.5;S.vy=3}}else S.up=0;pose(dt,you,0);return}
     S.spin=mix(S.spin,1,min(1,dt*3));S.free=max(0,(S.free||0)-dt);
-    if(S.land&&(abs(mx)>.15||abs(my)>.15||lift>0))S.land=null;
+    S.told=max(0,S.told-dt);if(S.land&&(abs(mx)>.15||abs(my)>.15||lift>0||(S.land.held&&!lift&&you.y-CITY.H0(you.x,you.p)>1.5)))S.land=null;
     const here=CITY.H0(you.x,you.p),agl=max(0,you.y-here),top=mix(SLOW,FAST,ease(agl,6,105));let want=my>=0?top*my:9*my,rise=lift*(lift>0?mix(11,34,ease(agl,4,120)):mix(9,36,ease(agl,6,130))),down=lift<0;
     // up and down come from where you look, as far as you really fly forward
     if(!S.land&&my>.1&&S.v>2){const e=you.tilt-LEVEL,k=abs(e)<.05?0:e-.05*Math.sign(e);rise+=clamp(sin(k*1.5)*S.v,-60,60)}
     // the ground comes up towards you: go up with it, no more than it does
     if(S.v>20&&!S.land&&!down&&agl<70){const t=.7,up=(CITY.H0(you.x+sin(you.face)*S.v*t,you.p+cos(you.face)*S.v*t)-here)/t;if(up>2)rise=max(rise,min(up,S.v*.75))}
     // down is held and there are roofs below: it slides over to the nearest free spot and lands there
-    if(down&&!S.land&&abs(S.v)<6&&abs(my)<.15&&you.y<roof(you.x,you.p)+GAP+2.5&&!clear(you.x,you.p)&&performance.now()-S.told>900){S.told=performance.now();land(you)}
+    if(down&&!S.land&&!S.told&&abs(S.v)<9&&abs(my)<.15&&you.y<roof(you.x,you.p)+GAP+12&&!clear(you.x,you.p)){S.told=.5;land(you,true)}
     // close by, the trees and poles are there too: is the spot still free?
-    if(S.land&&(S.land.look-=dt)<0&&hypot(S.land.x-you.x,S.land.p-you.p)<60){const L=S.land;L.look=.5;if(!clear(L.x,L.p)&&L.n++<6){const s=find(L.x,L.p,120);if(s){L.x=s[0];L.p=s[1]}}}
+    if(S.land&&(S.land.look-=dt)<0&&hypot(S.land.x-you.x,S.land.p-you.p)<60){const L=S.land;L.look=.5;if(!clear(L.x,L.p)&&L.n++<6){const s=(L.held&&find_(L.x,L.p,60,TIGHT))||find(L.x,L.p,120);if(s){L.x=s[0];L.p=s[1]}}}
     if(S.land){const L=S.land,dx=L.x-you.x,dp=L.p-you.p,d=hypot(dx,dp),floor=CITY.feet('ktm',L.x,L.p),a=atan2(dx,dp)-you.face,e=atan2(sin(a),cos(a));
       if(d>.12){const k=min(d*1.1,min(75,top)),s=min(1,dt*2.4);if(d>7)mx=clamp(e*1.6,-1,1);else mx=0;want=max(0,cos(e))*k;S.sx=k*dx/d;S.sp=k*dp/d;if(d<14){S.v*=exp(-dt*4);want=0;you.x+=dx*min(1,dt*1.7);you.p+=dp*min(1,dt*1.7)}}else{you.x=L.x;you.p=L.p;S.v=0;want=0}
       const goal=d>14?max(roof(you.x,you.p)+GAP+3,min(you.y,floor+max(16,d*.7))):d>1.2?max(floor+5,roof(you.x,you.p)+GAP):floor;rise=clamp((goal-you.y)*1.3,-(3+agl*.8),12);if(goal===floor)rise=min(rise,-1.1);down=goal===floor}
