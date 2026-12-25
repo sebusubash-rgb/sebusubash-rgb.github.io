@@ -297,7 +297,7 @@ let endMap=null;const atlas=(land,focus,cls='')=>{const box=make('div',{classNam
 const soarBox=(land='nepal')=>make('div',{className:'needs3d soarbox'},make('a',{className:'go',href:land==='alps'?'#soar-alps':'#soar',textContent:land==='alps'?'Fly over the Alps yourself':'Fly over Nepal yourself'}),' ',typeof SOAR!=='undefined'&&SOAR.left?make('a',{className:'go plain',href:'#soar-back',textContent:'Keep flying where you landed'}):make('a',{className:'go plain',href:land==='alps'?'#soar':'#soar-alps',textContent:land==='alps'?'Or over Nepal':'Or over the Alps'}));
 
 // links on the About page. Only addresses Subash has confirmed. TikTok and Instagram also get a box with the newest posts (feed.js)
-const LINKS=[['LinkedIn','https://www.linkedin.com/in/sebusubash'],['TikTok','https://www.tiktok.com/@anibye_'],['Instagram','https://www.instagram.com/anibye_/']];
+const LINKS=[['LinkedIn','https://www.linkedin.com/in/sebusubash'],['TikTok','https://www.tiktok.com/@anibye_']]; // Instagram taken off by Subash 2026-12-25
 
 const newest=()=>{const box=make('section',{className:'feed'});load('feed.js').then(()=>FEED(box,LINKS.map(l=>l[1]))).catch(()=>{box.hidden=true});return box};
 
