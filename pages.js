@@ -293,11 +293,13 @@ let endMap=null;const atlas=(land,focus,cls='')=>{const box=make('div',{classNam
   // the maps are big files: fetched only when somebody scrolls near them
   const io=new IntersectionObserver(([v])=>{if(v.isIntersecting){io.disconnect();go()}},{rootMargin:'500px'});io.observe(box);return box};
 
-// links on the About page: ['Instagram','https://...']. Only addresses Subash has confirmed
 // the way into the free flight, on the pages that list places
 const soarBox=(land='nepal')=>make('div',{className:'needs3d soarbox'},make('a',{className:'go',href:land==='alps'?'#soar-alps':'#soar',textContent:land==='alps'?'Fly over the Alps yourself':'Fly over Nepal yourself'}),' ',typeof SOAR!=='undefined'&&SOAR.left?make('a',{className:'go plain',href:'#soar-back',textContent:'Keep flying where you landed'}):make('a',{className:'go plain',href:land==='alps'?'#soar':'#soar-alps',textContent:land==='alps'?'Or over Nepal':'Or over the Alps'}));
 
-const LINKS=[['LinkedIn','https://www.linkedin.com/in/sebusubash'],['TikTok','https://www.tiktok.com/@anibye_']];
+// links on the About page. Only addresses Subash has confirmed. TikTok and Instagram also get a box with the newest posts (feed.js)
+const LINKS=[['LinkedIn','https://www.linkedin.com/in/sebusubash'],['TikTok','https://www.tiktok.com/@anibye_'],['Instagram','https://www.instagram.com/anibye_/']];
+
+const newest=()=>{const box=make('section',{className:'feed'});load('feed.js').then(()=>FEED(box,LINKS.map(l=>l[1]))).catch(()=>{box.hidden=true});return box};
 
 const PAGES={
   // the festivals of the valley, with their real dates, and what is made up in the 3D version
@@ -347,6 +349,7 @@ const PAGES={
       'So I hike in two places: the Himalaya back home, and the Alps, which are close to me now. I film my trips and write down what they were really like, what they cost, and what I would do differently.',
       'This site is my own project. You can climb Everest by scrolling, walk around Nepal, or go straight to my real hikes.'].map(t=>make('p',{textContent:t}))),
     LINKS.length?make('nav',{className:'social'},...LINKS.map(([t,href])=>make('a',{className:'go plain',href,target:'_blank',rel:'me noopener',textContent:t}))):'',
+    newest(),
     make('div',{className:'me'},...[['amayangri','nepal-jan2025-phone-06',1.33,'On Ama Yangri'],['schrecksee','phone-00',1.35,'At the Schrecksee'],['gosaikunda','phone-21',1.35,'At Gosaikunda']].map(([id,n,r,t])=>{const h=HIKES.find(x=>x.id===id),a=make('a',{href:'#trail-'+id},photo(h,n,t));a.style.setProperty('--r',r);return a})),
     make('div',{},make('a',{className:'go',href:'#trails',textContent:'See my hikes'}),' ',make('a',{className:'go plain',href:'#map',textContent:'Where I\'ve been'}),' ',make('a',{className:'go plain',href:'#board',textContent:'Visitors\' board'}))]},
 
