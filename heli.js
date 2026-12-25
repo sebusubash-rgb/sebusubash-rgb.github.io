@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The helicopter of the Kathmandu valley: the machine itself, how it flies, and how it finds a place to land.
 // REAL: the ground, the houses and the distances under it. NOT REAL: it is far faster than a real one, and it needs no fuel.
 // walk.js owns the keys, the thumbs, the camera and the picture. Everything here is in the measure of the valley: x east, p north, y up.

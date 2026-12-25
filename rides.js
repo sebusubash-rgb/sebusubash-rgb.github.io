@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Three short rides that carry you into a place: the cable car up the Herzogstand, the train into Mittenwald and the jeep into Sauraha and Chitwan.
 // The land and everything that stands still is in treks-rides.js. Here is what moves, how you steer it and what you see on the screen.
 // RIDES.go('cable'|'train'|'jeep') prepares the place, starts the ride there and puts you on your feet at the end. Skip works at any time.

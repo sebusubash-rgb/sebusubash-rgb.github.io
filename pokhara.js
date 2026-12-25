@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Pokhara Lakeside: Phewa lake, the island temple, the streets with their real shop names, and Machhapuchhre behind it all.
 // Where things stand comes from pokdata.js (OpenStreetMap and measured heights). The building kit is durbar.js.
 PLACES.add('pokhara',function*(T){

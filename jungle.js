@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The animals of Chitwan, a safari jeep and a dugout canoe. Built from simple shapes, in metres, looking towards +z.
 // const J=JUNGLE(PLACES.kit), r=J.animal('rhino'); scene.add(r.o); r.tick(t,{go:0..1, down:0..1}). go: how fast it walks, down: head in the grass
 // J.jeep() and J.canoe() are plain THREE.Groups. One unit of the places is 1.7 metres, so everything comes out already scaled.

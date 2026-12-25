@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The story: the tea lady's prayer flags are torn. You collect the five colours all over Nepal, have them sewn together, and hang them where her father always did.
 // Everybody in it is made up, and so are the jobs. The places, the trail and the heights are the real ones of the other files.
 // True, looked up: the order of the colours and what they stand for, that flags are printed with carved wooden blocks, that they stay off the ground,

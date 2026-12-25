@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The flights: a plane between Nepal and the Alps, a helicopter for short hops inside each of them.
 // FLY.go('alps') starts one from wherever the visitor is (HERE, see pages.js). It draws a real satellite globe with the 3D pieces of
 // Nepal and the Alps standing on it, then opens the right page. Every hike with lon and lat, and every 3D place in PLACES, can be flown to.

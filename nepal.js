@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // All of Nepal as one small world that joins every place. Loaded with the walk.
 // Heights are real (see nepaldata.js). 1 unit = 4 km, and the mountains are drawn 3.4 times taller.
 PLACES.add('nepal',function*(T){

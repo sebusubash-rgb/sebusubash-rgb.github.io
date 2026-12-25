@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Naya Gaun, the village that builds itself. gaunsim.js decides who comes, where they build and what they plant.
 // gaunfolk.js is the people at work. This file draws the valley and whatever the village has become today.
 // Saved for each visitor, on their own device: the seed of the valley, the day, and what they gave. Nothing else.

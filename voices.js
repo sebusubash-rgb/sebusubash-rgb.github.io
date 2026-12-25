@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Animal calls: real recordings (folder calls/), heard from where the animal stands. walk.js loads this file once the sound is on.
 // Every animal made in wild.js, beasts.js, durbar.js or walk.js carries its name in userData.voice and is found by itself (userData.bell: it wears a bell). Animals drawn in one go
 // (herds, street dogs, birds) come from the place: w.voices=[{kind:'cow',at:()=>[x,p]}]. at() may give null while the animal is hidden, or [x,p,height].

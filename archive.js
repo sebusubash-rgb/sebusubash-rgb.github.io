@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The Photos page: every photo and clip, by trip, in the order the trips happened. Loaded by photos() in pages.js.
 // Names, dates and places come from HIKES in pages.js. No captions here on purpose: nothing Subash didn't say.
 // PICS: 'file width height colour' for each picture, in time order. A name that ends in -v is a clip. In archive/ each has -t (small), -m (middle) and the full one; clips also have .mp4 and a small -s.mp4.

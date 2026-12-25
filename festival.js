@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Dresses the old squares, the stupa, the river temple and the streets for the festival of the day. fest.js knows which one that is.
 // Everything one festival brings goes into one group per place, so it can be taken down again in one go.
 const FESTIVAL=(()=>{

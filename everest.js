@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Everest: real elevation (SRTM) with a Sentinel-2 satellite photo on top, plus the South Col route.
 // Everest is the origin. x runs to the viewer's right, z towards the viewer, both in km.
 async function makeEverest(gl,{weak,phone,still,CAM}){

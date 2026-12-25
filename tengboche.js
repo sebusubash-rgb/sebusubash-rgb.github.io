@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Tengboche, 3,867 m: the monastery on the ridge, the lodges, the forest, and Deboche below. The tools are in khumbu.js, the map and the heights in tendata.js.
 // From the map: every house, the outline of the monastery with its yard, the steps, the gate, both big chortens, the paths, the shrines, the forest, the mountains.
 // A guess: how the houses look, everything inside the prayer hall, the exact place of the prayer wall, the people and the animals.

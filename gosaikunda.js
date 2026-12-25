@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Gosaikunda, 4,380 m, as it really is: the true shape of the lake and the land, and every house where it stands.
 // x is east, p is north, one unit is 1.7 m, and the water is at 0. The numbers are in gosaidata.js, the looks come from Subash's photos.
 PLACES.add('gosaikunda',function*(T){

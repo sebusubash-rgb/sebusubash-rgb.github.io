@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The three places you reach by riding there: the Herzogstand (cable car), Mittenwald (train) and the road into Sauraha (jeep).
 // The engine is trek.js, the maps are trek-her.js, trek-mit.js and trek-sau.js. How you ride is in rides.js. Everything here is what stands still:
 // stations, pylons, ropes, rails, houses, the church, the waterfall and the cross. What is guessed is said in index.html.

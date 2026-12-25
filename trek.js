@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Whole walks, from the first village to the end. Only the land, the trees and the houses around you exist: they are made while you walk and thrown away behind you.
 // One data file per walk (trek-<file>.js, made by trek-scripts/bake.py) and one entry per walk in treks.js. x is east, p is north, one unit is 1.7 m, y=0 is the lowest ground of the map.
 // TREK.add(id,{file,name,photos,notes,doors,build,...}) makes a normal PLACE, so walk.js treats it like every other place.

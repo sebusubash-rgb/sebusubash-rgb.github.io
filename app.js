@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 {
 const $=i=>document.getElementById(i),stage=$('stage'),name=$('name'),words=$('words'),canvas=$('view'),root=document.documentElement;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;

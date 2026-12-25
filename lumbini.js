@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Lumbini: the sacred garden with the Maya Devi temple, the long canal, the monasteries of the world and the World Peace Pagoda.
 // Where things stand comes from lumdata.js (OpenStreetMap). The building kit is durbar.js.
 PLACES.add('lumbini',function*(T){

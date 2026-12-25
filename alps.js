@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The maps on the trails page: a piece of the Alps, Nepal, or Sicily, as a small 3D model with a round photo standing on every hike.
 // alpsMap(box,{land:'alps',focus:'schrecksee'}) fills a box. Without focus it shows all hikes there. It draws only while something moves.
 // A hike without lon and lat has no pin.

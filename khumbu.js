@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The building kit for the Everest trek. Lukla, Namche, Tengboche and base camp share it.
 // Where a house, a path or a mountain stands comes from the data file of the village. How a single house looks is a guess.
 // Data and code here use metres from the middle of the village: x east, y north, and heights above the village. One unit in the scene is 1.7 m.

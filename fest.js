@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The festival calendar of the Kathmandu valley, and which festival the squares are dressed for. festival.js does the dressing.
 // The real festivals follow the moon, so every year has its own dates. 2026, and Shivaratri and Holi 2027, are from the government's list.
 // The rest was worked out from the moon (new moon, full moon, sunrise in Kathmandu); it can be a day off from the official date.

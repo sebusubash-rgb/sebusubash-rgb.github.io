@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Free flight over the real land: Nepal from Pokhara, or the Alps. Opened by #soar, #soar-alps, #soar-<hike id> and #soar-v_<3D place>.
 // Flying low over a place or a hike lands there and opens it (#visit-..., #trail-...).
 // REAL: heights (SRTM and others, AWS Terrain Tiles), ground photos (Sentinel-2), where every place, hike and summit is, the curve of the Earth.

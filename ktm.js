@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The whole Kathmandu valley: one city you can walk, ride and drive through without leaving it, out to the hills all around.
 // Streets, rivers and houses are the real ones. ktmdata.js holds what is always needed, ktm/ holds the map cut in squares of 3.3 km that load when you come near.
 // What the houses look like, and everybody in the street, is made up here.

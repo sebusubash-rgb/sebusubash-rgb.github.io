@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Lukla, 2,860 m: the airport on the slope, the main street and the monastery. The tools are in khumbu.js, the map and the heights in lukdata.js.
 // From the map: the runway, every house, path and stream, the names of the lodges, the mountains. A guess: how each house looks, the planes and when they come, the people.
 PLACES.add('luklatown',function*(T){

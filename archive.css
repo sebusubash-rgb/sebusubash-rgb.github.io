@@ -1,3 +1,4 @@
+/* © 2026 Subash Hamal. All rights reserved, see LICENSE.txt */
 /* The Photos page (archive.js): a dark room, whatever the sky outside does */
 #sheet:has(.archive),body:has(.archive) #bar{--paper:#0b0f15;--ink:#f4efe4;--soft:#a9b0b5;--line:#2a323d;--panel:#18202a;--red:#e2674b;color-scheme:dark;color:var(--ink)}
 #sheet:has(.archive) .go{color:#16100d}#sheet:has(.archive) .go.plain{color:inherit}

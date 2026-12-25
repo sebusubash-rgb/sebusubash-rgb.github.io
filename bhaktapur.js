@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Bhaktapur Durbar Square, the lane, and Taumadhi Square with Nyatapola. Where everything stands comes from bhaktadata.js (OpenStreetMap).
 // The walls, roofs and carvings come from durbar.js, which Basantapur and Patan use too.
 PLACES.add('bhaktapur',function*(T){

@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // "Where I've been": the real globe with a dot on every hike in HIKES (pages.js) and a house on the two homes.
 // globeMap(box,places) fills a box. From far away each land is one dot with a number, close up every place has its own. A land with a single place has no number, that place always shows, and so do the homes.
 // It draws only while something moves. The pictures of the earth are the ones the flight uses.

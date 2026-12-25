@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Chitwan National Park in two places that are built the same way:
 // chitwan: Sauraha, the Rapti river, the elephant breeding centre and the jungle on the other side. narayani: where the Rapti meets the Narayani.
 // Rivers, plants, tracks, houses and heights come from chitdata.js and naradata.js (WorldCover, OpenStreetMap, Copernicus). Animals, jeep and canoe are in jungle.js, houses in durbar.js.

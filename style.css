@@ -1,3 +1,4 @@
+/* © 2026 Subash Hamal. All rights reserved, see LICENSE.txt */
 /* Colours flip with the sky, not with the device theme: data-night is set on <html> by app.js. */
 :root{color-scheme:light;--paper:#f7f2e9;--ink:#1d2420;--soft:#56605a;--line:#d9d1c2;--panel:#fffaf1;--red:#b3341f;--mist:#dfe4e4;--snow:#fffaf3}
 :root[data-night]{color-scheme:dark;--paper:#12161d;--ink:#ece7dc;--soft:#a3a9ad;--line:#2d3541;--panel:#1b212b;--red:#e2674b;--mist:#141b28}

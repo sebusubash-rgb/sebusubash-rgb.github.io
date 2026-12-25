@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Wild animals along the river: danphe, otters, langurs, a musk deer and a black bear. Built from simple shapes, facing +z.
 // To move one, change its place in the list at the bottom: o is how far from the middle of the river, p how far up the valley.
 function makeBeasts(kin){

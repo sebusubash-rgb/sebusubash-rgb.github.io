@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The way to Everest in three long walks: Lukla to Namche, Namche to Tengboche, Tengboche to base camp. The engine is trek.js, treks.js explains the keys.
 // The trail, the bridges, the heights, the stupas, the walls around the fields and the place and size of every house come from maps. How they look, the people, the animals and the small prayer stones are guesses.
 // Pasang, who talks to you on the way, is made up.
