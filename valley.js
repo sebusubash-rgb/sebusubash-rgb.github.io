@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The valley below Everest: river, terraces, forest, village, bridge and base camp.
 // Everything here is drawn by code. p is the distance up the valley; z = -p. One unit is roughly 3 metres.
 function makeValley({weak,phone}){

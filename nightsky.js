@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Where the sky stands: sun, moon, planets and the turning of the stars, for one moment and one place. Good to about a tenth of a degree.
 // Scene directions: x east, y up, z south. Times are milliseconds, as in Date.
 const ASTRO=(()=>{

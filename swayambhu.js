@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Swayambhu: the real hill with its 365 steps, the great stupa and everything around it. Where things stand comes from swadata.js (OpenStreetMap and measured heights).
 // The walls, roofs and carvings come from durbar.js, which the three royal squares use too.
 PLACES.add('swayambhu',function*(T){

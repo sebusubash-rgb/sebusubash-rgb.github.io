@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // How everything looks: surfaces (wood, brick, tin, cloth, leaves...), water, clouds, grass, soft corner shadows and glow.
 // Strong computers get all of it. Phones and slow computers get the colours and patterns, without the expensive parts.
 const LOOK=(()=>{

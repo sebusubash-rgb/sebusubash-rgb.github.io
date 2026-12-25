@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Animals to find on the climb. Built from simple shapes, about one unit long, facing +z.
 // To add one: build it here, place it in valley.js, and give it a line in WILD (pages.js).
 const SKINS=new Set(['#a8714b','#8f5c3a','#c08a62','#b57a50','#7d5638','#9a6a45','#6a2f22']);

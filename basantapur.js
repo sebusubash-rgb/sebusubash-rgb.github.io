@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Basantapur, the old royal square of Kathmandu. Where everything stands, and how big it is, comes from basantadata.js (OpenStreetMap).
 // The walls, roofs and carvings come from durbar.js, which Patan uses too.
 PLACES.add('basantapur',function*(T){

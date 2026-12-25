@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The village that builds itself: the wants of the people and the rules of the valley. Nothing here says where a house goes.
 // No drawing in this file. The same seed and the same number of days always give the same village, so only those two are saved.
 // To change how they live, change WANT (what a family looks for), COST (where people like to walk) and NEED (when the village builds something together).

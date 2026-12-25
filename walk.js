@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Walking around the village. Loaded only when somebody presses "Walk around".
 const WALK=(()=>{
   const W=window.WORLD,{Y,E,gl,phone,weak}=W,L=Y.land,{sin,cos,abs,min,max,PI,hypot,atan2,exp}=Math;

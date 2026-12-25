@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The places the bus goes to. Loaded only when somebody gets on it.
 // Each place is its own small world: x to the right, p straight ahead (z = -p). One unit is about 1.7 metres.
 const PLACES=(()=>{

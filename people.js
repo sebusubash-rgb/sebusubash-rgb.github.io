@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // People who are busy: porters on the trail, kids with kites, and somebody making momo.
 // kin is what makeWild() gives back. Everything here is built facing -z, like the other people.
 function makePeople(kin){

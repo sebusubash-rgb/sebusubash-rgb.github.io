@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Subash's newest posts on the About page. TikTok and Instagram draw their own official profile boxes, so a new post shows up here by itself.
 // Which boxes there are comes from LINKS in pages.js: a TikTok or Instagram profile address there switches its box on, taking it out switches it off.
 // Nothing is asked from TikTok or Instagram before the visitor says yes once (they set cookies). If a box stays silent, a plain link takes its place.

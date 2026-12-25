@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Patan Durbar Square. Where everything stands, how big and how high it is, comes from patandata.js (OpenStreetMap).
 // The walls, roofs and carvings come from durbar.js, which Basantapur uses too.
 PLACES.add('patan',function*(T){

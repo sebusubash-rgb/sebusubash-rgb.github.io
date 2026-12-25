@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Namche Bazaar, 3,440 m: the real houses, paths and mountains. The tools are in khumbu.js, the map and the heights in namdata.js.
 // From the map: where every house, path, shrine, stream and mountain stands, and the names of the lodges. A guess: how each house looks, the terraces, the people.
 PLACES.add('namche',function*(T){

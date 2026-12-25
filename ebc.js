@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Everest Base Camp, with Gorakshep and Kala Patthar. The tools are in khumbu.js, the map and the heights in ebcdata.js.
 // From the map: the land, the edge of the glacier, the paths, the lodges of Gorakshep with their names, the benches, the helipad, the monument, both stone stupas, the way into the icefall, the mountains.
 // A guess: every single tower of ice, where each tent stands (it changes every year), how the lodges look, the people.

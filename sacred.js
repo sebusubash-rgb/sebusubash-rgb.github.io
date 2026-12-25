@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Small things that both high lakes share, Tilicho and Gosaikunda.
 (()=>{
 const cairn=(w,T,x,p)=>{const{rr,ball,bake,mat4,stuff}=T,st=[];for(let i=0;i<7;i++){const s=.5-i*.055,m=bake([[ball,mat4(0,0,0,s*1.15,.17,s),['#8d8a86','#a49d92','#7a756f'][i%3],i*1.3]],stuff);m.position.set(x+rr(-.03,.03),w.floor(x,p)+.08+i*.145,-p);m.visible=false;w.scene.add(m);st.push(m)}let n=0;return()=>{if(n===7){n=0;st.forEach(m=>m.visible=false);T.W.note(140,.5,.12);return'It fell over. That is what towers do up here.'}st[n++].visible=true;T.W.note(500+n*60,.12,.06);return n===7?'Seven stones. That is a proper mountain tower.':n===1?'One flat stone. Now find the next.':`${n} stones, and still standing.`}};

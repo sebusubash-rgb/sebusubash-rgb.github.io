@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Small games. Each one opens over the scene, takes about a minute, and gives a stamp.
 const GAMEBOX=(()=>{
   const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};

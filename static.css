@@ -10,4 +10,5 @@ body.still{background:var(--paper)}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .pics a{display:block;border-radius:4px;overflow:hidden;background:var(--line)}.pics.real a img{aspect-ratio:16/9;border-radius:0}.pics.mixed a img{aspect-ratio:var(--r);border-radius:0}
 .wall{display:flex;flex-wrap:wrap;gap:8px}.wall::after{content:"";flex:20 1 0}.wall a{flex:1 1 auto;height:clamp(120px,18vw,210px)}.wall img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px;background:var(--line)}
+.mine{max-width:1160px;margin:auto;padding:0 max(4vw,18px) 40px;font-size:14px;color:var(--soft)}
 .plainlist{list-style:none;margin:0;padding:0;font-size:20px}.plainlist li{padding:8px 0;border-bottom:1px solid var(--line)}

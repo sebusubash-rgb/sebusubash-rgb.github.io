@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Where the Rapti meets the Narayani, built by JUNGLELAND in chitwan.js. In its own file, so that its map is only fetched when somebody goes there
 // ==================================================================== the end of the Rapti: the river of the gharials
 PLACES.add('narayani',T=>JUNGLELAND(T,'narayani','Where the rivers meet',NARAYANI,{grid:[-260,-420,620,420],open:[[74,-74,13]],glades:[[-960,-62,34],[-640,-760,60],[250,560,40],[-520,-700,50],[150,-560,26],[-900,-900,55],[-150,-620,30]],tigerWait:60,farm:(x,y)=>T.sm(x,300,1500)*T.sm(y,-200,600),label:(x,y)=>y<-300?'Chitwan National Park':x<-900?'The far bank of the Narayani':'Rapti and Narayani',

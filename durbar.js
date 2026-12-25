@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The building kit for the old royal squares: walls, tiled roofs, carved windows, houses. Basantapur and Patan both use it.
 // The carvings, windows and doors are drawn here, once, on one picture that all the buildings share.
 const DURBAR=(()=>{let shared=null;return function*(T,w,{S,K,grid:[GX,GP,GW,GH,GD=.3],mid=[-20,-15],hole=[-92,72,-70,78],heart=[-10,5]}){

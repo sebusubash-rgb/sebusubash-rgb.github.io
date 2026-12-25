@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The pages behind the scenery. Everything a visitor reads about hikes comes from HIKES below.
 // To add a hike: copy one block, change the words, and it gets its own page, stamp, postcard and place on the map.
 // sure:false shows a draft note on the page until the place and the date are right. ask:'...' shows an open question there: remove it once it is answered.

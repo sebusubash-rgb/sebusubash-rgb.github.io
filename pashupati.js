@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Pashupatinath: the river, the golden temple, the ghats, the row of Shiva shrines and the deer forest. Where things stand comes from pasdata.js (OpenStreetMap and measured heights).
 // The walls, roofs and carvings come from durbar.js, which the royal squares and Swayambhu use too.
 PLACES.add('pashupati',function*(T){

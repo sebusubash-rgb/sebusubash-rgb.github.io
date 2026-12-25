@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The long walks. The engine is trek.js, the maps are trek-<file>.js (made by trek-scripts/bake.py) and treks/<file>-near.webp and -wide.webp.
 // One TREK.add for each walk:
 //   file     which map

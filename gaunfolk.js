@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The people and the animals of the village that builds itself (gaun.js). Every villager decides alone what to do next:
 // look at what the house needs, pick something, walk there on the paths, do it, carry the result home, and think again.
 // To add a kind of work: a pose in ACTS, and a line in plan() that says when somebody would want to do it.

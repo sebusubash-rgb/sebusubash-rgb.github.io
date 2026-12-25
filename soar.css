@@ -1,3 +1,4 @@
+/* © 2026 Subash Hamal. All rights reserved, see LICENSE.txt */
 /* the free flight, see soar.js */
 #soar{position:fixed;inset:0;z-index:20;overflow:hidden;background:#dfe9ef;color:#fffaf3;transition:opacity .6s;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #soar.done{opacity:0;pointer-events:none}

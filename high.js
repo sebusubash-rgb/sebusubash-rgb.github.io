@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Above base camp: the Khumbu Icefall with ladders over the cracks, four camps, other climbers on the rope, and blowing snow.
 // Everything stands on the real route (everest.js): g is how much of it is done, from 0 to 1.
 // Move a camp: change its height in CAMPS. Add a ladder: add its place on the route to CRACKS.

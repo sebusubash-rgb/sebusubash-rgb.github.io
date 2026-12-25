@@ -1,0 +1,28 @@
+Copyright (c) 2026 Subash Hamal. All rights reserved.
+
+This covers everything on https://subashhamal1999.com.np, and in its public
+repository, that Subash Hamal made: the photos, the videos, the trip stories
+and other writing, the drawings and 3D scenes, and the code.
+
+You are welcome to look at the site, share links to it, and read the code.
+Please do not copy, publish, sell or reuse any of it, whole or in part,
+without asking first. Being able to see it here is not permission to reuse it.
+
+To ask: https://www.linkedin.com/in/sebusubash
+
+
+What is not Subash's
+--------------------
+Some parts were made by other people. They stay under their own terms, and
+nothing above limits what those terms already allow:
+
+- Map data: (c) OpenStreetMap contributors, Open Database License (ODbL).
+  https://www.openstreetmap.org/copyright
+- Animal sounds: see /calls/credits.txt for each recordist and licence.
+- The New Road ride (models, surfaces, map, lettering): see /ride/credits.html.
+- three.js (three.min.js, and inside /ride/ride.js): MIT License,
+  (c) Three.js Authors.
+- Star data in skydata.js: d3-celestial, (c) 2015 Olaf Frohn, BSD 3-Clause.
+- Heights, satellite pictures and other map sources: named at the bottom of
+  the home page and at the top of the data files.
+- Anything else marked with another name or licence keeps it.

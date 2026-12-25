@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // The 3D worlds behind two of the games: the landing at Lukla and the bag. Loaded with the games.
 const PLAY3D=(()=>{
   const W=window.WORLD,{Y,gl}=W,cam=Y.cam;let kitT=null;PLACES.add('kit3d',T=>{kitT=T;return{}});PLACES.get('kit3d');

@@ -1,3 +1,4 @@
+// © 2026 Subash Hamal. All rights reserved, see LICENSE.txt
 // Tilicho Lake, 4,919 m, as it really is: the true outline of the lake, the ground you walk on and every mountain around it.
 // x is east, p is north, one unit is 1.7 m, and the water is at 0. The numbers are in tildata.js. The look of the tea shop and the camp is a guess.
 PLACES.add('tilicho',function*(T){
