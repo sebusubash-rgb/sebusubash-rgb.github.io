@@ -251,7 +251,7 @@ for(const e of['pointerover','touchstart','focusin'])addEventListener(e,q=>{cons
 const CLIMB=[[2000,'The river'],[2600,'The tea house'],[3300,'The bridge'],[5364,'Base camp'],[5650,'The icefall'],[6400,'Camp 2'],[7906,'South Col'],[8849,'The summit']];
 const leave=()=>{try{history.pushState(null,'',location.pathname+location.search)}catch{location.hash='climb'}window.openPage()};
 // every hike has a plain address of its own (made by build.mjs), so a shared link shows its picture and name
-const LIVE='https://sebusubash-rgb.github.io',cleanUrl=h=>(window.claude||!/^http/.test(location.protocol)?LIVE:location.origin)+'/trails/'+h.id+'/';
+const LIVE='https://subashhamal1999.com.np',cleanUrl=h=>(window.claude||!/^http/.test(location.protocol)?LIVE:location.origin)+'/trails/'+h.id+'/';
 const shareBtn=h=>{const say='Share this '+(h.city?'trip':'hike'),b=make('button',{type:'button',className:'go plain',textContent:say});
   b.onclick=async()=>{const url=cleanUrl(h);try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({title:h.name,url});else{await navigator.clipboard.writeText(url);b.textContent='Link copied';setTimeout(()=>b.textContent=say,2000)}}catch(e){if(e?.name!=='AbortError')b.replaceWith(make('a',{href:url,textContent:url}))}};return b};
 const make=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
@@ -362,7 +362,7 @@ const PAGES={
     ...LANDS.map(([id,t])=>{const l=HIKES.filter(h=>h.land===id);return make('section',{className:'trip'},make('div',{className:'row'},make('h3',{className:'big',textContent:t}),id==='nepal'?make('a',{className:'needs3d',href:'#visit-nepal',textContent:'Explore Nepal in 3D'}):''),make('div',{className:'hikes real n'+l.length%3},...l.map(card)))})]},
 
   // every photo and clip, trip by trip: archive.js
-  photos(id){const box=make('div',{className:'archive'});load('archive.js').then(()=>{if(box.isConnected)ARCHIVE(box,id)}).catch(()=>{const a=make('a',{className:'go',href:'https://sebusubash-rgb.github.io/#photos',textContent:'Open the photos on the live site'});box.replaceChildren(make('div',{className:'fin'},a))});
+  photos(id){const box=make('div',{className:'archive'});load('archive.js').then(()=>{if(box.isConnected)ARCHIVE(box,id)}).catch(()=>{const a=make('a',{className:'go',href:'https://subashhamal1999.com.np/#photos',textContent:'Open the photos on the live site'});box.replaceChildren(make('div',{className:'fin'},a))});
     return[top_('Photos','Every trip in order, from 2022 until now. Pick one, or just keep scrolling.'),box]},
 
   about(){return[top_('About me','I\'m Subash Hamal.'),

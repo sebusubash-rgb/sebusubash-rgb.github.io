@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sebusubash-rgb.github.io/sitemap.xml
+Sitemap: https://subashhamal1999.com.np/sitemap.xml
