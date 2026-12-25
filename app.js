@@ -158,7 +158,7 @@ async function start(){
   const yeti=makeWild(new THREE.MeshLambertMaterial({vertexColors:true})).yeti(),yg=E.byHeight(6900),yp=at(yg);yeti.o.scale.setScalar(.17);
   {const x=yp.x+(YETI[0]),z=yp.z+(YETI[1]);yeti.o.position.set(x,ground(x,z)-.03,z)}E.scene.add(yeti.o,new THREE.HemisphereLight(0xc9dcff,0x33415c,.75));const ym=new THREE.DirectionalLight(0xdfe9ff,.7);ym.position.set(3,6,5);E.scene.add(ym);
   // the same hiker as in the village
-  const walker=makeWild(new THREE.MeshLambertMaterial({vertexColors:true,transparent:true})).person({pack:true,walk:true});E.scene.add(walker.o);
+  const walker=makeWild(new THREE.MeshLambertMaterial({vertexColors:true,transparent:true})).person({self:true,pack:true,walk:true});E.scene.add(walker.o);
   await breathe();const high=makeHigh(E,{phone,weak});const G0=E.byHeight(CAMP);HIGH.PACE[0][1]=G0;const gAt=s=>HIGH.at(routeAt(s));let rung=null,rungs=-1;let step=0,lastG=-1,go=0;ROUTE=u=>Math.max(CAMP,E.altAt(HIGH.at(u)));
 
   let W=0,H=0,scale=(()=>{try{return Math.min(1,+sessionStorage.getItem('sharp')||1)}catch{return 1}})(),t=still?LENGTH:0,mx=0,my=0,sx=0,sy=0,clock=0,last=0,raf=0,seen=true,scroll=0,target=skyNow(),current=target,lastMix=-1;
