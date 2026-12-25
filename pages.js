@@ -6,6 +6,7 @@
 //   km:'12 km', climb:'900 m', time:'5 hours', cost:[['Train','€ 29'],['Lunch','€ 14']] or 'a few words', there:'How to get there', route:'The way, step by step' or ['Day 1','Day 2'], wish:['What went wrong']
 const HIKES=[
   {id:'gosaikunda',land:'nepal',name:'Gosaikunda',place:'Rasuwa',where:'Rasuwa, Nepal',when:'August 2022',short:'August 2022',lon:85.4155,lat:28.0833,az:.1,color:'#3a4f8f',shape:'round',sure:true,visit:'gosaikunda',
+   trek:['walkgosaikunda','Walk the whole trail in 3D','All 17 km from Dhunche to the lake, with the real climb, my photos along the way, and a door to the lake at the end.'],km:['17 km','One way, on the map'],climb:['2,500 m','Up from Dhunche, on the map'],
    height:['4,380 m','Height of the lake'],lead:'Clouds, cold water and a holy lake, in the middle of the monsoon.',
    // Subash's own words, tidied. Dhunche looked up (the bus from Machhapokhari ends there). Dhimsa confirmed. Lauribinayak or the hotel just above it, not sure, so the page says around
    time:['3 days','From Kathmandu and back'],
@@ -17,7 +18,7 @@ const HIKES=[
    dir:'hikes/gosaikunda-',still:'phone-28',face:'phone-31',
    pics:[['phone-28','The lake under the clouds',1.33],['phone-39','A trident wrapped in cloth, standing in the holy water',.75],['phone-31','At the lake',1.35],['phone-17','Waterfalls running down into a lake',1.33],['phone-18','A stone shrine on the hill',.75],['phone-21','With a walking stick by the water',1.35],['phone-22','Wind on the water',1.33],['phone-42','Hotel Tibet, with wifi',.75],['phone-24','On the stone steps by the lake',1.33],['phone-15','A river in the forest',.75],['phone-48','Green hills and a long waterfall',.75],['phone-55','A town on the road',1.33]],clips:[]},
   {id:'amayangri',land:'nepal',name:'Ama Yangri',place:'Sindhupalchok',where:'Helambu, Sindhupalchok, Nepal',when:'26 January 2025',short:'26 Jan 2025',lon:85.5697,lat:28.0147,az:.1,color:'#b3341f',shape:'six',sure:true,
-   height:['3,771 m','Height of the top'],fact:'The Hyolmo people of Helambu see Ama Yangri as a guardian who protects the valley.',
+   height:['3,771 m','Height of the top'],trek:['walkamayangri','Walk the whole way up in 3D','From Tarkeghyang past the base camp to the golden tower, 3.9 km. I slept at the base camp and walked only the second half, 2 km. You can start at 4 in the morning like I did.'],km:['2 km','Base camp to the top, on the map'],climb:['590 m','From the base camp, on the map'],fact:'The Hyolmo people of Helambu see Ama Yangri as a guardian who protects the valley.',
    lead:'Sunrise over a sea of clouds, on a hilltop full of prayer flags.',
    // Subash's own words, tidied. Rs = Nepali rupees. Base camp and Tarkeghyang were looked up on Subash's word: the tent price and the walk fit the base camp
    time:['1.5 to 2 hours','Walk up to the top'],
@@ -29,7 +30,7 @@ const HIKES=[
    pics:[['nepal-jan2025-phone-12','Before sunrise',.75],['nepal-jan2025-phone-08','The sun comes up over the clouds',.75],['amayangri-wide-08','Watching it rise'],['amayangri-a075-127','The golden tower on the top',.5625],['nepal-jan2025-phone-02','Looking up at the tower',.75],['nepal-jan2025-phone-06','Prayer flags and the high mountains',1.33],['amayangri-wide-04','Just below the top'],['nepal-jan2025-phone-05','Morning light',.75],['amayangri-wide-05','Morning sun on the top'],['amayangri-phone-03','In the sun again',.75],['amayangri-snap-154','Hundreds of strings of flags',.5625],['amayangri-a080-048','Clouds filling the valley',.75]],
    clips:[]},
   {id:'sailung',land:'nepal',name:'Sailung',place:'Dolakha',where:'Dolakha and Ramechhap, Nepal',when:'15 to 16 June 2025',short:'June 2025',lon:85.9743,lat:27.5614,az:.1,color:'#2c6e49',shape:'box',sure:true,
-   height:['3,146 m','Height of the top'],fact:'The name comes from the Tamang language: sai means a hundred, and lung means hills.',
+   height:['3,146 m','Height of the top'],trek:['walksailung','Ride and walk the whole way in 3D','From the lake at Kharidhunga through Mude and Sailung village to the top, 26 km. You start on a motorbike.'],km:['26 km','Kharidhunga to the top, on the map'],fact:'The name comes from the Tamang language: sai means a hundred, and lung means hills.',
    lead:'Round green hills, prayer flags and low clouds, just as the rain season starts.',
    // Subash's own words, tidied. Kharidhunga, the film city and the wall were looked up
    time:['2 days','From Kathmandu and back'],
@@ -154,7 +155,11 @@ const VISITS=[
   {id:'pokhara',name:'Pokhara',place:'By the lake',color:'#1f6f78',shape:'six',line:'Boats, paragliders, and a fish tail'},
   {id:'lumbini',name:'Lumbini',place:'Birthplace of the Buddha',color:'#4d6f2a',shape:'round',line:'A quiet garden in the south'},
   {id:'tilicho',name:'Tilicho',place:'4,919 m',color:'#1f6a9c',shape:'six',line:'A blue lake under a wall of ice'},
-  {id:'gosaikunda',name:'Gosaikunda',place:'4,380 m',color:'#3a4f8f',shape:'round',line:'The holy lake of Shiva'}];
+  {id:'gosaikunda',name:'Gosaikunda',place:'4,380 m',color:'#3a4f8f',shape:'round',line:'The holy lake of Shiva'},
+  // the whole walks, from the first village to the end (treks.js)
+  {id:'walkgosaikunda',name:'The way to Gosaikunda',place:'17 km from Dhunche',color:'#3f6b46',shape:'six',line:'From the bus stop to the holy lake'},
+  {id:'walkamayangri',name:'The way up Ama Yangri',place:'3.9 km from Tarkeghyang',color:'#b3341f',shape:'round',line:'Through the forest to the golden tower'},
+  {id:'walksailung',name:'The road to Sailung',place:'26 km from Kharidhunga',color:'#2c6e49',shape:'box',line:'By motorbike, then on foot over the hills'}];
 const beenTo=id=>{try{return localStorage.getItem('been-'+id)}catch{return null}};
 const wonOn=id=>{try{return localStorage.getItem('won-'+id)}catch{return null}};
 const win=id=>{const first=!wonOn(id);if(first)try{localStorage.setItem('won-'+id,today())}catch{}return first};
@@ -164,7 +169,8 @@ const world=()=>window.WORLD||window.FLAT?Promise.resolve():new Promise(r=>addEv
 // all at the same time over the network, but run in this order
 const line=list=>Promise.all(list.map(src=>load[src]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.fetchPriority='high';s.async=false;s.onload=ok;s.onerror=()=>{delete load[src];no()};document.head.append(s)})));
 const busy=on=>{let b=document.getElementById('busy');if(!b){b=make('p',{id:'busy',role:'status'},make('i',{}),'Getting ready');document.body.append(b)}b.hidden=!on;return on?new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30))):0};
-async function PLAY(id){const first=!load['walk.js'];try{if(first)await busy(true);await world();if(first)window.RESTING=true;if(window.WORLD){await line(['range.js','nepaldata.js','places.js','sacred.js','gosaidata.js','gosaikunda.js','durbar.js','basantadata.js','basantapur.js','patandata.js','patan.js','bhaktadata.js','bhaktapur.js','swadata.js','swayambhu.js','pasdata.js','pashupati.js','ktm.js','festival.js','pokdata.js','pokhara.js','lumdata.js','lumbini.js','tildata.js','tilicho.js','nepal.js','walk.js']);if(id==='lukla'||id==='bag')await load('play3d.js');else if(!PLACES.has(id)&&(id==='nepal'||VISITS.some(v=>v.id===id))){if(!first)await busy(true);window.RESTING=true;await PLACES.prepare(id);if(!first)busy(false)}}await load('games.js');window.RESTING=false;if(id==='walk')return WALK.enter();if(VISITS.some(v=>v.id===id))return WALK.visit(id);if(id==='bridge')return WALK.on?WALK.startBridge():WALK.enter('bridge');GAMEBOX.open(id)}catch(e){console.error(e)}finally{window.RESTING=false;if(first)setTimeout(()=>busy(false),500)}}
+async function PLAY(id){const first=!load['walk.js'];try{if(first)await busy(true);await world();if(first)window.RESTING=true;if(window.WORLD){await line(['range.js','nepaldata.js','places.js','sacred.js','gosaidata.js','gosaikunda.js','durbar.js','basantadata.js','basantapur.js','patandata.js','patan.js','bhaktadata.js','bhaktapur.js','swadata.js','swayambhu.js','pasdata.js','pashupati.js','ktm.js','festival.js','pokdata.js','pokhara.js','lumdata.js','lumbini.js','tildata.js','tilicho.js','nepal.js','trek.js','treks.js','walk.js']);if(id==='lukla'||id==='bag')await load('play3d.js');else if(!PLACES.has(id)&&(id==='nepal'||VISITS.some(v=>v.id===id))){if(!first)await busy(true);window.RESTING=true;await PLACES.prepare(id);if(!first)busy(false)}}await load('games.js');window.RESTING=false;if(id==='walk')return WALK.enter();if(VISITS.some(v=>v.id===id))return WALK.visit(id);if(id==='bridge')return WALK.on?WALK.startBridge():WALK.enter('bridge');GAMEBOX.open(id)}catch(e){console.error(e)}finally{window.RESTING=false;if(first)setTimeout(()=>busy(false),500)}}
+const TREK_FACTS='The path, the distances, the heights, the forest and the place and size of every house come from maps and satellites. How the houses look, each single tree, the people and most of the exact photo spots are guesses.';
 const FACE={ // simple faces for the animal stamps
   panda(g){g.beginPath();g.arc(0,-46,40,0,7);g.stroke();for(const s of[-1,1]){g.beginPath();g.moveTo(s*16,-82);g.lineTo(s*44,-102);g.lineTo(s*38,-62);g.stroke();g.beginPath();g.ellipse(s*15,-50,6,8,0,0,7);g.fill();g.beginPath();g.moveTo(s*17,-38);g.lineTo(s*26,-20);g.stroke()}g.beginPath();g.ellipse(0,-34,7,5,0,0,7);g.fill()},
   yak(g){g.beginPath();g.ellipse(0,-42,28,38,0,0,7);g.stroke();for(const s of[-1,1]){g.beginPath();g.moveTo(s*20,-68);g.quadraticCurveTo(s*76,-62,s*58,-110);g.stroke();g.beginPath();g.arc(s*12,-50,5,0,7);g.fill();g.beginPath();g.arc(s*7,-20,3,0,7);g.fill()}g.beginPath();for(let i=-3;i<4;i++){g.moveTo(i*7,-80);g.lineTo(i*6,-62)}g.stroke()},
@@ -204,7 +210,7 @@ const SITE='iamsubashhamal.com.np';
 // Flights go from the place you are at (HERE) to any other: #fly-alps, #fly-nepal (the summit), #fly-<hike id>, #fly-v_<3D place>
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 window.HERE='everest';
-const canFly=id=>id==='alps'||id==='nepal'||HIKES.some(h=>h.id===id&&h.lon&&h.land!=='sicily')||(id?.startsWith('v_')&&VISITS.some(v=>v.id===id.slice(2)));
+const canFly=id=>id?.startsWith('v_walk')?false:id==='alps'||id==='nepal'||HIKES.some(h=>h.id===id&&h.lon&&h.land!=='sicily')||(id?.startsWith('v_')&&VISITS.some(v=>v.id===id.slice(2)));
 // the free flight, see soar.js: #soar from Pokhara, #soar-alps, #soar-back where the last one ended, #soar-<hike id> and #soar-v_<3D place>
 const canSoar=id=>!id||id==='back'||id==='alps'||(canFly(id)&&id!=='nepal'&&id!=='v_tea');
 const flights={get on(){try{return localStorage.getItem('flights')!=='off'}catch{return true}},set on(v){try{localStorage.setItem('flights',v?'on':'off')}catch{}}};
@@ -291,7 +297,7 @@ const PAGES={
     const hikes=(land,t)=>make('section',{},make('div',{className:'row'},make('h3',{className:'big',textContent:t}),make('a',{href:'#trails',textContent:'See them on the map',onclick(){try{sessionStorage.setItem('land',land)}catch{}}})),make('div',{className:'tiles'},...HIKES.filter(h=>h.land===land).map(h=>tile((canFly(h.id)?'#fly-':'#trail-')+h.id,photo(h,h.face),h.name,h.when,h.id===HERE))));
     const box=make('input',{type:'checkbox',checked:flights.on,onchange:()=>flights.on=box.checked});
     return[top_('Go anywhere','You are '+at+'. Pick a place and I take you straight there.'),soarBox(),make('label',{className:'switch needs3d'},box,'Show the flight on the way'),climb,
-      make('section',{className:'needs3d'},make('h3',{className:'big',textContent:'Walk around in 3D'}),make('div',{className:'tiles'},...VISITS.map(v=>tile((v.id==='tea'?'#visit-':'#fly-v_')+v.id,make('img',{src:'places/'+v.id+'.webp',alt:'',width:480,height:300,loading:'lazy',decoding:'async'}),v.name,v.line,HERE==='v_'+v.id)))),
+      make('section',{className:'needs3d'},make('h3',{className:'big',textContent:'Walk around in 3D'}),make('div',{className:'tiles'},...VISITS.map(v=>tile((v.id==='tea'||v.id.startsWith('walk')?'#visit-':'#fly-v_')+v.id,make('img',{src:'places/'+v.id+'.webp',alt:'',width:480,height:300,loading:'lazy',decoding:'async'}),v.name,v.line,HERE==='v_'+v.id)))),
       make('section',{className:'needs3d'},make('div',{className:'row'},make('h3',{className:'big',textContent:'Festivals in the squares'}),make('a',{href:'#festivals',textContent:'All dates, and what is real'})),make('nav',{className:'feasts'},...FEST.soon().map(f=>{const n=FEST.next(f.id);return make('a',{href:'#festival-'+f.id},make('b',{textContent:f.name}),make('span',{textContent:n?(FEST.real()?.id===f.id?'Now, until '+FEST.day(n.to):FEST.span(n)):f.season}))}))),
       hikes('nepal','My hikes in Nepal'),hikes('alps','My hikes in the Alps'),hikes('sicily','My trip to Sicily')]},
   // every place on the globe, with a list in the order the trips happened
@@ -361,6 +367,7 @@ const PAGES={
       make('div',{className:nums.length>4?'nums many':'nums'},...nums.map(([a,b])=>make('div',{},make('b',{textContent:a}),make('span',{textContent:b}))))];
     if(h.id==='gosaikunda')out.push(make('div',{className:'needs3d enter3d'},make('a',{className:'go',href:'#visit-gosaikunda',textContent:'Walk around the real lake in 3D'})));
     if(h.upright){const[a,b]=out.splice(1);out.push(make('div',{className:'beside'},a,make('div',{},gallery([[h,...h.beside]]),b)))} // an upright video on the right, a wide photo and the numbers on the left
+    if(h.trek)out.push(make('div',{className:'needs3d enter3d'},make('a',{className:'go',href:'#visit-'+h.trek[0],textContent:h.trek[1]}),make('p',{className:'lead',textContent:h.trek[2]}),make('p',{className:'exact',textContent:TREK_FACTS})));
     if(!h.sure||h.ask)out.push(make('aside',{className:'draft'},make('b',{textContent:h.sure?'One thing to check':'Draft, not checked yet'}),p([!h.sure&&'The place is a guess and not confirmed yet.',h.ask].filter(Boolean).join(' '))));
     if(h.films?.[1])out.push(make('section',{className:'film second'},...h.films.slice(1).map(([n,t])=>make('figure',{},movie(h,n,t),make('figcaption',{textContent:t})))));
     out.push(gallery(list));

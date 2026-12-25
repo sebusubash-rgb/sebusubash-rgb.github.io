@@ -141,7 +141,7 @@ PLACES.add('gosaikunda',function*(T){
   const box_=(x,p,nx,np,y)=>{for(const g of HOUSES){if(y>g.y+3.4)continue;const X=nx-g.x,P=np-g.p,u=X*g.c+P*g.s,v=X*g.s-P*g.c,ou=g.l/2+.24-abs(u),ov=g.b/2+.26-abs(v);if(ou>0&&ov>0){const U=ou<ov?u+(u<0?-ou:ou):u,Q=ou<ov?v:v+(v<0?-ov:ov);nx=g.x+U*g.c+Q*g.s;np=g.p+U*g.s-Q*g.c}}return[nx,np]};
   const move=w.move,hit=w.hit;w.move=(x,p,nx,np,y=0)=>move(x,p,...box_(x,p,nx,np,y),y);w.hit=(x,y,p)=>hit(x,y,p)||HOUSES.some(g=>{const X=x-g.x,P=p-g.p;return y<(g.top||g.y+1.3)&&abs(X*g.c+P*g.s)<g.l/2+.12&&abs(X*g.s-P*g.c)<g.b/2+.12});
   w.inside=(x,p)=>x>-125&&x<375&&p>-198&&p<112&&(shore(x,p)>.12||(hypot(x-w.bridge[0],p-w.bridge[1])<2))&&steep(x,p)<1.35;
-  w.box=[-124,374,-197,111];w.start=[...front(tibet,1.6,4.2),1.95];w.mid=[0,0];w.back=[HP[0]+3.4,HP[1]+2.2];w.gate=[-88,23.5];
+  w.box=[-124,374,-197,111];w.start=[...front(tibet,1.6,4.2),1.95];w.mid=[0,0];w.back=[HP[0]+3.4,HP[1]+2.2];w.gate=[-88,23.5];w.doors={walkgosaikunda:[-85.6,23.2,2.15]};
   const at=(H,u,f)=>front(H,u,f);
   w.go=[['Hotel Tibet',[...at(tibet,-.6,4.6),tibet[0].a]],['The holy trident',[PAVE[0]-1.1,PAVE[1]-.3,1.15]],['The bells by the lake',[SH[0]-3.2,SH[1]-1.4,1.25]],['The temple steps',[TE[0]+5.2,TE[1]+1.2,-1.75]],['Hotel Namaste',[...at(namaste,0,5),namaste[0].a]],['The houses above the lake',[38,-1,-.5]],['The stone tower',[TW[0]+3.6,TW[1]-5.5,-.58]],['The far shore',[300,24,-1.9]],['The helicopter',[HP[0]+3.6,HP[1]+2.4,-2.2]]];
   let around={n:0,last:null};w.ticks.push((t,dt,you)=>{const a=atan2(you.x-170,you.p+85);if(around.last!==null&&you.area==='gosaikunda'){let d=a-around.last;d=atan2(sin(d),cos(d));if(abs(d)<.3)around.n+=d;if(abs(around.n)>TAU*.97){around.n=0;W.note(523,3,.14,[1,1.5,2]);w.say('All the way around the real shore. Pilgrims do exactly this. Now you can say you did it too.')}}around.last=a});
@@ -159,5 +159,5 @@ PLACES.add('gosaikunda',function*(T){
     {at:[-24.6,-31],r:1.3,h:1.2,label:'Look at the dry grass',say:'Beds. Thousands of pilgrims come for one night in August, and the lodges are far too small for that.'},
     {at:[TW[0]+1.6,TW[1]-1.6],r:1.7,h:2.2,label:'Look at the stone tower',say:'Somebody carried every one of these stones up here.'},
     {at:[-31,-7.4],r:1.5,h:1.7,label:'Bring in the fog',act(){foggy=foggy?0:1;return foggy?'This is how I saw it. August, middle of the monsoon.':'And there it is, all of it.'}},
-    {at:[HP[0]+2,HP[1]+1.4],r:1.8,h:2.2,label:'Fly somewhere else',bus:true},{at:w.gate,r:1.8,h:2,label:'Walk out on the trail',out:true}];
+    {at:[HP[0]+2,HP[1]+1.4],r:1.8,h:2.2,label:'Fly somewhere else',bus:true},{at:w.gate,r:1.8,h:2,label:'Take the trail down to Dhunche',enter:'walkgosaikunda'}];
   w.warm=true;return yield*w.finishing()});

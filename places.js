@@ -202,7 +202,7 @@ const PLACES=(()=>{
   const made={},make_={square};
   // Building a place takes a while. prepare() does it in small steps with a breath in between, so the page never stands still. get() finishes at once.
   const half={},run=(id)=>half[id]??=(()=>{const g=make_[id]();return g&&g.next?g:function*(){return g}()})(),ready=(id,w)=>{if(CITY.on&&CITY.has(id)&&w.city!==false)CITY.join(id,w);return made[id]=w},get=id=>{if(made[id])return made[id];const g=run(id);let r;while(!(r=g.next()).done);delete half[id];return ready(id,r.value)};
-  const ways={},prepare=id=>ways[id]??=(async()=>{if(!make_[id])return;
+  const ways={},prepare=id=>ways[id]??=(async()=>{if(!make_[id])return;const map=window.TREK?.load(id);if(map)try{await map}catch(e){delete ways[id];throw e} // the long walks bring their own map
     // the five squares and the streets between them are one city: its map comes first, then the streets, then the square
     if((id==='ktm'||CITY.IDS.includes(id))&&await CITY.load()&&id!=='ktm')await prepare('ktm');let t=performance.now();const door=new MessageChannel,breath=()=>new Promise(r=>{door.port1.onmessage=r;door.port2.postMessage(0)}),pause=async()=>{if(performance.now()-t>(window.RESTING?26:10)){await breath();t=performance.now()}};
     await breath();t=performance.now();const g=made[id]?null:run(id);while(g&&!made[id]){const r=g.next();if(r.done){made[id]||ready(id,r.value);delete half[id];break}await pause()}
@@ -211,6 +211,6 @@ const PLACES=(()=>{
     const s=w.scene,all=s.children.filter(o=>!o.isLight&&!o.target),was=all.map(o=>o.visible),rt=new THREE.WebGLRenderTarget(4,4);rt.texture.encoding=THREE.sRGBEncoding;const free=[];
     for(let i=0;i<all.length;i++){if(!was[i])continue;all.forEach((o,j)=>{o.visible=j===i});all[i].traverse(o=>{if(o.frustumCulled){o.frustumCulled=false;free.push(o)}});const keep=gl.getRenderTarget(),up=gl.shadowMap.needsUpdate;gl.shadowMap.needsUpdate=false;gl.setRenderTarget(rt);gl.render(s,Y.cam);gl.setRenderTarget(keep);gl.shadowMap.needsUpdate=up;all.forEach((o,j)=>{o.visible=was[j]});for(const o of free.splice(0))o.frustumCulled=true;await pause()}rt.dispose();door.port1.close();w.done=true})();
   // a square far behind you is taken down again, so the memory of a phone never fills up. It is built again when you come back
-  const drop=id=>{const w=made[id];if(!w||!w.done||!w.joined)return;delete made[id];delete ways[id];delete half[id];LOOK.forget(w.scene);WALK.forget(id);w.scene.traverse(o=>{o.geometry?.dispose();o.shadow?.map?.dispose();for(const m of o.material?[].concat(o.material):[]){m.map?.dispose();if(o.isSprite)m.dispose()}})};
+  const drop=id=>{const w=made[id];if(!w||!w.done||!(w.joined||w.trek))return;delete made[id];delete ways[id];delete half[id];LOOK.forget(w.scene);WALK.forget(id);w.scene.traverse(o=>{o.geometry?.dispose();o.shadow?.map?.dispose();for(const m of o.material?[].concat(o.material):[]){m.map?.dispose();if(o.isSprite)m.dispose()}})};
   return{bus,truck,bike,tempo,arch,kit,made,add:(id,f)=>make_[id]=()=>f(kit),get,prepare,drop,has:id=>!!made[id],stuff}
 })();

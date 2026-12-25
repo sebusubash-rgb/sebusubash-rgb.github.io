@@ -284,7 +284,7 @@ body.flying :is(#bar,#stage .card,#found,#spots,#ruler,#signs){visibility:hidden
 @media(max-width:900px){.been{grid-template-columns:minmax(0,1fr);gap:22px}.been .mapwrap{position:static}.atlas.space,:root[data-night] .atlas.space{height:min(108vw,58vh)}.says b{font-size:32px}}
 @media(max-width:700px){#bar a.wide{display:none}}
 .bio{display:grid;gap:14px;font-size:20px;line-height:1.55;max-width:62ch}.bio p{margin:0}.social{display:flex;flex-wrap:wrap;gap:8px}
-.enter3d{margin:1.4rem 0 0}
+.enter3d{margin:1.4rem 0 0}.enter3d .lead{margin:.8rem 0 0}.enter3d .exact{margin:.3rem 0 0;max-width:60ch;font-size:.95rem;opacity:.75}
 
 #busy{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5000;margin:0;padding:.7rem 1.2rem;border-radius:6px;background:rgba(20,28,36,.9);color:#fffaf3;display:flex;align-items:center;gap:.6rem;font-size:1.05rem}#busy[hidden]{display:none}
 #busy i{width:1em;height:1em;border-radius:50%;border:2px solid #fffaf355;border-top-color:#fffaf3;animation:busy .8s linear infinite}@keyframes busy{to{transform:rotate(1turn)}}
@@ -303,3 +303,32 @@ body:not(.flat) :is(#words,#load,#air,#stage .card){margin-bottom:calc(100lvh - 
 .feasts:is(nav){display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.feasts:is(nav) a{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);text-decoration:none}.feasts:is(nav) a:hover{border-color:var(--red)}.feasts:is(nav) b{font:600 26px/1.1 Khand,sans-serif}.feasts:is(nav) span{color:var(--soft)}
 .feastlist{display:grid;gap:44px}.feastlist .row{align-items:baseline}.feastlist .dates{margin:0;font-weight:600}.feastlist .facts{display:grid;grid-template-columns:3fr 2fr;gap:8px 36px;margin:14px 0 18px}.feastlist ul+h4{margin-top:12px}.feastlist h4{margin:0 0 4px;font:600 21px/1.2 Khand,sans-serif}.feastlist ul{margin:0;padding-left:20px}.feastlist li{margin:0 0 6px;line-height:1.5}
 @media(max-width:700px){#walk .fest{top:128px;right:8px}.feastlist .facts{grid-template-columns:1fr}}
+/* the long walks: the climb as a strip at the bottom, and the photo card */
+#trekbar{position:absolute;left:max(12px,2vw);bottom:18px;width:min(600px,calc(100vw - 470px));display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+#trekbar[hidden]{display:none}
+#trekbar .climb{position:relative;order:-1;flex:1 0 100%;height:58px;border-radius:4px;background:#18202ac4;cursor:pointer;touch-action:manipulation}
+#trekbar svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#trekbar .all{fill:#fffaf326}#trekbar .done{fill:#e0a92e88}#trekbar .line{fill:none;stroke:#fffaf3;stroke-width:1.6;vector-effect:non-scaling-stroke}
+#trekbar i{position:absolute;pointer-events:none}
+#trekbar .stop{width:9px;height:9px;margin:0 0 -4px -4px;border-radius:50%;background:#fffaf3;box-shadow:0 0 0 2px #18202a}
+#trekbar .pic{bottom:4px;width:5px;height:5px;margin-left:-2px;background:#7fc4d8}
+#trekbar .climb b{position:absolute;width:15px;height:15px;margin:0 0 -7px -7px;border-radius:50%;background:#e2502f;border:2.5px solid #fffaf3;pointer-events:none}
+#trekbar .tip{position:absolute;bottom:64px;transform:translateX(-50%);padding:3px 10px;border-radius:4px;background:#fffaf1;color:#1d2420;font:500 15px/1.35 Mukta,sans-serif;white-space:nowrap;pointer-events:none}
+#trekbar .tip[hidden]{display:none}
+#walk #trekbar p{position:static;transform:none;flex:1;text-align:left;max-width:none;font:500 16px/1.25 Mukta,sans-serif;text-shadow:0 1px 5px #000c;pointer-events:none}
+#trekbar button{min-height:44px;padding:4px 14px;border:0;border-radius:4px;background:#18202ae8;color:#fffaf3;font:500 16px Mukta,sans-serif;cursor:pointer;white-space:nowrap}
+#trekbar button:hover{background:#2c3846}#trekbar .auto{background:#b3341f}#trekbar .auto:hover{background:#972a18}#trekbar .on{box-shadow:inset 0 0 0 2px #fffaf3}
+#trekpic{position:absolute;left:max(12px,2vw);top:76px;width:210px;margin:0;padding:8px 8px 9px;border-radius:3px;background:#fffaf1;color:#1d2420;box-shadow:0 10px 34px #0007;transform:rotate(-1.4deg) translateX(-130%);transition:transform .5s,visibility .5s;visibility:hidden;cursor:pointer}
+#trekpic.on{transform:rotate(-1.4deg);visibility:visible}
+#trekpic :is(img,video){display:block;width:100%;height:auto;max-height:270px;object-fit:cover;background:#ddd6c6}
+#trekpic figcaption{margin-top:7px;font:700 17px/1.25 Kalam,cursive}#trekpic small{display:block;margin-top:2px;font:400 13.5px/1.3 Mukta,sans-serif;color:#5a5f58}
+#trekpic button{display:none}
+#trekpic.big{z-index:6;left:50%;top:50%;width:auto;max-width:calc(100vw - 24px);transform:translate(-50%,-50%);cursor:default;transition:none}
+#trekpic.big :is(img,video){width:auto;max-width:min(960px,calc(100vw - 40px));height:min(64vh,720px);max-height:none;object-fit:contain}
+#trekpic.big button{display:block;position:absolute;right:8px;bottom:8px;min-height:44px;padding:4px 18px;border:0;border-radius:4px;background:#b3341f;color:#fffaf3;font:600 17px Mukta,sans-serif;cursor:pointer}
+#trekpic.big figcaption{padding:0 100px 6px 4px;min-height:44px}
+#walk:has(#who) :is(#trekbar,#trekpic){visibility:hidden}
+.trekking #walk .say{bottom:200px}.trekking #walk .do{bottom:136px}
+@media(max-width:900px){#trekbar{left:8px;right:8px;width:auto;bottom:74px;gap:5px 6px}#trekbar .climb{height:48px}#walk #trekbar p{font-size:14.5px}#trekbar button{padding:4px 11px;font-size:15px}
+.trekking #walk .do{bottom:186px}.trekking #walk .say{bottom:328px;font-size:18px;padding:9px 14px 6px}.trekking #walk .up{bottom:250px}#trekpic{width:150px;top:64px;left:8px}#trekpic figcaption{font-size:15px}#trekpic small{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){#trekpic{transition:none}}
