@@ -279,8 +279,10 @@ const WALK=(()=>{
   const nearStop=()=>you.area!=='ktm'?you.area:CITY.stops().reduce((a,b)=>hypot(b.x-you.x,b.p-you.p)<hypot(a.x-you.x,a.p-you.p)?b:a).id;
   // to any spot in the valley: its streets are fetched and built first, then you stand there
   async function goFar(s,text){const f=s.go?s:null,X=s.x??s[0],P=s.p??s[1];const v=veil(),wait=ms=>new Promise(r=>setTimeout(r,ms));keys.clear();hush();v.classList.add('on');CITY.hold=true;await wait(W.still?0:280);try{let t=performance.now();for(const _ of CITY.fill(X,P))if(performance.now()-t>24){await wait(0);t=performance.now()}}finally{CITY.hold=false}
-    const sure=f||(s.id&&s.size);if(f)s=CITY.stand(f);else if(sure)s=CITY.look(s);
-    if(!on||!city()){v.classList.remove('on');return}if(you.area!=='ktm')shift('ktm');you.drive=null;stand(...(sure?s:CITY.spot([s[0],s[1],s[2]||0])));if(sure&&s[3]&&!you.wheels&&you.as!=='danphe')you.tilt=s[3];if(you.as==='danphe')you.y=floorAt(you.x,you.p)+2.2;if(text)say(text);setTimeout(()=>v.classList.remove('on'),80)}
+    // a temple inside one of the five squares: the square is built before you stand in it
+    const sq=f?.go.sq;if(sq)try{await ready(sq)}catch(e){}
+    const sure=f||(s.id&&s.size),to=sq&&PLACES.has(sq)?sq:'ktm';if(to===sq)s=f.go.see;else if(f)s=sq?[...CITY.M.stop[sq].spot]:CITY.stand(f);else if(sure)s=CITY.look(s);
+    if(!on||!city()){v.classList.remove('on');return}if(you.area!==to)shift(to);you.drive=null;to===sq?put(s[0],s[1],s[2]):stand(...(sure?s:CITY.spot([s[0],s[1],s[2]||0])));if(sure&&s[3]&&!you.wheels&&you.as!=='danphe')you.tilt=s[3];if(you.as==='danphe')you.y=floorAt(you.x,you.p)+2.2;if(text)say(text);setTimeout(()=>v.classList.remove('on'),80)}
   // the search: type a shop, a school, a street or a quarter and stand in front of it
   function findBox(){if(!city()||you.drive||you.ride||!CITY.find)return;keys.clear();ui.list.hidden=true;document.getElementById('who')?.remove();const o=CITY.org(you.area),x=you.x+o.ox,p=you.p+o.op;
     const inp=el('input',{type:'search',placeholder:phone?'Shop, school, street…':'Shop, school, temple, street or quarter',autocomplete:'off',spellcheck:false,enterKeyHint:'go',maxLength:60}),out=el('ol',{}),lead=el('p',{className:'lead'});inp.setAttribute('aria-label','What are you looking for?');inp.setAttribute('autocapitalize','off');lead.setAttribute('role','status');let L=[],n=0,due=0;

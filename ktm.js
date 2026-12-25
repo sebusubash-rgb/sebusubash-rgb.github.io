@@ -601,6 +601,8 @@ CITY.spots=function*(T,w){
   const pairs=(a,x,p)=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i]-x,a[i+1]-p]);return o};
   // the ground of a building: nobody walks through it, no map house and no tree stands in it
   const lots=CITY.lots;lots.clear();const seen=new Set,lot=(P,H,only)=>{const l={P,H,only,b:[min(...P.map(a=>a[0])),max(...P.map(a=>a[0])),min(...P.map(a=>a[1])),max(...P.map(a=>a[1]))]};for(let i=floor((l.b[0]-2)/64);i<=floor((l.b[1]+2)/64);i++)for(let j=floor((l.b[2]-2)/64);j<=floor((l.b[3]+2)/64);j++){const k=ck(i,j);(lots.get(k)||lots.set(k,[]).get(k)).push(l)}return l};
+  // the Taleju temple in Basantapur is so big that the map of houses had blocks of flats on its steps
+  lot([[40.2,30],[65.5,24.4],[70.8,48.5],[45.6,54.1]],14);lot([[39.7,55.3],[72.2,48.4],[73.2,52.9],[40.7,59.8]],6);
   const LOT={};for(const k in RB)if(!/WALL|STAD|MIN|stand/.test(k))LOT[k]=lot(pairs(RB[k][0],0,0),30);const MINS=RB.MIN.map(r=>[r,lot(pairs(r[0],0,0),12)]);
   const QUAD=(()=>{const g=new THREE.BufferGeometry;g.setAttribute('position',new THREE.Float32BufferAttribute([-.5,-.5,0,.5,-.5,0,.5,.5,0,-.5,-.5,0,.5,.5,0,-.5,.5,0],3));g.setAttribute('normal',new THREE.Float32BufferAttribute([0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1],3));return g})(),QT=as(QUAD,N.paint),QP=as(QUAD,N.plaster),
     TRI=(()=>{const g=new THREE.BufferGeometry,z=.5,v=[[-.5,0,z],[.5,0,z],[0,1,z],[.5,0,-z],[-.5,0,-z],[0,1,-z],[.5,0,z],[.5,0,-z],[0,1,-z],[.5,0,z],[0,1,-z],[0,1,z],[-.5,0,-z],[-.5,0,z],[0,1,z],[-.5,0,-z],[0,1,z],[0,1,-z]].flat();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();return g})(),TP=as(TRI,N.plaster),TT=as(TRI,N.tile),
@@ -646,7 +648,7 @@ CITY.spots=function*(T,w){
   const statue=(q,u,v,ry,h=3,k='#5a4a34',o={})=>{const y=q.h(u,v),f=local(q,u,v,y,ry),s=o.s||1.5;f(S_,0,h*.5-.3,0,1.8,h+.6,1.8,o.st||'#e4dccb');f(S_,0,.3,0,3,.8,3,ST);for(const e of[-1,1]){f(SC,e*.12*s,h+.24*s,0,.19*s,.5*s,.21*s,k);f(SD,e*.12*s,h+.03*s,.07*s,.2*s,.12*s,.34*s,k)}f(SC,0,h+.62*s,0,.52*s,.46*s,.36*s,k);f(SC,0,h+.9*s,0,.46*s,.34*s,.32*s,k);f(SD,0,h+1.04*s,0,.64*s,.24*s,.34*s,k);f(SC,0,h+1.15*s,0,.15*s,.14*s,.15*s,k);f(SD,0,h+1.3*s,.01*s,.25*s,.3*s,.28*s,k);f(SC,0,h+1.43*s,-.01*s,.27*s,.14*s,.29*s,k,0,-.1);for(const e of[-1,1]){f(SC,e*.33*s,h+.84*s,0,.14*s,.4*s,.15*s,k,0,0,e*.16);f(SC,e*.33*s,h+.6*s,.1*s,.12*s,.34*s,.13*s,k,0,-.7,e*-.2)}q.round(u,v,1.5,h+3)};
   const say=(q,u,v,label,text,o={})=>q.seat(u,v,{r:3.2,h:2.2,label,say:text,...o});
   // what the lists and the maps call them, and where you stand to see them best
-  const BEST={milhosp:[398,-41,-1.6,.1],norvic:[674,-935,1.15,.27],wtc:[341,-679,.75,.2],soaltee:[-880,-262,-.45,.12],jame:[573,283,.85,.1],silver:[1196,-31,-.3,.3],sabha:[579,-109,.68,.12],chaarkhaal:[1146,108,.9,.06],civilhosp:[1812,-1172,1.3,.15],civil:[361,-333,-1.6,.12],khulla:[543.1,-238.2,1.5,.02],kalimati:[-396,-331,-.62,.1],rising:[693,376,2.6,.22],sherpa:[649.3,385,-.5,.2],jainepal:[872,609,-2.4,.15],dwarika:[2028,58.4,1.95,.12],shanker:[716,945,1.05,.1],bbtangal:[1379,929,.95,.17],marriott:[1064,556,-2.3,.25],newparl:[1100,-262,3.3],museumch:[-985,-14,.35],singha:[932.4,-393.8,1.79],bicc:[1783,-1016,-.3],stadium:[506,-637,-1],president:[1130,1917,3]},SIZE={singha:90,newparl:90,stadium:110,garden:44,tundi:60,museumch:46,buddhapark:40,maitighar:30,shahid:32,chabahil:30,kalmochan:28,buspark:66},MINOR=new Set('telecom tourism milhosp kplaza provident worldbank usemb chaarkhaal cgo akh prestige silver courtnew vp domestic trauma airlines everest army naxalbhagwati ashoke ashoks soaltee civil wtc'.split(' ')),SEE={singha:'Singha Durbar',newparl:'New Parliament',bicc:'Constitution building, Baneshwor',maitighar:'Maitighar Mandala',shahid:'Shahid Gate',tundi:'Tundikhel',stadium:'Dasharath Stadium',tripureshwor:'Tripureshwor Mahadev',kalmochan:'Kalmochan',bhadrakali:'Bhadrakali',jame:'Jame Masjid',garden:'Garden of Dreams',president:"President's house, Shital Niwas",buspark:'New Bus Park',chabahil:'Charumati Stupa, Chabahil',guhyeshwari:'Guhyeshwari',maitidevi:'Maitidevi',naxalbhagwati:'Naxal Bhagawati',setomachh:'Seto Machhindranath',akash:'Akash Bhairab, Indra Chowk',annapurna:'Asan market',kathesimbhu:'Kathesimbhu',shobha:'Shobha Bhagawati',pachali:'Pachali Bhairab',kumbheshwor:'Kumbheshwor, Patan',goldentemple:'Golden Temple, Patan',mahabouddha:'Mahabouddha, Patan',rudravarna:'Rudra Varna, Patan',ratomachh:'Rato Machhindranath, Patan',ashokn:'Ashoka Stupa, north',ashoke:'Ashoka Stupa, east',ashoks:'Ashoka Stupa, south',patandhoka:'Patan Dhoka',museumch:'National Museum',buddhapark:'Buddha Park, Swayambhu',soaltee:'Soaltee Hotel'},sights=CITY.sights=[],sight=(id,name,[x,p],l)=>sights.push({id,name,x,p,minor:MINOR.has(id),size:SIZE[id]||(l?hypot(l.b[1]-l.b[0],l.b[3]-l.b[2]):22),lot:l});
+  const BEST={boudha:[3183,1077,.06,.2],kirtipur:[-1676,-1801,-.59,.1],thimi:[4555.5,-1858.5,-1.5,.2],budhanilkantha:[3216,4829,-2.75,-.2],changu:[7027,777,-1.1,.15],terminal:[2822,-312,1.95,.12],chobhar:[-786,-3022,-.69,.1],taudaha:[-1492,-3659,.8,-.05],bungamati:[-293,-4882,.69,.25],dakshinkali:[-2538,-6470,2.26,.1],suryabinayak:[6777.8,-3039.7,-1.95,.12],gokarna:[4706.5,2304.5,-.74,.18],kopan:[3299,2473,1,.2],chandragiri:[-5372,-1224,.45,.05],nagarkot:[12335,-812,.35,.2],amitabha:[-2606,1329,.2,.15],godavari:[4406,-7017,0,.01],sankhu:[9282,2556,.4,.2],balaju:[-388,1918,.62,-.02],narayanhiti:[722,727,0,.2],zoo:[396.5,-2072,2.32,.08],tric:[526.7,299,-2.58,.15],milhosp:[398,-41,-1.6,.1],norvic:[674,-935,1.15,.27],wtc:[341,-679,.75,.2],soaltee:[-880,-262,-.45,.12],jame:[573,283,.85,.1],silver:[1196,-31,-.3,.3],sabha:[579,-109,.68,.12],chaarkhaal:[1146,108,.9,.06],civilhosp:[1812,-1172,1.3,.15],civil:[361,-333,-1.6,.12],khulla:[543.1,-238.2,1.5,.02],kalimati:[-396,-331,-.62,.1],rising:[693,376,2.6,.22],sherpa:[649.3,385,-.5,.2],jainepal:[872,609,-2.4,.15],dwarika:[2028,58.4,1.95,.12],shanker:[716,945,1.05,.1],bbtangal:[1379,929,.95,.17],marriott:[1064,556,-2.3,.25],newparl:[1100,-262,3.3],museumch:[-985,-14,.35],singha:[932.4,-393.8,1.79],bicc:[1783,-1016,-.3],stadium:[506,-637,-1],president:[1130,1917,3]},SIZE={singha:90,newparl:90,stadium:110,garden:44,tundi:60,museumch:46,buddhapark:40,maitighar:30,shahid:32,chabahil:30,kalmochan:28,buspark:66},MINOR=new Set('telecom tourism milhosp kplaza provident worldbank usemb chaarkhaal cgo akh prestige silver courtnew vp domestic trauma airlines everest army naxalbhagwati ashoke ashoks soaltee civil wtc'.split(' ')),SEE={singha:'Singha Durbar',newparl:'New Parliament',bicc:'Constitution building, Baneshwor',maitighar:'Maitighar Mandala',shahid:'Shahid Gate',tundi:'Tundikhel',stadium:'Dasharath Stadium',tripureshwor:'Tripureshwor Mahadev',kalmochan:'Kalmochan',bhadrakali:'Bhadrakali',jame:'Jame Masjid',garden:'Garden of Dreams',president:"President's house, Shital Niwas",buspark:'New Bus Park',chabahil:'Charumati Stupa, Chabahil',guhyeshwari:'Guhyeshwari',maitidevi:'Maitidevi',naxalbhagwati:'Naxal Bhagawati',setomachh:'Seto Machhindranath',akash:'Akash Bhairab, Indra Chowk',annapurna:'Asan market',kathesimbhu:'Kathesimbhu',shobha:'Shobha Bhagawati',pachali:'Pachali Bhairab',kumbheshwor:'Kumbheshwor, Patan',goldentemple:'Golden Temple, Patan',mahabouddha:'Mahabouddha, Patan',rudravarna:'Rudra Varna, Patan',ratomachh:'Rato Machhindranath, Patan',ashokn:'Ashoka Stupa, north',ashoke:'Ashoka Stupa, east',ashoks:'Ashoka Stupa, south',patandhoka:'Patan Dhoka',museumch:'National Museum',buddhapark:'Buddha Park, Swayambhu',soaltee:'Soaltee Hotel'},sights=CITY.sights=[],sight=(id,name,[x,p],l)=>sights.push({id,name,x,p,minor:MINOR.has(id),size:SIZE[id]||(l?hypot(l.b[1]-l.b[0],l.b[3]-l.b[2]):22),lot:l});
   // stand where you see it whole: some way off, on its street side, nothing in between, room behind you for the camera
   CITY.BEST=BEST;CITY.look=s=>{if((s.known!==undefined||s.wall)&&!BEST[s.id]&&!s.old&&CITY.stand){s={...s,old:true};return CITY.stand({go:s,x:s.x,p:s.p})}const h=CITY.seats[s.id]||[s.x,s.p-s.size*.6-2],D_=clamp(s.size*.5+6,12,46),fa=atan2(h[0]-s.x,h[1]-s.p),free_=(x,p,r)=>CITY.houseAt(x,p,r)<0&&!CITY.lotAt(x,p,r)&&!CITY.shrine(x,p)&&!w.rounds.some(o=>hypot(o[0]-x,o[1]-p)<o[2]+.4);if(BEST[s.id])return[...BEST[s.id]];let B=null;const T_=[mix(s.x,h[0],.75),mix(s.p,h[1],.75)];
     for(let i=0;i<40;i++){const a=i*TAU/40,da=abs(atan2(sin(a-fa),cos(a-fa)));for(const k of[.45,.6,.8,1,1.2,1.5]){const d=k*D_,x=h[0]+sin(a)*d,p=h[1]+cos(a)*d;if(hypot(x-s.x,p-s.p)<s.size*.4||!w.inside(x,p)||!free_(x,p,1.3))continue;let v=da*.5+abs(k-1)*.9+(CITY.roadAt(x,p,.4)?0:.12);const L=hypot(x-T_[0],p-T_[1]),ux=(x-T_[0])/L,up=(p-T_[1])/L;for(const b of[2,4,6])if(!free_(x+ux*b,p+up*b,.7))v+=.5;for(let e=1.5;e<L;e+=1.5){const X=x-ux*e,P=p-up*e;if(CITY.houseAt(X,P,.5)>=0){v+=e<8?3:1.6;break}const l=CITY.lotAt(X,P,0,false);if(l)break}if(!B||v<B.v)B={v,x,p}}}
@@ -1464,15 +1466,90 @@ CITY.life=function*(T,w){
     const KE={shop:'Shop',food:'Restaurant',cafe:'Cafe',bakery:'Bakery',hotel:'Hotel',bar:'Bar',clothes:'Clothes shop',beauty:'Beauty salon',pharmacy:'Pharmacy',clinic:'Clinic',bank:'Bank',mobile:'Phone shop',computer:'Computer shop',hardware:'Hardware shop',furniture:'Furniture shop',school:'School',college:'College',classes:'Classes',travel:'Travel agency',gold:'Jeweller',shoes:'Shoe shop',grocery:'Grocery',books:'Book shop',garage:'Garage',gym:'Gym',photo:'Photo studio',craft:'Handicraft shop',office:'Office',gov:'Public office',dental:'Dentist',party:'Party palace',cinema:'Cinema',glasses:'Optician',wine:'Wine shop',flowers:'Flower shop',hospital:'Hospital',coop:'Cooperative'},
       KK={M:'Shopping centre',S:'Supermarket',H:'Hospital',C:'College',E:'School',G:'Public office',B:'Bank',T:'Hotel',O:'Building',F:'Cinema or theatre',K:'Market',A:'Apartments',L:'Hostel',W:'Works',Y:'Party palace',P:'Monastery',Q:'Embassy or mission',X:'Church',U:'Sport'},KG={s:'School',c:'College',h:'Hospital',m:'Army',i:'Works',r:'Housing',t:'Resort'};
     const SAME={restaurants:'restaurant',food:'restaurant',coffee:'cafe',chemist:'pharmacy',medicine:'pharmacy',doctor:'clinic',mall:'shopping centre',malls:'shopping centre',shopping:'shopping centre',atm:'bank',campus:'college',university:'college',movie:'cinema',movies:'cinema',dentists:'dentist',salon:'beauty salon',jewellery:'jeweller',jewelry:'jeweller',phone:'phone shop',books:'book shop',clothes:'clothes shop',shoes:'shoe shop',gumba:'monastery',mandir:'temple',bus:'bus stop',embassy:'embassy or mission',embassies:'embassy or mission'};
+    // what else people call the famous places
+    const ALT={singha:'Singha Durbar palace|Singh Durbar',bicc:'International Convention Centre|Constituent Assembly|Parliament|Sansad Bhawan|Birendra International Convention Centre|BICC',newparl:'Naya Sansad Bhawan',stadium:'Dasarath Rangasala|Dashrath Stadium|Tripureshwor Stadium',tuth:'Teaching Hospital|TUTH|Maharajgunj Teaching',terminal:'Airport|TIA|Kathmandu Airport|Tribhuvan Airport|International Airport',annapurna:'Asan|Asan Tole|Asan Bazar|Annapurna Temple',mahabouddha:'Maha Bouddha|Temple of a thousand Buddhas',goldentemple:'Hiranya Varna Mahavihar|Kwa Bahal',kumbheshwor:'Kumbheshwar Temple',rudravarna:'Uku Bahal',citycentre:'City Center',garden:'Swapna Bagaicha',bishal:'Bishal Bazaar',buspark:'Gongabu Bus Park|Naya Buspark',chabahil:'Chabahil Stupa|Charumati Vihar',tundi:'Tudikhel',kathesimbhu:'Kathe Swayambhu|Shree Gha',museumch:'Rastriya Sangrahalaya|Chhauni Museum',buddhapark:'Amideva Park|Buddha Amitabha Park|Three big Buddhas',jame:'Jame Mosque|Kashmiri Taquia',president:'Rastrapati Bhawan|Sheetal Niwas',usemb:'US Embassy|American Embassy',britemb:'UK Embassy',tric:'Trichandra College',durbarhs:'Bhanu Secondary School',bir:'Beer Hospital',
+      basantapur:'Kathmandu Durbar Square|Basantapur Durbar Square|Hanuman Dhoka Durbar Square',patan:'Patan Durbar Square|Lalitpur|Mangal Bazar|Mangalbazar',bhaktapur:'Bhaktapur Durbar Square|Bhadgaon|Khwopa',swayambhu:'Swayambhunath|Swayambhunath Stupa|Swayambhu Stupa|Monkey Temple',pashupati:'Pashupatinath Temple|Pashupati|Pashupati Nath|Pashupati Temple',boudha:'Boudha|Boudha Stupa|Bauddha|Baudha|Bouddhanath',kirtipur:'Chilancho Stupa',thimi:'Madhyapur Thimi|Balkumari Temple',budhanilkantha:'Sleeping Vishnu|Budhanilkantha Temple|Narayanthan',changu:'Changu Narayan Temple|Changunarayan',chobhar:'Chobhar Gorge|Adinath Temple|Chovar',taudaha:'Taudaha',bungamati:'Rato Machhindranath of Bungamati',dakshinkali:'Dakshinkali Temple|Dakshin Kali',suryabinayak:'Surya Vinayak|Suryabinayak Temple',gokarna:'Gokarneshwor Mahadev|Gokarna Temple',kopan:'Kopan Gumba',chandragiri:'Chandragiri Hills|Cable car',nagarkot:'View Tower|Nagarkot',amitabha:'White Gumba|Seto Gumba|White Monastery|Druk Amitabha Mountain',godavari:'Botanical Garden|Godawari',sankhu:'Bajrayogini Temple|Vajrayogini',balaju:'Baisdhara|Balaju Park|22 water spouts',narayanhiti:'Narayanhiti Museum|Royal Palace|Narayanhity|Palace Museum',zoo:'Zoo|Central Zoo|Chidiyakhana|Jawalakhel Zoo'};
+    // name | what else it is called | temple or landmark | where you stand and look, measured from the middle of the square
+    const SQ_={basantapur:'Basantapur Durbar Square',patan:'Patan Durbar Square',bhaktapur:'Bhaktapur Durbar Square',swayambhu:'Swayambhu',pashupati:'Pashupatinath'};
+    const INNER={basantapur:[[-28,-25,-.15,.12],`Kumari Ghar, home of the living goddess|कुमारी घर|Kumari Bahal|Kumari Chowk|Living goddess||L|-31.2,-22.5,3.14,.11
+Gaddi Baithak|गद्दी बैठक|Gaddi Durbar||L|-44,-14,1.57,.1
+Basantapur Tower, the nine-storey palace|नौतले दरबार|Nautale Durbar|Nine storey palace||L|29.9,-49.7,0,.28
+Hanuman Dhoka|हनुमान ढोका|Hanumandhoka|Hanuman Dhoka Palace|Hanuman Dhoka Museum||L|17.1,18.3,2.49,.09
+Nasal Chowk|नासल चोक||L|30,3,3.1,.12
+Taleju Temple, Basantapur|तलेजु भवानी मन्दिर|Taleju Bhawani||T|29.6,50,1.96,.25
+Jagannath Temple, Basantapur|जगन्नाथ मन्दिर||T|3.6,18.8,1.18,.19
+Kal Bhairab|कालभैरव|Kaal Bhairav|Kala Bhairava|Black Bhairab||L|-.9,27.7,1.57,.01
+Sweta Bhairab|श्वेत भैरव|Seto Bhairab|White Bhairab||L|-16.5,17.5,2.6,.05
+King Pratap Malla's pillar|प्रताप मल्लको सालिक||L|-11.5,27.5,2.2,.14
+Krishna Temple, Basantapur|कृष्ण मन्दिर|Chyasin Dega||T|.6,34.5,-2.09,.22
+The great bell of Basantapur|ठूलो घण्ट|Taleju Bell|Big Bell||L|-17.6,24,3.14,.12
+Shiva Parvati Temple|शिव पार्वती मन्दिर|Shiva Parbati|Nawa Jogini||T|-34.3,-.8,.52,.2
+Maju Dega|माजु देग|Maju Deval||T|-33.5,-.5,-1.7,.26
+Trailokya Mohan Narayan|त्रैलोक्य मोहन नारायण||T|-35.7,-10.3,-3.01,.22
+Kasthamandap|काष्ठमण्डप|Kastamandap|Maru Sattal|Wooden house||L|-55,-22,-1.7,.18
+Maru Ganesh|मरु गणेश|Ashok Binayak|Ashok Vinayak|Maru Tol||T|-56.5,-13,-.45,.05
+Kageshwar Mahadev|कागेश्वर महादेव|Kakeshwar||T|15.2,44.4,1.57,.2
+Basantapur Dabali|बसन्तपुर डबली||L|2,-50,.2,.02`],patan:[[-8,30,-2.95,.12],`Krishna Mandir, Patan|कृष्ण मन्दिर|Krishna Temple||T|.9,21,-1.57,.26
+Bhimsen Temple, Patan|भीमसेन मन्दिर||T|8.7,47.2,-2.36,.25
+Vishwanath Temple, Patan|विश्वनाथ मन्दिर|Bishwanath||T|4.2,24,-1.24,.24
+Char Narayan Temple|चार नारायण मन्दिर|Jagat Narayan||T|-7.9,10.8,-1.7,.2
+King Yoganarendra Malla's pillar|योगनरेन्द्र मल्लको सालिक||L|-10.6,7.5,3.14,.14
+Hari Shankar Temple|हरिशङ्कर मन्दिर||T|-5.4,-.8,-2.09,.26
+Taleju Bell, Patan|तलेजु घण्ट|Big Bell||L|-17,-11.1,3.14,.09
+Chyasin Dega, the eight-sided Krishna temple|च्यासिन देग||T|-10.7,-20.1,-2.09,.22
+Bhai Dega|भाइ देग||T|-29.2,-2,-2.49,.22
+Patan Museum and its golden gate|पाटन संग्रहालय|Keshav Narayan Chowk||L|-8,12.8,1.75,.1
+Degutale Temple|देगुतले मन्दिर||T|-8.5,3,2.33,.3
+Mul Chowk, Patan|मूल चोक|Ganga and Jamuna||L|1.5,-19.5,3.14,.14
+Sundari Chowk and Tusha Hiti|सुन्दरी चोक|Tusha Hiti|Royal bath of Patan||L|-5.73,-39.13,1.07,-.05
+Manga Hiti|मङ्ग हिटी|Stone spouts||L|7,25,1.96,-.06
+Bhandarkhal garden|भण्डारखाल|Patan palace garden||L|16,-36,3.14,-.06`],bhaktapur:[[-34,17,1.25,.12],`Nyatapola Temple|न्यातपोल|Nyatapol|Five storey temple||T|33.7,-45.1,.26,.28
+Bhairabnath Temple|भैरवनाथ मन्दिर|Bhairavnath||T|31.9,-40.7,1.96,.25
+55 Window Palace|पचपन्न झ्याले दरबार|55 windows|Fifty five window palace||L|-4.6,19.6,-.75,.16
+Golden Gate, Bhaktapur|सुनढोका|Sun Dhoka||L|-20.6,21.6,.12,.1
+Vatsala Durga Temple|वत्सला दुर्गा मन्दिर|Batsala Devi||T|-22,6.5,.39,.22
+Chyasilin Mandap|च्यासिलिं मण्डप||L|-3.6,22.4,-1.96,.19
+Siddhi Lakshmi Temple|सिद्धिलक्ष्मी मन्दिर|Siddhi Laxmi||T|4.5,17.5,0,.19
+Fasidega Temple|फसि देग||T|12.1,23.6,0,.26
+Yaksheshwar Mahadev Temple|यक्षेश्वर महादेव||T|-8.9,12.8,-2.49,.22
+King Bhupatindra Malla's pillar|भूपतीन्द्र मल्लको सालिक||L|-11.5,23.2,-1.7,.2
+National Art Museum, Bhaktapur|राष्ट्रिय कला संग्रहालय|Lion Gate||L|-38,15,-.1,.14
+Ugrachandi and Bhairab|उग्रचण्डी||L|-66,32,0,-.01
+Naga Pokhari, the royal bath|नाग पोखरी|Nag Pokhari||L|-5.55,52.55,.42,-.08
+Taleju Temple, Bhaktapur|तलेजु मन्दिर||T|-28.5,50.5,3.14,.2
+Kedarnath Temple, Bhaktapur|केदारनाथ||T|-51.1,22.1,3.14,.17
+Jagannath Temple, Bhaktapur|जगन्नाथ||T|-62.7,34.8,-2.88,.22
+Rameshwar Temple, Bhaktapur|रामेश्वर||T|-73.6,35.6,-2.75,.12
+Badrinath Temple, Bhaktapur|बद्रीनाथ||T|-74.8,25.5,-2.75,.07
+Taumadhi Square|टौमढी|Taumadi||L|30,-38.5,1.25,.2`],swayambhu:[[17.4,-3,-1.31,.27],`Harati Temple|हारती माता|Ajima|Hariti||T|-10.9,19,3.14,.2
+The golden thunderbolt, Swayambhu|वज्र|Vajra|Dorje||L|14.1,3,3.14,-.01
+Pratappur, Swayambhu|प्रतापपुर||L|12.3,-3.5,-.25,.34
+Anantapur, Swayambhu|अनन्तपुर||L|13,-15.3,-.92,.31
+Shantipur|शान्तिपुर||T|-1.5,37,.15,.13
+Karmaraja monastery, Swayambhu|कर्मराज महाविहार|Karma Raja Mahavihar||L|13.5,11,.6,.12
+World Peace Pond|विश्व शान्ति पोखरी|Shanti Pokhari|Wishing pond||L|-60,52,.2,0
+The 365 steps of Swayambhu|Swayambhu stairs|365 steps|Eastern stairway||L|168.8,-28.5,-1.55,.2
+View over Kathmandu from Swayambhu|Viewpoint||L|15.3,-15.3,2.2,-.05`],pashupati:[[24.7,-23,-.92,.11],`West gate of Pashupatinath|पश्चिम ढोका|Pashupatinath main gate|Golden bull|Nandi||L|-28.3,12.2,1.96,.09
+Pancha Deval|पञ्च देवल|Panch Dewal|Briddhashram||T|-46.67,-60.97,-1.37,.1
+Pandra Shivalaya, the fifteen shrines|पन्ध्र शिवालय||T|20,-31,.6,.05
+Gorakhnath Temple, Pashupati|गोरखनाथ मन्दिर||T|156,-6.7,0,.21
+Kailash hill|कैलाश डाँडा|Kailash Danda||L|-.6,68,3.14,-.05
+Caves of Tilopa and Naropa|तिलोपा नारोपा गुफा||L|38.5,27,.35,.05
+Arya Ghat|आर्यघाट|Aryaghat||L|34,-2,-1.9,-.05
+Bhasmeshwar Ghat|भस्मेश्वर घाट||L|-14.5,-64,.7,-.05
+Mrigasthali, the deer park|मृगस्थली|Slesmantak forest||L|53.9,-57.3,.6,.05
+Evening aarati, Pashupatinath|सन्ध्या आरती|Bagmati Aarti|Sandhya Aarati||L|27.2,-19.9,-.95,.08`]};
     // how many letters differ between two words
     const slip=(a,b)=>{let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]};
     // w: how well known. g: how to get there
-    let B=null,QU=[];const add=(n,k,x,p,w_,g,alt,o)=>{if(n&&B.length<60000)B.push({n,k,x,p,w:w_,g,s:' '+fold(n)+(alt?' '+fold(alt):''),...o})};
+    let B=null,QU=[];const add=(n,k,x,p,w_,g,alt,o)=>{if(n&&B.length<60000){const f=fold(n),l=w_>35&&alt?alt.split('|').map(fold):0;B.push({n,k,x,p,w:w_,g,f:f.length,l,s:' '+f+(alt?' '+(l?l.join(' '):fold(alt)):''),...o})}};
     const quarters=()=>{const J=CITY.letters.J;if(J&&!QU.length)for(const l of(J.q||'').split('\n')){const m=l.match(/^(-?\d+),(-?\d+),(\d),(.*)\|(.*)$/);if(m)QU.push([+m[1],+m[2],+m[3],m[4]||m[5],m[4]?m[5]:''])}return QU};
     CITY.quarter=(x,p,far=900)=>{let b='',bd=1e9;for(const q of quarters()){if(q[2]===3)continue;const d=hypot(q[0]-x,q[1]-p)/(q[2]===2?1.25:1);if(d<bd&&d<far){bd=d;b=q[3]}}return b};
     let going=null;CITY.book=()=>going??=(async()=>{const t0=performance.now();while(!CITY.letters.J&&performance.now()-t0<9000)await new Promise(r=>setTimeout(r,120));B=[];const J=CITY.letters.J,ids=new Map,breath=()=>new Promise(r=>setTimeout(r,0));
-      for(const s of CITY.sights||[]){ids.set(s.id,s);add(s.name,s.known!==undefined&&CITY.KN?KK[CITY.KN[s.known].k]||'Landmark':'Landmark',s.x,s.p,s.minor?46:60,s,s.known!==undefined&&CITY.KN?CITY.KN[s.known].ne:'')}
-      for(const s of CITY.stops())if(!ids.has(s.id)){const a=s.at||[s.x,s.p];const q=CITY.IDS.includes(s.id);add(s.name,q?'Landmark':'Bus stop and quarter',a[0],a[1],q?60:52,{stop:s.id,at:s.spot||a})}
+      for(const s of CITY.sights||[]){ids.set(s.id,s);add(s.name,s.known!==undefined&&CITY.KN?KK[CITY.KN[s.known].k]||'Landmark':'Landmark',s.x,s.p,s.minor?46:60,s,[s.known!==undefined&&CITY.KN&&CITY.KN[s.known].ne,ALT[s.id]].filter(Boolean).join('|'))}
+      for(const s of CITY.stops())if(!ids.has(s.id)){if(s.id==='airport'&&ids.has('terminal'))continue;const a=s.at||[s.x,s.p],q=INNER[s.id],b=CITY.BEST[s.id];if(!q){add(s.name,b?'Landmark':'Bus stop and quarter',a[0],a[1],b?60:52,{stop:s.id,at:s.spot||a},ALT[s.id]);continue}
+        const o=CITY.org(s.id),z=c=>[o.ox+c[0],o.op+c[1]];add(s.name,'Landmark',...z(q[0]),66,{sq:s.id,see:q[0]},ALT[s.id]);
+        for(const l of q[1].split('\n')){const[n,t]=l.split('||'),[k,c]=t.split('|'),[m,...e]=n.split('|'),v=c.split(',').map(Number);add(m,k==='T'?'Temple':'Landmark',...z(v),k==='T'?59:58,{sq:s.id,see:v},e.join('|'))}}
       for(const b of CITY.KN||[])if(!b.star&&(b.en||b.ne))add(b.en||b.ne,KK[b.k]||'Building',b.x,b.p,26,{kn:b.i},b.en?b.ne:'');
       if(!B.some(b=>b.s.includes(' dharahara')))add('Dharahara tower','Landmark',284,-254,60,{at:[282,-262],n:[-.2,-1]},'धरहरा Bhimsen tower');add('Ghantaghar, the clock tower','Landmark',563,206,58,{at:[563,203],n:[0,-1]},'घण्टाघर');add('Rani Pokhari','Landmark',494,228,58,{at:[505,225],n:[1,-.3]},'रानीपोखरी queens pond');
       for(const g of CITY.GR||[])add(g[0],KG[g[1]]||'Place',g[2],g[3],24,{at:[g[2],g[3]],n:[g[4],g[5]]});await breath();
@@ -1488,13 +1565,13 @@ CITY.life=function*(T,w){
         for(const b of B){b.kf??=fold(b.k);
           // a kind of place: the nearest ones come first
           if(b.kf===one||b.kf.startsWith(one+' ')||b.kf===q){R.push([92-min(60,far_(b)/70)+min(10,b.w/5),b]);continue}
-          let v=hit(b,b.s);if(!v&&j.length>3&&b.s.replace(/ /g,'').includes(j))v=1.6;let r=0;if(v){const s=b.s.slice(1);r=v*8+(s===q?46:s.startsWith(q+' ')?30:s.startsWith(q)?24:0)}else{const k=' '+b.kf;if(b.k&&hit(b,k)>=2)r=4;else if(w_.length>1&&w_.some(a=>k.includes(' '+a))&&hit(b,b.s+k))r=12;else continue}R.push([r+b.w-min(16,far_(b)/700),b])}
+          let v=hit(b,b.s),z=0;const s=b.s.slice(1),A_=b.l||[];if(v)z=b.f===q.length&&s.startsWith(q)||A_.includes(q)?b.w<20?22:46:s.startsWith(q+' ')||A_.some(a=>a.startsWith(q+' '))?30:s.startsWith(q)||A_.some(a=>a.startsWith(q))?24:0;else if(j.length>3){const c=s.replace(/ /g,'');if(c.includes(j)){v=1.6;if(s.slice(0,b.f).replace(/ /g,'')===j||A_.some(a=>a.replace(/ /g,'')===j)){v=3;z=b.w<20?22:46}}}let r=0;if(v)r=v*8+z;else{const k=' '+b.kf;if(b.k&&hit(b,k)>=2)r=4;else if(w_.length>1&&w_.some(a=>k.includes(' '+a))&&hit(b,b.s+k))r=12;else continue}R.push([r+b.w-min(16,far_(b)/700),b])}
         // spelled another way (Baneshwor, Baneshwar): compare the bones. Quarters, streets and landmarks always, shops only when little was found
-        if(j.length>3){const K=bone(q).split(' ').filter(a=>a.length>1),few=R.length<8,had=new Set(R.map(r=>r[1]));if(K.length&&K.join('').length>2)for(const b of B){if(!few&&b.w<16||had.has(b))continue;const s=b.b??=' '+bone(b.s.slice(1));if(K.every(a=>s.includes(' '+a)))R.push([b.w-6+(s.slice(1)===K.join(' ')?b.w>=16?42:20:0)-min(16,far_(b)/700),b])}
+        if(j.length>3){const K=bone(q).split(' ').filter(a=>a.length>1),J_=bone(j),few=R.length<8,had=new Set(R.map(r=>r[1]));if(K.length&&K.join('').length>2)for(const b of B){if(!few&&b.w<16||had.has(b))continue;const s=b.b??=' '+bone(b.s.slice(1));if(K.every(a=>s.includes(' '+a))||J_.length>2&&s.includes(' '+J_+' ')){const e=b.c??=[bone(b.s.slice(1,1+b.f)),...(b.l||[]).map(bone)];R.push([b.w-6+(e.includes(K.join(' '))||e.includes(J_)?b.w>=20?50:20:0)-min(16,far_(b)/700),b])}}
           // a slip of the finger: one letter wrong, missing or too many
           if(!R.length)for(const b of B){let v=0;const W_=b.s.slice(1).split(' ');for(const a of w_){let h=9;for(const c of W_)if(abs(c.length-a.length)<2){const d=slip(a,c);if(d<h)h=d}if(h>(a.length>6?2:a.length>3?1:0)){v=-1;break}v+=h}if(v>=0)R.push([b.w-v*6-min(16,far_(b)/700),b])}}
-        R.sort((a,b)=>b[0]-a[0]);for(const[,b]of R){if(l.some(a=>a.s===b.s&&hypot(a.x-b.x,a.p-b.p)<(a.k===b.k?b.k==='Street'?1500:b.k==='Bus stop'?400:40:b.w<16&&a.w<16?25:0)))continue;l.push(b);if(l.length>=n)break}}
-      return l.map(b=>{const d=far_(b),u=CITY.quarter(b.x,b.p);return{name:b.n,kind:b.k,where:u&&u!==b.n?u:'',far:d<950?Math.max(10,Math.round(d/10)*10)+' m':(d/1000).toFixed(d<9950?1:0)+' km',go:b.g,x:b.x,p:b.p}})};
+        R.sort((a,b)=>b[0]-a[0]);for(const[,b]of R){if(l.some(a=>a.n===b.n&&a.w>43&&b.w>35&&b.w<45&&hypot(a.x-b.x,a.p-b.p)<600||a.s===b.s&&hypot(a.x-b.x,a.p-b.p)<(a.k===b.k?b.k==='Street'?1500:b.k==='Bus stop'?400:40:b.w<16&&a.w<16?25:0)))continue;l.push(b);if(l.length>=n)break}}
+      return l.map(b=>{const d=far_(b),u=b.g.sq?SQ_[b.g.sq]:CITY.quarter(b.x,b.p);return{name:b.n,kind:b.k,where:u&&u!==b.n?u:'',far:d<950?Math.max(10,Math.round(d/10)*10)+' m':(d/1000).toFixed(d<9950?1:0)+' km',go:b.g,x:b.x,p:b.p}})};
     CITY.count=()=>B?B.length:0;
     CITY.names_=()=>B.filter(b=>b.g.sign);
     CITY.probe=(x,p,n)=>{let b=-1;for(let r=0;r<6&&b<0;r++)b=houseAt(x,p,r);if(b<0)return'no house';const L_=[M.l[b],M.b[b],M.f[b],M.k[b]],sd=M.k[b]&3,c=M.c[b],s=M.s[b],nx=sd===0?s:sd===1?c:sd===2?-s:-c,np=sd===0?-c:sd===1?s:sd===2?c:-s,off=(sd%2?M.l[b]:M.b[b])/2,X=M.x[b]+nx*(off+.45),P=M.p[b]+np*(off+.45),nb=houseAt(X,P),l=[];for(const[k,c]of near)for(const z of c.names||[])if((M.nm.get(b)||[]).some(v=>v.t===z.v.t))l.push(z.v.t);return{i:b,nm:(M.nm.get(b)||[]).map(v=>v.t+':'+v.k),size:L_.map(v=>+v.toFixed(1)),front:[nb,nb>=0?M.f[nb]:0],boards:l,lot:CITY.lotAt(M.x[b],M.p[b],0,true)?.n,known:!!CITY.KN?.length}};
@@ -1515,6 +1592,8 @@ CITY.life=function*(T,w){
               v+=(1-seen)*3.2;if(!B||v<B[4]){const rise=y0+hi*.52-ey;B=[x,p,atan2(-ux,-up),clamp(atan2(rise,d)*.8,-.12,.3),v,seen]}}}
           return B},
         known=(b,pin_)=>{const A=b.R[0][b.fr],E=b.R[0][(b.fr+1)%b.R[0].length],t=atan2(E[1]-A[1],E[0]-A[0]),X=(A[0]+E[0])/2,P=(A[1]+E[1])/2,z=view(b.R[0],b.o?.H||5,b.fr,b.on),d=b.door;if(pin_&&(!d||z?.[5]>.45))pin(X+sin(t)*.9,P-cos(t)*.9,H0(X,P)+min((b.o?.H||5)+.2,4.8));if(z&&(z[5]>.25||!d))return z;if(!d)return null;if(pin_)pin(d[0],d[1],H0(d[0],d[1])+4);return face_(d[0],d[1],atan2(d[2],d[3]),8,1.2)};
+      if(g.sq){const o=CITY.org(g.sq);return[g.see[0]+o.ox,g.see[1]+o.op,g.see[2],g.see[3]]}
+      if(g.stop&&CITY.BEST[g.stop])return[...CITY.BEST[g.stop]];
       if(g.known!==undefined)return CITY.BEST[g.id]?CITY.look(g):known(CITY.KN[g.known])||CITY.look(g);
       if(g.wall){const z=!CITY.BEST[g.id]&&view(g.lot.P,g.H,g.wall);return z||CITY.look(g)}
       if(g.size&&g.id)return CITY.look(g);
