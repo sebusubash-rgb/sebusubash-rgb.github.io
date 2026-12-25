@@ -202,7 +202,9 @@ const PLACES=(()=>{
   const made={},make_={square};
   // Building a place takes a while. prepare() does it in small steps with a breath in between, so the page never stands still. get() finishes at once.
   const half={},run=(id)=>half[id]??=(()=>{const g=make_[id]();return g&&g.next?g:function*(){return g}()})(),ready=(id,w)=>{if(CITY.on&&CITY.has(id)&&w.city!==false)CITY.join(id,w);return made[id]=w},get=id=>{if(made[id])return made[id];const g=run(id);let r;while(!(r=g.next()).done);delete half[id];return ready(id,r.value)};
-  const ways={},prepare=id=>ways[id]??=(async()=>{if(!make_[id])return;const map=window.TREK?.load(id);if(map)try{await map}catch(e){delete ways[id];throw e} // the long walks bring their own map
+  // the places away from Kathmandu are only loaded when somebody goes there
+  const FILES={gosaikunda:['gosaidata.js','gosaikunda.js'],pokhara:['pokdata.js','pokhara.js'],lumbini:['lumdata.js','lumbini.js'],tilicho:['tildata.js','tilicho.js'],namche:['khumbu.js','namdata.js','namche.js']};
+  const ways={},prepare=id=>ways[id]??=(async()=>{if(!make_[id]&&FILES[id])try{await line(FILES[id])}catch(e){delete ways[id];throw e}if(!make_[id])return;const map=window.TREK?.load(id);if(map)try{await map}catch(e){delete ways[id];throw e} // the long walks bring their own map
     // the five squares and the streets between them are one city: its map comes first, then the streets, then the square
     if((id==='ktm'||CITY.IDS.includes(id))&&await CITY.load()&&id!=='ktm')await prepare('ktm');let t=performance.now();const door=new MessageChannel,breath=()=>new Promise(r=>{door.port1.onmessage=r;door.port2.postMessage(0)}),pause=async()=>{if(performance.now()-t>(window.RESTING?26:10)){await breath();t=performance.now()}};
     await breath();t=performance.now();const g=made[id]?null:run(id);while(g&&!made[id]){const r=g.next();if(r.done){made[id]||ready(id,r.value);delete half[id];break}await pause()}
