@@ -150,7 +150,7 @@ const VISITS=[
   {id:'tea',name:'Milk tea',place:'With Subash',color:'#a8641a',shape:'round',line:'Sit on the bench at the tea house'},
   {id:'basantapur',name:'Basantapur',place:'Kathmandu',color:'#8f2f22',shape:'box',line:'The old royal square'},
   {id:'patan',name:'Patan',place:'Lalitpur',color:'#6d5a4c',shape:'box',line:'Krishna Mandir and the golden gate'},
-  {id:'ktm',name:'Kathmandu streets',place:'Kathmandu valley',color:'#8a5a34',shape:'box',line:'The real roads between the five squares, on foot, by bus or by motorbike'},
+  {id:'ktm',name:'Kathmandu valley',place:'The whole valley',color:'#8a5a34',shape:'box',line:'The whole valley on its real roads, from Thankot to Nagarkot, on foot, by bus, by motorbike or by cable car'},
   {id:'bhaktapur',name:'Bhaktapur',place:'Bhaktapur',color:'#a04a28',shape:'box',line:'Nyatapola and the 55 windows'},
   {id:'square',name:'Old temples',place:'Patan and Bhaktapur',color:'#8f3d22',shape:'box',line:'Krishna Mandir and the five roofs'},
   {id:'swayambhu',name:'Swayambhu',place:'365 steps',color:'#a86f0c',shape:'round',line:'The stupa with the eyes'},
