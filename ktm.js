@@ -138,7 +138,7 @@ const CITY=(()=>{
   // the house at one spot, or -1. r: how much room somebody needs
   const houseAt=(x,p,r=0)=>{for(const i of net16(floor(x/16)*4096+floor(p/16))){const u=x-M.x[i],v=p-M.p[i],c=M.c[i],s=M.s[i];if(abs(u*c+v*s)<M.l[i]/2+r&&abs(v*c-u*s)<M.b[i]/2+r)return i}return -1};
   const tall=i=>M.f[i]*2.75*K+.25,push=(x,p,r)=>{for(let n=0;n<3;n++){let hit=false;for(const i of net16(floor(x/16)*4096+floor(p/16))){const u=x-M.x[i],v=p-M.p[i],c=M.c[i],s=M.s[i],a=u*c+v*s,b=v*c-u*s,A=M.l[i]/2+r-abs(a),B=M.b[i]/2+r-abs(b);if(A>0&&B>0){hit=true;if(A<B){const d=a<0?-A:A;x+=c*d;p+=s*d}else{const d=b<0?-B:B;x-=s*d;p+=c*d}}}if(!hit)break}return[x,p]};
-  const dry=(x,p)=>!wetBy(x,p)||shore(x,p)[0]>.7||!!roadAt(x,p,-.25);
+  const dry=(x,p)=>!wetBy(x,p)||shore(x,p)[0]>.7||!!roadAt(x,p,-.25)||!!CITY.decks?.some(d=>seg([d[0],d[1]],[d[2],d[3]],x,p)<d[4]);
   let told=0;const reach=(x,p)=>x>D.box[0]+40&&x<D.box[2]-40&&p>D.box[1]+40&&p<D.box[3]-40;
   // outlines of the landmarks (ring1.js). r: how much room somebody needs
   const lots=new Map,lotAt=(x,p,r=0,all=true)=>{for(const l of lots.get(floor(x/64)*4096+floor(p/64))||[]){if(all?l.soft:l.only)continue;const b=l.b;if(x<b[0]-r||x>b[1]+r||p<b[2]-r||p>b[3]+r)continue;const P=l.P;let q=false,d=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,c]=P[i],[e,f]=P[j];if((c>p)!==(f>p)&&x<(e-a)*(p-c)/(f-c)+a)q=!q;if(r){const t=clamp(((x-a)*(e-a)+(p-c)*(f-c))/((e-a)**2+(f-c)**2||1));d=min(d,hypot(x-a-t*(e-a),p-c-t*(f-c)))}}if(q||d<r)return l}return null},
@@ -1991,7 +1991,7 @@ gate(q,gs[0],gs[1],0,{w:6});gate(q,ge[0],ge[1],1.4,{w:6});const z=[gw[0]-3.4,gw[
   Object.assign(BEST,{gokarna:eye(GKW,-3.6,13.4,.4,0,.24),adinath:eye(ADW,-5.7,6.9,.3,1.4,.26)});
   // ---------- the gorge of Chobhar: rock on both sides of the river, the iron bridge that came from Aberdeen in 1903, and Jal Binayak, the Ganesh at the water
   const JBC=[-806.5,-2999],JBT=-.494,JBW=frame(...JBC,JBT),JBR=[wing([-803.9,-3008.2],[-814.2,-3003.9],2.4,{fl:1,rh:1}),wing([-797.5,-2994.6],[-805.1,-3011.2],3.8,{fl:2,gate:[[8.4,1.9]]})],
-    GOL=[[-763.4,-2940.6],[-747.8,-2919.2],[-744.8,-2907.2],[-746.5,-2897.3],[-745.9,-2888.5],[-738.6,-2877.1]],GOR=[[-706,-2876],[-711.8,-2883.4],[-720.7,-2889.4],[-731.6,-2900.1],[-742.8,-2926.6],[-752.7,-2940],[-757.2,-2944.1]],BRA=[-779.6,-2954.4],BRB=[-760.2,-2967.9];
+    GOL=[[-763.4,-2940.6],[-747.8,-2919.2],[-744.8,-2907.2],[-746.5,-2897.3],[-745.9,-2888.5],[-738.6,-2877.1]],GOR=[[-706,-2876],[-711.8,-2883.4],[-720.7,-2889.4],[-731.6,-2900.1],[-742.8,-2926.6],[-752.7,-2940],[-757.2,-2944.1]],BRA=[-779.3,-2954],BRB=[-759.9,-2967.5];(CITY.decks??=[]).push([-782,-2952.1,-757.2,-2969.4,.72]);
   lot([JBW(-3.4,-3.6),JBW(-3.4,3.6),JBW(3.4,3.6),JBW(3.4,-3.6)],12);CITY.glade.push([-806,-3001,12],[-772,-2961,10],[-752,-2925,9],[-745,-2905,9],[-735,-2890,10]);PLAZA.push([JBW(-5.6,-4.6),JBW(-5.6,6.9),JBW(5.4,6.9),JBW(5.4,-4.6)]);
   mark('jalbinayak',JBC,900,function*(q){const U=x=>x-q.x,V_=p=>p-q.p,to=(a,c)=>{const z=JBW(a,c);return[U(z[0]),V_(z[1])]};laid(q,[JBW(-5.6,-4.6),JBW(-5.6,6.9),JBW(5.4,6.9),JBW(5.4,-4.6)],'#a5694c',.05,3);for(const z of JBR)sattal(q,z);yield;
     const T0=dewal(q,0,0,JBT,6.6,{n:3,steps:2,door:2,gold:[1,2],rib:true}),f=T0.f,y=T0.y;yield;for(let i=0;i<3;i++)f(S_,0,.02+i*.24,4.1-i*.34,1.8,.32,.42,i%2?STN:STD);for(const e of[-1,1]){beast(f,e*1.2,.02,4,.6,'elephant');q.round(...f.xy(e*1.2,4),.5,1.6)}f(as(lb,N.rubble),0,T0.b+.5,1.9,.9,1,.5,'#c4481e');f(as(lb,N.paint),0,T0.b+.75,2.12,.2,.2,.08,'#f6c12c');garland(f,[-.5,T0.b+1,2.1],[.5,T0.b+1,2.1],.3,8);
