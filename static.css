@@ -6,6 +6,7 @@ body.still{background:var(--paper)}
 .guide h2{font-size:29px;margin-bottom:6px}.guide section>p{margin-bottom:12px}
 .wish h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:8px}
 #page>section>h2:not(.big){font-size:32px;margin-bottom:6px}#page>section>.big{margin-bottom:14px}
+.intro{font-size:clamp(18px,1.8vw,21px);max-width:62ch}
 .crumbs{color:var(--soft);margin-bottom:-22px}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .pics a{display:block;border-radius:4px;overflow:hidden;background:var(--line)}.pics.real a img{aspect-ratio:16/9;border-radius:0}.pics.mixed a img{aspect-ratio:var(--r);border-radius:0}

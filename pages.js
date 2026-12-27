@@ -5,8 +5,10 @@
 // These can be added to any hike, and show up on its page as soon as they are filled in:
 // looked:true says on the page that the facts were looked up and the own story is missing: remove it once the words are Subash's own.
 //   km:'12 km', climb:'900 m', time:'5 hours', cost:[['Train','€ 29'],['Lunch','€ 14']] or 'a few words', there:'How to get there', route:'The way, step by step' or ['Day 1','Day 2'], wish:['What went wrong']
+// title and intro: the page heading and first sentence, in the words people type into Google. name stays the short name for cards, stamps and maps
 const HIKES=[
-  {id:'gosaikunda',land:'nepal',name:'Gosaikunda',place:'Rasuwa',where:'Rasuwa, Nepal',when:'August 2022',short:'August 2022',lon:85.4155,lat:28.0833,az:.1,color:'#3a4f8f',shape:'round',sure:true,visit:'gosaikunda',
+  {id:'gosaikunda',title:'Gosaikunda trek from Dhunche',intro:'The Gosaikunda trek from Kathmandu took me 3 days, alone and by bus: a bus to Dhunche, then on foot past Chandanbari and Lauribinayak to the lake at 4,380 m. The whole trip cost about Rs 3,500.',
+   land:'nepal',name:'Gosaikunda',place:'Rasuwa',where:'Rasuwa, Nepal',when:'August 2022',short:'August 2022',lon:85.4155,lat:28.0833,az:.1,color:'#3a4f8f',shape:'round',sure:true,visit:'gosaikunda',
    trek:['walkgosaikunda','Walk the whole trail in 3D','All 17 km from Dhunche to the lake, with the real climb, my photos along the way, and a door to the lake at the end.'],km:['17 km','One way, on the map'],climb:['2,500 m','Up from Dhunche, on the map'],
    height:['4,380 m','Height of the lake'],lead:'Clouds, cold water and a holy lake, in the middle of the monsoon.',
    // Subash's own words, tidied. Dhunche looked up (the bus from Machhapokhari ends there). Dhimsa confirmed. Lauribinayak or the hotel just above it, not sure, so the page says around
@@ -18,7 +20,8 @@ const HIKES=[
    fact:'The lake is holy to Shiva. Around the full moon in August, pilgrims walk all the way up to bathe in it.',
    dir:'hikes/gosaikunda-',still:'phone-28',face:'phone-28',
    pics:[['phone-28','The lake under the clouds',1.33],['phone-39','A trident wrapped in cloth, standing in the holy water',.75],['phone-17','Waterfalls running down into a lake',1.33],['phone-18','A stone shrine on the hill',.75],['phone-21','With a walking stick by the water',1.35],['phone-22','Wind on the water',1.33],['phone-42','Hotel Tibet, with wifi',.75],['phone-15','A river in the forest',.75],['phone-48','Green hills and a long waterfall',.75],['phone-55','A town on the road',1.33]],clips:[]},
-  {id:'amayangri',land:'nepal',name:'Ama Yangri',place:'Sindhupalchok',where:'Helambu, Sindhupalchok, Nepal',when:'26 January 2025',short:'26 Jan 2025',lon:85.5697,lat:28.0147,az:.1,color:'#b3341f',shape:'six',sure:true,
+  {id:'amayangri',title:'Ama Yangri trek from Kathmandu',intro:'How I did the Ama Yangri trek (3,771 m) in Helambu: by motorbike from Kathmandu through Melamchi, one night in a tent at the base camp above Tarkeghyang, and 1.5 to 2 hours up for the sunrise. About Rs 2,500 each.',
+   land:'nepal',name:'Ama Yangri',place:'Sindhupalchok',where:'Helambu, Sindhupalchok, Nepal',when:'26 January 2025',short:'26 Jan 2025',lon:85.5697,lat:28.0147,az:.1,color:'#b3341f',shape:'six',sure:true,
    height:['3,771 m','Height of the top'],trek:['walkamayangri','Walk the whole way up in 3D','From Tarkeghyang past the base camp to the golden tower, 3.9 km. I slept at the base camp and walked only the second half, 2 km. You can start at 4 in the morning like I did.'],km:['2 km','Base camp to the top, on the map'],climb:['590 m','From the base camp, on the map'],fact:'The Hyolmo people of Helambu see Ama Yangri as a guardian who protects the valley.',
    lead:'Sunrise over a sea of clouds, on a hilltop full of prayer flags.',
    // Subash's own words, tidied. Rs = Nepali rupees. Base camp and Tarkeghyang were looked up on Subash's word: the tent price and the walk fit the base camp
@@ -30,7 +33,8 @@ const HIKES=[
    dir:'hikes/',still:'amayangri-wide-04',face:'nepal-jan2025-phone-06',beside:['amayangri-wide-12','The first colour over the clouds'],upright:['amayangri-a075-105','The golden tower and the wind in the flags'],
    pics:[['nepal-jan2025-phone-12','Before sunrise',.75],['nepal-jan2025-phone-08','The sun comes up over the clouds',.75],['amayangri-wide-08','Watching it rise'],['amayangri-a075-127','The golden tower on the top',.5625],['nepal-jan2025-phone-02','Looking up at the tower',.75],['nepal-jan2025-phone-06','Prayer flags and the high mountains',1.33],['amayangri-wide-04','Just below the top'],['nepal-jan2025-phone-05','Morning light',.75],['amayangri-wide-05','Morning sun on the top'],['amayangri-snap-154','Hundreds of strings of flags',.5625],['amayangri-a080-048','Clouds filling the valley',.75]],
    clips:[]},
-  {id:'sailung',land:'nepal',name:'Sailung',place:'Dolakha',where:'Dolakha and Ramechhap, Nepal',when:'15 to 16 June 2025',short:'June 2025',lon:85.9743,lat:27.5614,az:.1,color:'#2c6e49',shape:'box',sure:true,
+  {id:'sailung',title:'Sailung from Kathmandu by motorbike',intro:'A 2 day trip to Sailung (3,146 m) in Dolakha: 4 hours by motorbike from Kathmandu to Kharidhunga, a night in a hotel there, and 2 more hours to Sailung the next morning. About Rs 2,500 per person.',
+   land:'nepal',name:'Sailung',place:'Dolakha',where:'Dolakha and Ramechhap, Nepal',when:'15 to 16 June 2025',short:'June 2025',lon:85.9743,lat:27.5614,az:.1,color:'#2c6e49',shape:'box',sure:true,
    height:['3,146 m','Height of the top'],trek:['walksailung','Ride and walk the whole way in 3D','From the lake at Kharidhunga through Mude and Sailung village to the top, 26 km. You start on a motorbike.'],km:['26 km','Kharidhunga to the top, on the map'],fact:'The name comes from the Tamang language: sai means a hundred, and lung means hills.',
    lead:'Round green hills, prayer flags and low clouds, just as the rain season starts.',
    // Subash's own words, tidied. Kharidhunga, the film city and the wall were looked up
@@ -42,7 +46,8 @@ const HIKES=[
    dir:'hikes/sailung-',films:[['film-1','My film from 15 June 2025'],['film-2','My film from 16 June 2025']],still:'phone-076',face:'e3-009',
    pics:[['phone-076','On the green hills',1.33],['phone-053','Arms open to the hills',.75],['e4-142','The path between the hills'],['phone-008','Under the prayer flags',.75],['phone-102','Clouds coming over the forest',.75],['e4-187','A white stupa in the fog'],['e3-041','Stone steps up to a small stupa'],['e3-009','Three stone towers and prayer flags'],['phone-098','By the pond in the forest',.75],['e3-342','A stream in the forest'],['phone-038','A break in the grass',.75],['e3-372','The last light on the lake']],
    clips:[]},
-  {id:'catania',land:'sicily',city:true,name:'Catania',place:'Sicily',where:'On the east coast of Sicily, Italy',when:'9 to 11 November 2026',short:'9 Nov 2026',lon:15.087,lat:37.5025,az:.3,color:'#8f3d22',shape:'box',sure:true, // place read off the footage: Porta Garibaldi, the cathedral, the Roman theatre; dates from the camera
+  {id:'catania',title:'Catania in 3 days, by bike',intro:'What to see in Catania in 3 days: the Roman theatre, the cathedral, the fish market, and the bike lane to the Plaia beach, with ticket prices and the airport bus.',
+   land:'sicily',city:true,name:'Catania',place:'Sicily',where:'On the east coast of Sicily, Italy',when:'9 to 11 November 2026',short:'9 Nov 2026',lon:15.087,lat:37.5025,az:.3,color:'#8f3d22',shape:'box',sure:true, // place read off the footage: Porta Garibaldi, the cathedral, the Roman theatre; dates from the camera
    lead:'By bike to the sea, black lava stone, and a Roman theatre between the houses.',
    fact:'The mountain behind the city is Etna, a volcano about 3,400 m high. Its summit is only about 30 km away, and the black stone you see all over the city is its lava.',
    // Looked up December 2026 (airport bus: AMTS; tickets: the archaeological park's own list; bike lane: opened January 2025). Subash's own story is missing
@@ -54,7 +59,8 @@ const HIKES=[
    dir:'hikes/sicily-',hero:'ride',face:'2743-32',
    pics:[['wide-11','At the beach'],['2743-32','Porta Garibaldi, a gate in black and white stripes'],['2741-39','The Roman theatre, with houses built right against it'],['phone-10','The bike, on the beach'],['ride-boardwalk','Over the wooden path on the beach'],['2775-61','Sand and waves'],['2756-05','The cathedral of Sant\'Agata'],['2757-27','Two horses on the Piazza Università'],['2780-74','By bike past the cathedral'],['2724-06','Breakfast'],['2751-50','A street in the old town'],['2736-09','The green door above the theatre'],['2778-38','On the bike lane'],['2744-09','Porta Garibaldi from close up'],['2762-61','The sea, with the sun in the picture'],['2723-49','The university, lit up at night'],['2792-24','The fish market in the evening'],['2791-09','What is left of the Roman amphitheatre, at night'],['phone-09','Pizza'],['phone-08','Pasta'],['2714-10','The plane, in the rain']],
    clips:[['2739','The Roman theatre'],['2783','Riding through the city in the evening'],['2788','The Piazza Università at night'],['2762','Waves on the beach']]},
-  {id:'soinsee',land:'alps',name:'Soinsee',place:'Mangfall Mountains',where:'Mangfall Mountains, Germany',near:'Bayrischzell',when:'15 September 2026',short:'15 Sep 2026',lon:11.955,lat:47.6506,az:-.4,color:'#2c6e49',shape:'round',sure:true,
+  {id:'soinsee',title:'Soinsee hike from Geitau',intro:'The usual Soinsee hike starts in Geitau near Bayrischzell: about 14 km there and back, 4 to 5 hours, with a free car park and a train from Munich.',
+   land:'alps',name:'Soinsee',place:'Mangfall Mountains',where:'Mangfall Mountains, Germany',near:'Bayrischzell',when:'15 September 2026',short:'15 Sep 2026',lon:11.955,lat:47.6506,az:-.4,color:'#2c6e49',shape:'round',sure:true,
    height:['1,458 m','Height of the lake'],lead:'Blue sky, a gravel road through the forest, and a clear green lake at the end.',
    fact:'It is a small lake of about five hectares, and you can only get there on foot or by bike.',
    // Looked up December 2026: usual way from Geitau (komoot, gpswandern, mtbsepp, Bavarian lakes administration). Where Subash started is not known
@@ -66,7 +72,8 @@ const HIKES=[
    dir:'hikes/soinsee-',hero:'2668',face:'2668-15',
    pics:[['2668-15','Sun on the clear water'],['2665-45','The path along the shore'],['2652-28','Early light in the forest'],['2662-10','Coming out of the trees'],['2680-33','One tree at the bend'],['2683-30','The flat valley at the bottom']],
    clips:[['2665','Walking up to the lake'],['2680','The road back down']]},
-  {id:'seebensee',land:'alps',name:'Seebensee',place:'Tyrol',where:'Mieming Range, Tyrol, Austria',near:'Ehrwald',when:'18 August 2026',short:'18 Aug 2026',lon:10.9342,lat:47.3683,az:.35,color:'#3a4f8f',shape:'six',sure:true,
+  {id:'seebensee',title:'Seebensee hike from Ehrwald',intro:'The Seebensee hike starts at the Ehrwalder Almbahn. There is an easy way over the Ehrwalder Alm and a steep one, the Hoher Gang, which I took. You can get there by train from Munich.',
+   land:'alps',name:'Seebensee',place:'Tyrol',where:'Mieming Range, Tyrol, Austria',near:'Ehrwald',when:'18 August 2026',short:'18 Aug 2026',lon:10.9342,lat:47.3683,az:.35,color:'#3a4f8f',shape:'six',sure:true,
    height:['1,657 m','Height of the lake'],lead:'Green water in a bowl of grey rock, on a day full of clouds.',
    // Subash's own post, without the hashtags. Checked: the Deutschlandticket counts for trips from Germany to Ehrwald
    time:['About 2 hours','Train from Munich'],
@@ -77,7 +84,8 @@ const HIKES=[
    fact:'The big wall in the third picture is the Zugspitze, the highest mountain in Germany. It stands right across the valley.',
    dir:'hikes/austria-',hero:'2574',face:'2557-14',
    pics:[['2557-14','Arms open, on the shore'],['2549-20','Under the branches, by the water'],['2574-24','The Zugspitze behind the lake'],['phone-01','Looking up at the walls']],clips:[]},
-  {id:'schrecksee',land:'alps',name:'Schrecksee',place:'Allgäu Alps',where:'Allgäu Alps, Germany',near:'Hinterstein',when:'17 June 2026',short:'17 Jun 2026',lon:10.4663,lat:47.4373,az:.5,color:'#2f6b72',shape:'round',sure:true,
+  {id:'schrecksee',title:'Schrecksee hike from Hinterstein',intro:'The Schrecksee hike from Hinterstein is about 15 km there and back and takes 6 to 7 hours. Parking in Hinterstein costs €7 or €10 a day, and there is a bus from Sonthofen.',
+   land:'alps',name:'Schrecksee',place:'Allgäu Alps',where:'Allgäu Alps, Germany',near:'Hinterstein',when:'17 June 2026',short:'17 Jun 2026',lon:10.4663,lat:47.4373,az:.5,color:'#2f6b72',shape:'round',sure:true,
    height:['1,813 m','Height of the lake'],lead:'A dark lake with a small island, high above the last trees.',
    fact:'The island was once a peninsula. In the 1950s the lake was dammed for hydropower, and the water rose around it.',
    // Looked up December 2026 (bergparadiese, bergzeit, die-gams for parking and bus). Subash's own way there is not known
@@ -89,7 +97,8 @@ const HIKES=[
    dir:'hikes/schrecksee-',hero:'2401',face:'2390-71',
    pics:[['2390-71','The lake and its island'],['2403-40','Wooden boards over the wet meadow'],['2349-24','Flowers beside the path'],['2373-19','Looking back down the valley'],['2384-11','The path crossing the green slope'],['phone-00','Happy, with the island behind'],['2401-42','Down at the water'],['2408-13','The way around the shore'],['2413-23','The valley from above']],
    clips:[['2353','Cold water at the trough'],['2390','Clouds over the island'],['2408','Wind on the lake']]},
-  {id:'herzogstand',land:'alps',name:'Herzogstand',place:'Bavarian Prealps',where:'Bavarian Prealps, Germany',near:'Walchensee',when:'31 May 2026',short:'31 May 2026',lon:11.3078,lat:47.6138,az:.15,color:'#b3341f',shape:'box',sure:true,
+  {id:'herzogstand',title:'Herzogstand and Heimgarten hike',intro:'The Herzogstand to Heimgarten ridge hike from the Walchensee is about 14 km and takes 6 to 7.5 hours. Parking costs €7 a day. The cable car is closed until about the middle of May 2027.',
+   land:'alps',name:'Herzogstand',place:'Bavarian Prealps',where:'Bavarian Prealps, Germany',near:'Walchensee',when:'31 May 2026',short:'31 May 2026',lon:11.3078,lat:47.6138,az:.15,color:'#b3341f',shape:'box',sure:true,
    height:['1,731 m','Height of the summit'],lead:'A long ridge with a lake on each side and the flat land running out to the horizon.',
    ride:'cable',trek:['walkherzogstand','Walk to the summit cross in 3D','From the top station past the Herzogstandhaus to the cross, 1.85 km, with my photos along the way.'],
    fact:'The ridge goes on to the Heimgarten, 1,790 m. The Kochelsee lies on one side and the Walchensee on the other.',
@@ -102,7 +111,8 @@ const HIKES=[
    dir:'hikes/herzogstand-',hero:'2298',face:'2298-13',
    pics:[['2298-13','The Kochelsee from the ridge'],['2290-60','Straight down to the flat land'],['2288-87','The ridge ahead'],['2299-57','The cross'],['2282-07','Paths over the green hills'],['2285-59','Where the mountains stop'],['2296-50','Clouds over the high Alps'],['2299-11','The Walchensee behind the hills']],
    clips:[['2299','Clouds over the Walchensee'],['2296','The high Alps from the ridge'],['2285','Where the mountains stop']]},
-  {id:'mittenwald',land:'alps',name:'Mittenwald',place:'Karwendel',where:'Below the Karwendel, Germany',near:'Mittenwald',when:'24 May 2026',short:'24 May 2026',lon:11.2358,lat:47.4387,az:-.25,color:'#a8641a',shape:'round',sure:true, // Lautersee: Subash thinks so, and church, Laintal waterfall and lake lie on one signed loop, in the order of the photos
+  {id:'mittenwald',title:'Mittenwald to Lautersee walk',intro:'The walk from Mittenwald station to the Lautersee goes through the Laintal, past the waterfall: 6.9 km there and back, about 2 hours. The Laintal path was closed for construction in November 2026, so check first.',
+   land:'alps',name:'Mittenwald',place:'Karwendel',where:'Below the Karwendel, Germany',near:'Mittenwald',when:'24 May 2026',short:'24 May 2026',lon:11.2358,lat:47.4387,az:-.25,color:'#a8641a',shape:'round',sure:true, // Lautersee: Subash thinks so, and church, Laintal waterfall and lake lie on one signed loop, in the order of the photos
    height:['1,013 m','Height of the Lautersee'],ride:'train',trek:['walkmittenwald','Walk to the Lautersee in 3D','From the station past the painted church and the waterfall to the lake, 2.8 km, with my photos along the way.'],fact:'The way up from the church through the Laintal valley passes the waterfall and ends at the Lautersee.',
    lead:'A painted church, a waterfall in the woods, and the Lautersee, green at the edge and blue in the middle.',
    // Looked up December 2026 (alpenwelt-karwendel.de, hoehenrausch). The order fits the photos
@@ -114,12 +124,14 @@ const HIKES=[
    dir:'hikes/mittenwald-',hero:'2221',face:'2226-13',
    pics:[['2226-13','The Lautersee between the branches'],['2203-23','The painted church tower'],['2208-30','The waterfall in the Laintal'],['2221-20','The boathouse on the Lautersee'],['2245-34','The Karwendel over the meadow']],
    clips:[['2245','The Karwendel over the meadow']]},
-  {id:'schoenfeld',land:'alps',name:'Schönfeldhütte',place:'Spitzingsee',where:'Mangfall Mountains, Germany',near:'Spitzingsee',when:'8 May 2026',short:'8 May 2026',lon:11.906,lat:47.665,az:-.3,color:'#a8641a',shape:'six',sure:true,
+  {id:'schoenfeld',title:'Schönfeldhütte hike at the Spitzingsee',intro:'My hike to the Schönfeldhütte (1,410 m) above the Spitzingsee, in photos and videos. The shortest way up in summer starts at the Spitzingsattel and takes about 1 hour.',
+   land:'alps',name:'Schönfeldhütte',place:'Spitzingsee',where:'Mangfall Mountains, Germany',near:'Spitzingsee',when:'8 May 2026',short:'8 May 2026',lon:11.906,lat:47.665,az:-.3,color:'#a8641a',shape:'six',sure:true,
    height:['1,410 m','Height of the hut'],lead:'Open green slopes, a stony path, and a lake far below.',fact:'The hut stands at the foot of the Jägerkamp, 1,746 m.',
    dir:'hikes/schoenfeldhuette-',hero:'2137',face:'2135-25',
    pics:[['2135-25','The lake far below'],['2133-30','Where the path splits'],['2143-10','Around the corner'],['2150-40','Up into the bowl'],['2149-30','The road over the meadow'],['2142-50','One cloud standing up']],
    clips:[['2133','Looking back at the lake'],['2142','One cloud standing up'],['2150','Up into the bowl']]},
-  {id:'tegernsee',land:'alps',name:'Tegernsee',place:'Upper Bavaria',where:'Upper Bavaria, Germany',near:'Tegernsee',when:'29 April 2026',short:'29 Apr 2026',lon:11.757,lat:47.712,az:.2,color:'#1f6f78',shape:'round',sure:true,
+  {id:'tegernsee',title:'Tegernsee hike above the lake',intro:'A Tegernsee hike in spring: forest steps, a bridge between the trees, farm roads and meadows with a view of the lake.',
+   land:'alps',name:'Tegernsee',place:'Upper Bavaria',where:'Upper Bavaria, Germany',near:'Tegernsee',when:'29 April 2026',short:'29 Apr 2026',lon:11.757,lat:47.712,az:.2,color:'#1f6f78',shape:'round',sure:true,
    lead:'Above the lake on a clear spring day, through the woods and past the farms.',
    dir:'hikes/tegernsee-',hero:'2112',face:'2124-32',
    pics:[['2124-32','Sun over the lake'],['2108-14','Wooden steps in the forest'],['2122-35','A bridge between the trees'],['2107-20','The lake behind the houses'],['2125-09','The meadow above the shore'],['2125-42','The road between the farms']],clips:[]}
@@ -426,10 +438,11 @@ const PAGES={
   trail(id){const h=HIKES.find(x=>x.id===id);if(!h)return PAGES.trails();
     const part=(t,...k)=>make('section',{},make('h3',{textContent:t}),...k),p=t=>make('p',{textContent:t}),i=HIKES.indexOf(h),next=HIKES[(i+1)%HIKES.length],list=h.pics.map(q=>[h,...q]);
     const nums=[h.height,[h.when,'When'],h.km&&[].concat(h.km,'Distance').slice(0,2),h.climb&&[].concat(h.climb,'Total climb').slice(0,2),h.time&&[].concat(h.time,'Walking time').slice(0,2),h.near&&[h.near,'Nearest village'],!h.near&&h.place!=='Nepal'&&[h.place,h.city?'Island':'District']].filter(Boolean);
-    const out=[top_(h.name,h.lead,'trails'),make('div',{className:'hero film'+(h.upright?' tower':h.films?' own':'')},...(h.upright?[clip(h,...h.upright)]:[h.films?movie(h,...h.films[0]):h.hero?clip(h,h.hero,h.lead):photo(h,h.still,h.lead,true)]),stamp(h)),
+    const out=[top_(h.title||h.name,h.lead,'trails'),make('div',{className:'hero film'+(h.upright?' tower':h.films?' own':'')},...(h.upright?[clip(h,...h.upright)]:[h.films?movie(h,...h.films[0]):h.hero?clip(h,h.hero,h.lead):photo(h,h.still,h.lead,true)]),stamp(h)),
       make('div',{className:nums.length>4?'nums many':'nums'},...nums.map(([a,b])=>make('div',{},make('b',{textContent:a}),make('span',{textContent:b}))))];
+    if(h.intro)out.push(make('p',{className:'intro',textContent:h.intro}));
     if(h.id==='gosaikunda')out.push(make('div',{className:'needs3d enter3d'},make('a',{className:'go',href:'#visit-gosaikunda',textContent:'Walk around the real lake in 3D'}),' ',make('a',{className:'go plain',href:'#night',textContent:'See the night sky of my August'})));
-    if(h.upright){const[a,b]=out.splice(1);out.push(make('div',{className:'beside'},a,make('div',{},gallery([[h,...h.beside]]),b)))} // an upright video on the right, a wide photo and the numbers on the left
+    if(h.upright){const[a,b]=out.splice(1,2);out.splice(1,0,make('div',{className:'beside'},a,make('div',{},gallery([[h,...h.beside]]),b)))} // an upright video on the right, a wide photo and the numbers on the left
     if(h.ride){const q=RIDES_.find(q=>q[0]===h.ride);out.push(make('div',{className:'needs3d enter3d'},make('a',{className:'go',href:'#ride-'+q[0],textContent:q[3]}),make('p',{className:'lead',textContent:q[4]})))}
     if(h.trek)out.push(make('div',{className:'needs3d enter3d'},make('a',{className:h.ride?'go plain':'go',href:'#visit-'+h.trek[0],textContent:h.trek[1]}),make('p',{className:'lead',textContent:h.trek[2]}),make('p',{className:'exact',textContent:TREK_FACTS})));
     if(!h.sure||h.ask)out.push(make('aside',{className:'draft'},make('b',{textContent:h.sure?'One thing to check':'Draft, not checked yet'}),p([!h.sure&&'The place is a guess and not confirmed yet.',h.ask].filter(Boolean).join(' '))));
