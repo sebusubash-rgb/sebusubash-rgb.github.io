@@ -15,7 +15,7 @@ function makePeople(kin){
   const band=[[tube,at(0,.145,-.004,.1,.03,.105),'#d8c49a']];
   // path: [[x,p],...] or a function p => x. floor gives the height. Goes to the end, rests, comes back
   function walker({x,floor,from,to,speed=.8,start=0,person={},load=null,scale=1.05,parent,side=0}){
-    const q=kin.person({walk:true,...person,load:load===null?null:doko(load)});if(load!==null){q.head.add(mesh(band));const s=joint(q.e[1],0,-.145,-.01,[[tube,at(0,-.12,0,.012,.62,.014),'#7a5232'],[box,at(0,.19,0,.03,.022,.13),'#6d4526']]);q.stick=s}
+    const q=kin.person({walk:true,...person,load:load===null?null:doko(load)});q.o.userData.man={...person,load:load===null?null:doko(load)};if(load!==null){q.head.add(mesh(band));const s=joint(q.e[1],0,-.145,-.01,[[tube,at(0,-.12,0,.012,.62,.014),'#7a5232'],[box,at(0,.19,0,.03,.022,.13),'#6d4526']]);q.stick=s}
     q.o.scale.setScalar(scale);q.o.traverse(m=>{m.castShadow=true});parent.add(q.o);const p0=from+(to-from)*start;
     const w={q,p:p0,x:0,y:null,dir:1,rest:0,go:1,face:0,t:start*9,hold:0,climb:0};
     const hands=load===null?null:me=>{const c=cos(q.q.ph*2*PI)*w.go;me.a[0].rotation.set(1.0,0,.12);me.e[0].rotation.set(1.75,0,.35);me.a[1].rotation.set(.62+c*.2,0,.1);me.e[1].rotation.set(.75-c*.12,0,0);q.stick.rotation.x=-(me.body.rotation.x+me.a[1].rotation.x+me.e[1].rotation.x)-.06};

@@ -28,6 +28,21 @@ nothing above limits what those terms already allow:
   ktmdata.js, ktmnames.json, ktmknown.json and the folder ktm: (c)
   OpenStreetMap contributors, ODbL, by way of Overture Maps, with house
   outlines from Microsoft and Google Open Buildings.
+- People in the Kathmandu valley (ktm/people.bin, people-s.bin, life.webp):
+  made with the body, clothes, hair and skins of MakeHuman, CC0, (c) Data
+  Collection AB, Joel Palmius, Jonas Hauquier and others. Changed for this site.
+- Motorbike in the Kathmandu valley (ktm/wheels.bin, wheels-s.bin): from
+  Bharat-Moto-Sim, https://github.com/Rohitkr0406/Bharat-Moto-Sim, MIT License,
+  copyright (c) 2026 Rohit Kumar and contributors. Changed for this site.
+  The MIT License: permission is granted, free of charge, to any person
+  obtaining a copy of this software and associated files, to deal in it without
+  restriction, including the rights to use, copy, modify, merge, publish,
+  distribute, sublicense and/or sell copies, provided that the copyright notice
+  above and this permission notice are included in all copies. It is provided
+  "as is", without warranty of any kind, express or implied; the authors are
+  not liable for any claim, damages or other liability arising from it.
+- Scooter in the same files: from munim-maps-vehicles 0.5.0 (npm), Apache
+  License 2.0, https://www.apache.org/licenses/LICENSE-2.0. Changed for this site.
 - Animal sounds: see /calls/credits.txt for each recordist and licence.
 - The New Road ride (models, surfaces, map, lettering): see /ride/credits.html.
 - three.js (three.min.js, and inside /ride/ride.js): MIT License,

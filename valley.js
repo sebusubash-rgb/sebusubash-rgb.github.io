@@ -36,10 +36,10 @@ function makeValley({weak,phone}){
   // --- shared look: haze that matches the sky, and a soft edge far away
   const S={haze:{value:V(.8,.85,.9)},all:{value:1},time:{value:0},far:{value:1},near:{value:0},air:{value:1},
     // only the Kathmandu valley switches these on: haze that lies low over the ground and shines towards the sun, and shade baked from the real houses around you
-    mist3:{value:new THREE.Vector4(0,.02,0,.5)},shadeAt:{value:new THREE.Vector4(0,0,1,0)},shadeY:{value:new THREE.Vector3(0,1,0)},shadeT:{value:null}};
+    mist3:{value:new THREE.Vector4(0,.02,0,.5)},eye3:{value:new THREE.Vector3}/* where the camera is: the light materials of phones are not told by three.js */,shadeAt:{value:new THREE.Vector4(0,0,1,0)},shadeY:{value:new THREE.Vector3(0,1,0)},shadeT:{value:null}};
   const patch=(m,extra)=>{m.transparent=true;const own=JSON.stringify(extra||'');m.customProgramCacheKey=()=>own; // different paint needs a different program
     m.onBeforeCompile=sh=>{LOOK.dress(m,sh,extra);
-    Object.assign(sh.uniforms,{haze:S.haze,vis:S.all,time:S.time,far:S.far,near:S.near,thick:S.air,mist3:S.mist3,shadeAt:S.shadeAt,shadeY:S.shadeY,shadeT:S.shadeT,sunTo:LOOK.U.sunD});
+    Object.assign(sh.uniforms,{haze:S.haze,vis:S.all,time:S.time,far:S.far,near:S.near,thick:S.air,mist3:S.mist3,eye3:S.eye3,shadeAt:S.shadeAt,shadeY:S.shadeY,shadeT:S.shadeT,sunTo:LOOK.U.sunD});
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float dep;varying vec3 wp;uniform float time;'+(extra?.head||''))
       .replace('#include <begin_vertex>','#include <begin_vertex>\n'+(extra?.move||''))
       .replace('#include <project_vertex>',`#include <project_vertex>
@@ -49,14 +49,14 @@ function makeValley({weak,phone}){
         #endif
         wp=(modelMatrix*w4).xyz;`);
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
-      varying float dep;varying vec3 wp;uniform vec3 haze;uniform float vis,far,near,thick;uniform vec4 mist3,shadeAt;uniform vec3 shadeY;uniform sampler2D shadeT;uniform vec3 sunTo;
+      varying float dep;varying vec3 wp;uniform vec3 haze;uniform float vis,far,near,thick;uniform vec4 mist3,shadeAt;uniform vec3 eye3;uniform vec3 shadeY;uniform sampler2D shadeT;uniform vec3 sunTo;
       vec4 shadeMap(vec3 q){vec2 u=(q.xz-shadeAt.xy)*shadeAt.z,e=min(u,1.-u);return texture2D(shadeT,u)*vec4(vec2(smoothstep(0.,.08,min(e.x,e.y))),1.,1.);}
       float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
       float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}`)
       .replace('#include <color_fragment>','#include <color_fragment>\n'+(extra?.ground?extra.cut||'':extra?.paint||''))
       .replace('vec3 outgoingLight =','if(shadeAt.w>0.){vec4 o_=shadeMap(wp);float h_=max(0.,wp.y-shadeY.x-o_.b*shadeY.y),a_=(1.-.72*o_.g*exp(-h_*.12))*(1.-.70*smoothstep(.03,.5,o_.r)*exp(-h_*.9));a_=mix(1.,a_,shadeAt.w);reflectedLight.indirectDiffuse*=pow(vec3(a_),vec3(.92,1.02,1.12));reflectedLight.directDiffuse*=mix(1.,a_,.55);reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(1.,.56,.24)*(o_.a*o_.a*exp(-h_*.30)*shadeY.z);}\nvec3 outgoingLight =')
       .replace('#include <fog_fragment>',`float hf=1.-exp(-max(dep*min(far,1.)-14.,0.)*.0165*thick);vec3 hz_=haze;
-        if(mist3.x>0.){vec3 v_=wp-cameraPosition;float l_=length(v_),g_=v_.y*mist3.y;hf=1.-exp(-mist3.x*l_*exp(-max(0.,cameraPosition.y-mist3.z)*mist3.y)*(abs(g_)<.001?1.:(1.-exp(-g_))/g_));hz_=haze+vec3(.16,.08,-.03)*mist3.w*pow(max(dot(v_/l_,normalize(sunTo)),0.),5.);}
+        if(mist3.x>0.){vec3 v_=wp-eye3;float l_=length(v_),g_=v_.y*mist3.y;hf=1.-exp(-mist3.x*l_*exp(-max(0.,eye3.y-mist3.z)*mist3.y)*(abs(g_)<.001?1.:(1.-exp(-g_))/g_));hz_=haze+vec3(.16,.08,-.03)*mist3.w*pow(max(dot(v_/l_,normalize(sunTo)),0.),5.);}
         gl_FragColor.rgb=mix(gl_FragColor.rgb,hz_,clamp(hf,0.,.93));
         gl_FragColor.a*=(1.-smoothstep(82.,118.,dep*far))*vis;`);
   };return m};
