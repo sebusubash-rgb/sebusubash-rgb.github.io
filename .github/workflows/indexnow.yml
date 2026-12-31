@@ -1,0 +1,19 @@
+# Tells Bing and the other IndexNow search engines which pages changed, each time GitHub has published the site.
+# Started by hand it sends every page. The key is public on purpose, the matching file is made by build.mjs.
+name: Tell search engines
+on: [page_build, workflow_dispatch]
+permissions: {}
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: {SITE: 'https://subashhamal1999.com.np', KEY: 3a5e8de727840ab8a20e2364c19146a5}
+    steps:
+      - run: |
+          for i in $(seq 20); do curl -fs "$SITE/$KEY.txt" | grep -q "$KEY" && break; sleep 15; done
+          sleep 60 # let the published files settle
+          DAY=$(date -u +%F); [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && DAY=
+          curl -fsS "$SITE/sitemap.xml?$GITHUB_RUN_ID" | grep -oP "<loc>\K[^<]+(?=</loc><lastmod>$DAY)" | jq -Rn --arg k "$KEY" --arg s "$SITE" '{host:($s|sub("https://";"")),key:$k,keyLocation:"\($s)/\($k).txt",urlList:[inputs]}' > list.json
+          cat list.json
+          [ "$(jq '.urlList|length' list.json)" = 0 ] && exit 0
+          curl -sS --fail-with-body -w '\nanswer %{http_code}\n' -H 'content-type: application/json; charset=utf-8' --data @list.json https://api.indexnow.org/indexnow
