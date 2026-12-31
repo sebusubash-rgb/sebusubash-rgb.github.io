@@ -17,6 +17,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 #bar>*{pointer-events:auto;display:flex}
 #bar.solid>*{background:#18202ae0;border-radius:4px}
 #bar a,#bar button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;color:inherit;background:none;border:0;font:500 17px Mukta,sans-serif;text-decoration:none;cursor:pointer}
+#bar .logo{padding:0 9px 0 6px}#bar .logo img{display:block;width:40px;height:40px;flex:none}
 #bar a:hover,#bar a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 #soundBtn .on,#soundBtn[aria-pressed=true] .off{display:none}#soundBtn[aria-pressed=true] .on{display:inline}
 

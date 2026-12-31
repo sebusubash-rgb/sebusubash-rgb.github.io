@@ -18,8 +18,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mount Everest in 3D above a green valley">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/icons/192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#18202a">
@@ -34,6 +34,7 @@
 <body>
 <header id="bar">
   <nav aria-label="Pages">
+    <a class="logo" href="/" aria-label="Subash Hamal, home" onclick="if(window.openPage){event.preventDefault();history.pushState(null,'',location.pathname);openPage();scrollTo(0,0)}"><img src="icons/192.png" width="40" height="40" alt=""></a>
     <a id="any" href="#world" title="Go anywhere"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg><span>Go anywhere</span></a>
     <a href="#trails">Trails</a><a class="wide" href="#map">Map</a><a href="#photos">Photos</a><a href="#about">About</a><a href="#passport">Passport</a>
   </nav>
