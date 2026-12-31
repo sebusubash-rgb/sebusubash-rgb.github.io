@@ -340,5 +340,7 @@ skyButton();drawMoon();setTimeout(shootStar,6000);
 // phones get a lighter copy of the same mountains
 const s=document.createElement('script');s.src=weak?'terrain-lite.js':'terrain.js';s.onerror=fallback;
 s.onload=()=>start().catch(e=>{console.error(e);fallback()}).then(()=>openPage());
-if(window.THREE)document.head.append(s);else fallback();
+// search engines get the still version, the same words and links: their test browser gives up on the 3D (2026-12-31)
+const crawler=/Googlebot|Google-InspectionTool|bingbot/i.test(navigator.userAgent);
+if(window.THREE&&!crawler)document.head.append(s);else fallback();
 }
