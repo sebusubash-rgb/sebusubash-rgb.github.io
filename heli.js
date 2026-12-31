@@ -19,12 +19,12 @@ window.HELI=(()=>{
   // ---------- what is under it
   const w=()=>CITY.w,woods=(x,p)=>{const c=w().city;return!CITY.coreAt(x,p)&&c.wood(x,p,c.use(x,p))};
   const tree=(x,p,r)=>{const C=CITY.CELL,l=CITY.cells.get(CITY.ck(Math.floor(x/C),Math.floor(p/C)))?.stems;if(l)for(const t of l)if(hypot(t[0]-x,t[1]-p)<r+t[2])return true;return false};
-  function roof(x,p){const q=w();const g=CITY.H0(x,p);let h=max(g+(woods(x,p)?5.5:0),q.tops(x,p));const l=CITY.lotAt(x,p,.5);if(l&&l.H)h=max(h,CITY.H0(x,p)+l.H+.6);for(const[a,b,r,top]of q.rounds)if(r>.5&&top>h&&hypot(x-a,p-b)<r+.8)h=top;const a=CITY.coreAt(x,p);if(a){const s=PLACES.has(a.id)&&PLACES.get(a.id);if(s&&s.joined&&s.tops)h=max(h,a.oy+s.tops(x-a.ox,p-a.op));else h=max(h,a.oy+7)}return h}
+  function roof(x,p){const q=w();const g=CITY.H0(x,p);let h=max(g+(woods(x,p)?5.5:0),q.tops(x,p));const l=CITY.lotAt(x,p,.5);if(l&&l.H)h=max(h,CITY.H0(x,p)+l.H+.6);const c=CITY.coverAt?.(x,p,.5);if(c)h=max(h,c.top+.6);for(const[a,b,r,top]of q.rounds)if(r>.5&&top>h&&hypot(x-a,p-b)<r+.8)h=top;const a=CITY.coreAt(x,p);if(a){const s=PLACES.has(a.id)&&PLACES.get(a.id);if(s&&s.joined&&s.tops)h=max(h,a.oy+s.tops(x-a.ox,p-a.op));else h=max(h,a.oy+7)}return h}
   // enough free and level ground for the skids and the blades
   const ring=r=>{const l=[[0,0]];for(let i=0;i<8;i++)l.push([cos(i*PI/4)*r,sin(i*PI/4)*r]);return l},TIGHT=ring(1.9),WIDE=ring(4.2);
   function clear(x,p,RING=TIGHT){if(!CITY.reach(x,p)||!CITY.tileAt(x,p)?.ready||CITY.shrine?.(x,p))return false;const a=CITY.coreAt(x,p);if(a){const s=PLACES.has(a.id)&&PLACES.get(a.id);if(!s||!s.joined)return false;for(const[u,v]of RING)if(!s.inside(x+u-a.ox,p+v-a.op)||s.hit(x+u-a.ox,s.floor(x+u-a.ox,p+v-a.op)+1,p+v-a.op))return false}
     if(!a&&!(RING===TIGHT&&CITY.roadAt(x,p,-.4))&&(woods(x,p)||tree(x,p,RING===WIDE?3.6:2.2)))return false;
-    const y=CITY.feet('ktm',x,p);for(const[u,v]of RING){const X=x+u,P=p+v;if(CITY.houseAt(X,P,.25)>=0||CITY.lotAt(X,P,.25)||abs(CITY.feet('ktm',X,P)-y)>.75)return false;if(!a&&!CITY.dry(X,P))return false}
+    const y=CITY.feet('ktm',x,p);for(const[u,v]of RING){const X=x+u,P=p+v;if(CITY.houseAt(X,P,.25)>=0||CITY.lotAt(X,P,.25)||CITY.coverAt?.(X,P,.25)||abs(CITY.feet('ktm',X,P)-y)>.75)return false;if(!a&&!CITY.dry(X,P))return false}
     for(const[a,b,r]of w().rounds)if(hypot(x-a,p-b)<r+2)return false;return true}
   function find(x,p,far=170){return find_(x,p,far*.6,WIDE)||find_(x,p,far,TIGHT)}
   function find_(x,p,far,RING){if(clear(x,p,RING)&&!CITY.roadAt(x,p,1.6))return[x,p];let road=null;for(let r=2;r<far;r+=r<40?2:5)for(let i=0,n=max(8,Math.round(r*.9));i<n;i++){const a=i/n*PI*2+r,X=x+cos(a)*r,P=p+sin(a)*r;if(!clear(X,P,RING))continue;if(!CITY.roadAt(X,P,1.6))return[X,P];road??=[X,P];if(r>(road.r??=r)+30)return road}return road}

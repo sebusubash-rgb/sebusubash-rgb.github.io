@@ -19,14 +19,11 @@ nothing above limits what those terms already allow:
 - Map data: (c) OpenStreetMap contributors, Open Database License (ODbL).
   https://www.openstreetmap.org/copyright
 - Names of shops, schools and other places in the Kathmandu valley
-  (ktmnames.json, ktmknown.json): Overture Maps Foundation, places theme,
-  release 2026-12-16, shortened and changed for this site.
-  https://docs.overturemaps.org/attribution
-  With data from Meta, Microsoft, Uberall, PinMeTo and OpenTravel Alliance:
-  CDLA Permissive 2.0, https://cdla.dev/permissive-2-0/
-  From Foursquare: Copyright 2024 Foursquare Labs, Inc. All rights reserved.
-  Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
-  From AllThePlaces: CC0 1.0.
+  (ktmnames.json, ktmknown.json): (c) OpenStreetMap contributors, ODbL, as of
+  30 December 2026, by way of the exports of the Humanitarian OpenStreetMap
+  Team, shortened and changed for this site.
+- Green areas of the Kathmandu valley: contains modified Copernicus Sentinel
+  data 2026.
 - Outlines of buildings and grounds, streets, quarters and small things in
   ktmdata.js, ktmnames.json, ktmknown.json and the folder ktm: (c)
   OpenStreetMap contributors, ODbL, by way of Overture Maps, with house

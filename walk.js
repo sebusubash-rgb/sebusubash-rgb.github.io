@@ -263,14 +263,14 @@ const WALK=(()=>{
       LOOK.sky(gl,cam,W.clock,window.NIGHT?NIGHT.draw(cam,w):1);
       LOOK.lod(w.scene,cam);gl.render(w.scene,cam);return false})}
   // the five squares and the streets between them: every part that is close is drawn into the same picture, each from its own zero point
-  let mapAt=0;const me_={};
+  let mapAt=0;const me_={},still_=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function showCity(w,dt){CITY.live=true;if(!ui.help.city){ui.help.city=1;if(you.as==='hiker'&&!you.wheels&&!you.ride&&!you.drive)helpFor()}CITY.pins?.(dt);const o=CITY.org(w.id),glob=Object.assign(me_,you,{x:you.x+o.ox,p:you.p+o.op,y:you.y+o.oy}),fog=CITY.fog()*(1-.82*clamp((glob.y-CITY.H0(glob.x,glob.p)-8)/20)),fade=mix(CITY.view(w.id,glob),1.5,fog*fog*.5+fog*.5);if((mapAt-=dt)<0){mapAt=.12;CITY.draw(ui.map.firstChild,glob,you.yaw)}
     W.frame(()=>{if(cam.far!==2900){cam.far=2900;cam.updateProjectionMatrix()}Y.S.far.value=fade;Y.S.air.value=mix(CITY.AIR,1,fog);Y.S.near.value=0;look(eye,to);gl.clear();LOOK.sky(gl,cam,W.clock,1);const x=cam.position.x,y=cam.position.y,z=cam.position.z;
       if(fog<.75){const h=CITY.w,k=W.sky();for(const f of h.far)if(h.hazy!==k)f(k);h.hazy=k;cam.position.set(0,12+(y+o.oy)*.4,0);cam.updateMatrixWorld();gl.render(CITY.hills,cam);gl.clearDepth();
         // then the valley itself up to its rim, from where you really are, and only after that the streets
         const n=cam.near;cam.near=20;cam.far=40000;cam.updateProjectionMatrix();cam.position.set(x+o.ox,y+o.oy,z-o.op);cam.updateMatrixWorld();gl.render(CITY.wide,cam);gl.clearDepth();cam.near=n;cam.far=2900;cam.updateProjectionMatrix()}
-      for(const q of CITY.parts(w,you)){const X=you.x-q.ox,P=you.p-q.op,s=q.w,far_=q.w!==w;cam.position.set(x-q.ox,y-q.oy,z+q.op);cam.updateMatrixWorld();s.at=[X,P,you.y-q.oy];s.light();s.tick(W.clock,dt,far_?Object.assign(q.me={},you,{x:X,p:P,y:you.y-q.oy}):you);LOOK.lod(s.scene,cam);gl.render(s.scene,cam)}
-      cam.position.set(x,y,z);cam.updateMatrixWorld();Y.S.air.value=1;return false})}
+      for(const q of CITY.parts(w,you)){const X=you.x-q.ox,P=you.p-q.op,s=q.w,far_=q.w!==w;cam.position.set(x-q.ox,y-q.oy,z+q.op);cam.updateMatrixWorld();s.at=[X,P,you.y-q.oy];s.light();s.tick(W.clock,dt,far_?Object.assign(q.me={},you,{x:X,p:P,y:you.y-q.oy}):you);LOOK.lod(s.scene,cam);if(CITY.air){o.X=glob.x;o.P=glob.p;CITY.air(o,q,cam)}gl.render(s.scene,cam)}
+      cam.position.set(x,y,z);cam.updateMatrixWorld();Y.S.air.value=1;if(CITY.air){CITY.air();LOOK.film(1,cam,Y.S.haze.value,CITY.dust(),(you.wheels||you.ride||you.drive||you.as==='danphe')&&!still_?.9:0)}return false})}
   // over the edge of a square into the street, or from the street into a square. Nothing stops and nothing loads: only the zero point changes
   function cross(){if(!city()||you.air||you.seat||you.ride||you.perch)return;let id=you.area;if(id==='ktm'){const a=CITY.coreAt(you.x,you.p,.5);if(a&&PLACES.has(a.id)&&PLACES.get(a.id).joined&&(you.as==='danphe'||PLACES.get(a.id).inside(you.x-a.ox,you.p-a.op)))id=a.id}else{const o=CITY.org(id),c=o.c,x=you.x,p=you.p;if(x<c[0]-.5||x>c[1]+.5||p<c[2]-.5||p>c[3]+.5)id='ktm'}if(id!==you.area)shift(id)}
   function shift(id){const A=CITY.org(you.area),B=CITY.org(id),dx=A.ox-B.ox,dp=A.op-B.op,dy=A.oy-B.oy;you.area=id;you.x+=dx;you.p+=dp;you.y+=dy;camY+=dy;eye.x+=dx;eye.y+=dy;eye.z-=dp;const w=PL();FESTIVAL.now(w);bodies(w.scene);things(w);gl.shadowMap.needsUpdate=true;fillGo();window.STORY?.at(id);if(id!=='ktm')setTimeout(()=>on&&you.area===id&&W.visited(id),900)}
