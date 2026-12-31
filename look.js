@@ -188,7 +188,7 @@ const LOOK=(()=>{
       if(rush>0.){float z=texture2D(dep,uv_).x;vec4 h=was*vec4(vec3(uv_,z)*2.-1.,1.);vec2 m=(uv_-(h.xy/h.w*.5+.5))*rush;m*=min(1.,.035/(length(m)+1e-5))*smoothstep(.955,.985,z);if(dot(m,m)>1e-7)for(int i=1;i<7;i++)q+=texture2D(pic,uv_-m*(float(i)/6.));else q*=7.;q/=7.;}if(k>0.){o=0.;for(int i=0;i<4;i++)for(int j=0;j<4;j++)o+=texture2D(ao,uv_+(vec2(float(i),float(j))-1.5)*px*2.).r;o=mix(1.,o/16.,k);}
       vec3 c=q.a>.002?q.rgb/q.a:vec3(0.);c*=mix(vec3(o),vec3(1.),vec3(.03,.0,.0)+smoothstep(.75,1.,dot(c,vec3(.33)))*.45);
       c=mix(c,c*c*(3.-2.*c),.24);float l=dot(c,vec3(.25,.65,.1));c=max(vec3(0.),mix(vec3(l),c,1.13));c*=mix(vec3(.97,.99,1.04),vec3(1.03,1.0,.965),smoothstep(.15,.75,l));
-      if(film>0.){vec3 f=c*c*.86;f=f*(2.51*f+.03)/(f*(2.43*f+.59)+.14);f=pow(clamp(f*.97,0.,1.),vec3(.5));float m=dot(f,vec3(.25,.65,.1));f=mix(vec3(m),f,.86);f*=mix(vec3(.95,1.0,1.07),vec3(1.025,1.0,.965),smoothstep(.12,.72,m));c=mix(c,f,film);}
+      if(film>0.){vec3 f=clamp(c,0.,1.);f=mix(f,f*f*(3.-2.*f),.30);float m=dot(f,vec3(.25,.65,.1));f=max(vec3(0.),mix(vec3(m),f,1.16));f*=mix(vec3(.97,1.0,1.05),vec3(1.02,1.0,.98),smoothstep(.12,.72,m));c=mix(c,f,film);}
       vec2 v=uv_-.5;c*=1.-dot(v,v)*.30;vec3 b=(texture2D(b1,uv_).rgb*.55+texture2D(b2,uv_).rgb*.75)*mix(.30,1.15,night);
       gl_FragColor=vec4(min(vec3(1.),c)*q.a+b*(1.-c*q.a*.6),min(1.,q.a+max(b.r,max(b.g,b.b))*(1.-q.a)*.7));}`,{transparent:true,blending:THREE.NoBlending});
   const target=(w,h)=>{const t=new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false});return t};

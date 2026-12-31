@@ -192,10 +192,10 @@ const beenTo=id=>{try{return localStorage.getItem('been-'+id)}catch{return null}
 const wonOn=id=>{try{return localStorage.getItem('won-'+id)}catch{return null}};
 const win=id=>{const first=!wonOn(id);if(first)try{localStorage.setItem('won-'+id,today())}catch{}return first};
 // the walk and the games are only loaded when somebody asks for them
-const load=src=>load[src]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.fetchPriority='high';s.onload=ok;s.onerror=()=>{delete load[src];no()};document.head.append(s)});
+const load=src=>load[src]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src+(window.VER?'?'+VER:'');s.fetchPriority='high';s.onload=ok;s.onerror=()=>{delete load[src];no()};document.head.append(s)});
 const world=()=>window.WORLD||window.FLAT?Promise.resolve():new Promise(r=>addEventListener('world',r,{once:true}));
 // all at the same time over the network, but run in this order
-const line=list=>Promise.all(list.map(src=>load[src]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.fetchPriority='high';s.async=false;s.onload=ok;s.onerror=()=>{delete load[src];no()};document.head.append(s)})));
+const line=list=>Promise.all(list.map(src=>load[src]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src+(window.VER?'?'+VER:'');s.fetchPriority='high';s.async=false;s.onload=ok;s.onerror=()=>{delete load[src];no()};document.head.append(s)})));
 const busy=on=>{let b=document.getElementById('busy');if(!b){b=make('p',{id:'busy',role:'status'},make('i',{}),'Getting ready');document.body.append(b)}b.hidden=!on;return on?new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30))):0};
 // the rides into the places (rides.js): #ride-cable, #ride-train, #ride-jeep
 const RIDES_=[['cable','Herzogstand cable car','Up over the Walchensee, softly past the pylons','Ride the cable car up in 3D','You drive the cabin: 800 metres up, on the real line. It takes about a minute and a half, then you walk on to the summit cross. The real one is closed until about May 2027.'],

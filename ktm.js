@@ -37,7 +37,7 @@ const CITY=(()=>{
   const add=(m,k,v)=>{const l=m.get(k);l?l.push(v):m.set(k,[v])},sub=(m,k,t)=>{const l=m.get(k);if(!l)return;const r=l.filter(o=>o.t!==t);r.length?m.set(k,r):m.delete(k)};
   const unzip=async b=>{const u=new Uint8Array(b);if(u[0]!==31||u[1]!==139)return b;return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
   const fetchTile=(i,j)=>{const t={i,j,x0:X0+i*T,p0:P0+j*T,ready:false,keys:[]};M.tiles.set(tk(i,j),t);if(i<0||j<0||i>=D.nx||j>=D.np){t.ready=t.empty=true;return t}
-    fetch(`ktm/${i}_${j}.bin`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(unzip).then(b=>{t.job=open(t,b)}).catch(()=>{t.failed=performance.now()});return t};
+    fetch(`ktm/${i}_${j}.bin${CITY.ver}`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(unzip).then(b=>{t.job=open(t,b)}).catch(()=>{t.failed=performance.now()});return t};
   // the famous places stand there themselves, so the plain houses of the map leave room
   const taken=(x,p,e=0)=>{if(lotAt(x,p,1.1,false))return true;for(const m of CITY.rmarks||[])if(abs(m.x-x)<m.r+e&&abs(m.p-p)<m.r+e&&hypot(m.x-x,m.p-p)<m.r+e)return true;return false};
   const open=function*(t,B){const b=new Uint8Array(B),v=new DataView(B),hl=v.getUint32(0,true),J=JSON.parse(new TextDecoder().decode(b.subarray(4,4+hl)));let o=4+hl;const{x0,p0}=t;
@@ -164,7 +164,7 @@ const CITY=(()=>{
   // the names of the places in the valley: the five squares, and the other stops of the bus
   const stops=()=>Object.values(M.stop),nameOf=id=>NAME[id]||D.title[id];
 
-  const api={khwopa,airside,coverAt,unzip,lots,lotAt,lotPush,IDS,NAME,padIn,fineAt,pondPad,M,K,get on(){return on},get w(){return w},NEAR,FAR,MID,AIR,H,H0,rough,ground,houseAt,free,reach,dry,roadAt,shore,along,smooth,coreAt,rectD,push,tall,level,fog,weak,FADE,C,CELL,ck,ek,need,tileAt,stops,nameOf,
+  const api={ver:window.VER?'?'+VER:'',khwopa,airside,coverAt,unzip,lots,lotAt,lotPush,IDS,NAME,padIn,fineAt,pondPad,M,K,get on(){return on},get w(){return w},NEAR,FAR,MID,AIR,H,H0,rough,ground,houseAt,free,reach,dry,roadAt,shore,along,smooth,coreAt,rectD,push,tall,level,fog,weak,FADE,C,CELL,ck,ek,need,tileAt,stops,nameOf,
     load:()=>api.loading??=window.DecompressionStream?load('ktmdata.js').then(()=>{unpack();on=true;return true},()=>{api.loading=null;return false}):Promise.resolve(false),
     has:id=>on&&IDS.includes(id),valley:id=>on&&(id==='ktm'||IDS.includes(id)&&(!PLACES.has(id)||!!PLACES.get(id).joined)),
     // how high the ground is under one spot, whichever of the parts it belongs to
@@ -342,7 +342,7 @@ PLACES.add('ktm',function*(T_){
     // the names of one square of the map go to its houses
     let J=null;const NM=M.nm=new Map,GROUND=new Set,give=t=>{if(!J||!t.ready||t.named||!t.n)return;t.named=true;const s=J.t[t.i+'_'+t.j];if(!s)return;let h=0;for(const q of s.split('\n')){const a=q.split(',',4);h+=+a[0];const k=+a[1];if(h>=t.n)break;const i=t.a+h;const v={t:q.slice(a.join(',').length+1),k:k%100,far:k>99};if(CITY.moved(v.t,t.x0+ +a[2],t.p0+ +a[3]))continue;let l=NM.get(i);if(!l)NM.set(i,l=[]);l.push(v);if(GROUND.has(v.k)&&!(M.k[i]&8))M.k[i]|=4}},
       takeBack=t=>{if(!t.named)return;t.named=false;for(let i=t.a;i<t.a+t.n;i++)NM.delete(i)};
-    const syll=l=>{const set=new Set;for(const s of l)for(const t of s.match(/[\u0900-\u097f][\u0900-\u097f\u200d]*/g)||[])for(const c of split(t))set.add(c);return set},known=fetch('ktmknown.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>CITY.knownRaw=j),ready=(async()=>{const F=document.fonts;await Promise.race([known,new Promise(r=>setTimeout(r,5000))]);if(F)await Promise.race([Promise.all(['600 80px Khand','600 80px Mukta'].map(f=>F.load(f,'Aक'))),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});draw(syll([...CITY.signText||[],CITY.knownRaw?.k||'']))})(),load=()=>fetch('ktmnames.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(async j=>{await ready;words=j.k;IDS_=j.id;const UP='office classes travel hotel bank coop gym clinic dental photo college school computer gov beauty party'.split(' ');IDS_.forEach((k,i)=>{if(!UP.includes(k))GROUND.add(i)});draw(syll([...Object.values(j.t),...Object.values(j.inn).flat()]),words);on=true;J=j;for(const t of M.tiles.values())give(t);CITY.renew?.()}).catch(()=>{});
+    const syll=l=>{const set=new Set;for(const s of l)for(const t of s.match(/[\u0900-\u097f][\u0900-\u097f\u200d]*/g)||[])for(const c of split(t))set.add(c);return set},known=fetch('ktmknown.json'+CITY.ver).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>CITY.knownRaw=j),ready=(async()=>{const F=document.fonts;await Promise.race([known,new Promise(r=>setTimeout(r,5000))]);if(F)await Promise.race([Promise.all(['600 80px Khand','600 80px Mukta'].map(f=>F.load(f,'Aक'))),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});draw(syll([...CITY.signText||[],CITY.knownRaw?.k||'']))})(),load=()=>fetch('ktmnames.json'+CITY.ver).then(r=>{if(!r.ok)throw 0;return r.json()}).then(async j=>{await ready;words=j.k;IDS_=j.id;const UP='office classes travel hotel bank coop gym clinic dental photo college school computer gov beauty party'.split(' ');IDS_.forEach((k,i)=>{if(!UP.includes(k))GROUND.add(i)});draw(syll([...Object.values(j.t),...Object.values(j.inn).flat()]),words);on=true;J=j;for(const t of M.tiles.values())give(t);CITY.renew?.()}).catch(()=>{});
     const SHOPS=['shop','food','cafe','bakery','clothes','beauty','pharmacy','mobile','computer','hardware','furniture','shoes','grocery','books','gold','garage','photo','glasses'];
     return{pic:()=>LT.image,sheet:()=>[Math.round(SHEET.y),ZY,Object.keys(G).length],sign,plate,five:bg5,get abc(){return abc},give,takeBack,load,get on(){return on},get J(){return J},word:r=>IDS_.indexOf(SHOPS[r%SHOPS.length]),up:k=>!GROUND.has(k),kindName:k=>words[k],id:k=>IDS_[k]}})();
   CITY.letters=LET;LET.load();
@@ -407,10 +407,10 @@ PLACES.add('ktm',function*(T_){
     let tiles_=0;w.ticks.push((t,dt,you)=>{if(you.p===999)return;let q=0;for(const z of M.tiles.values())if(z.ready)q++;if(!job&&(hypot(you.x-at_.x,you.p-at_.p)>(weak?26:40)||q!==tiles_)&&CITY.tileAt(you.x,you.p)?.ready){tiles_=q;job=make_(you.x,you.p)}if(job){const t0=performance.now();while(performance.now()-t0<(hypot(you.x-at_.x,you.p-at_.p)>60?14:1.5))if(job.next().done){job=null;break}}});
     CITY.bakeShade=(x,p)=>{for(const _ of make_(x,p));};
     // how thick the haze is, by the hour. It lies low: from a helicopter it stays below you
-    const day_=()=>{const k=W.sky();return k.stars>.5?.0007:mix(.00062,.0010,k.warm>.6?1:0)};
+    const day_=()=>{const k=W.sky();return k.stars>.5?.0006:mix(.00026,.0006,k.warm>.6?1:0)};
     // called before each part of the city is drawn, every one from its own zero point. Without o it is all switched off again
     CITY.air=(o,q,cam)=>{const Q_={TU};if(!o){S_.mist3.value.x=0;S_.shadeAt.value.w=0;return}const ox=o.ox+q.ox,op=o.op+q.op,oy=o.oy+q.oy;S_.shadeAt.value.set(at_.gx-ox,at_.gz+op,1/(2*R),at_.on);S_.shadeY.value.set(at_.y-oy,at_.r,1.5*Q_.TU.glowK.value);S_.mist3.value.set(day_(),.011,H0(o.X,o.P)-oy,1-.8*W.stars);if(q.w===w&&cam)CITY.mirrorDraw(cam,ox,op,oy,o.X,o.P)};
-    CITY.dust=()=>min(.9,day_()*1000);const fw=CITY.mistW=new THREE.Vector4;w.ticks.push((t,dt,you)=>{if(you.p!==999)fw.set(day_(),.011,H0(you.x,you.p),1-.8*W.stars)})}
+    CITY.dust=()=>min(.9,day_()*700);const fw=CITY.mistW=new THREE.Vector4;w.ticks.push((t,dt,you)=>{if(you.p!==999)fw.set(day_(),.011,H0(you.x,you.p),1-.8*W.stars)})}
   const crowd=(g,m,n,R,c)=>{const q=new THREE.BufferGeometry;for(const k in g.attributes)q.setAttribute(k,g.attributes[k]);q.setIndex(g.index);q.shared=true;q.boundingSphere=new THREE.Sphere(c||V(0,0,0),R);const i=new THREE.InstancedMesh(q,m,n);i.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(n*3).fill(1),3);return i};
   const M4=new THREE.Matrix4,Q4=new THREE.Quaternion,UP=V(0,1,0),S3=V(1,1,1),P3=V(0,0,0);
   yield;
@@ -3573,7 +3573,7 @@ Evening aarati, Pashupatinath|सन्ध्या आरती|Bagmati Aarti|S
   const HOLE={};w.scene.traverse(()=>{});CITY.stands=stands;
   // once you are near enough to see them, the real shape of the square stands there in place of five plain pagodas: a picture of the ground,
   // the big faces of its walls, roofs and domes, and its trees. The files are made from the finished squares
-  {const S_=.02,read=async a=>{const r=await fetch('ktm/'+a.id+'.far');if(!r.ok)throw 0;return CITY.unzip(await r.arrayBuffer())},pic=a=>new Promise((ok,no)=>new THREE.TextureLoader().load('ktm/'+a.id+'.webp',ok,undefined,no));
+  {const S_=.02,read=async a=>{const r=await fetch('ktm/'+a.id+'.far'+CITY.ver);if(!r.ok)throw 0;return CITY.unzip(await r.arrayBuffer())},pic=a=>new Promise((ok,no)=>new THREE.TextureLoader().load('ktm/'+a.id+'.webp',ok,undefined,no));
     const shape=(a,buf)=>{const d=new DataView(buf),n=d.getUint32(0,true),m=d.getUint32(4,true),b=new Uint8Array(buf),o=8,n12=n*12,i16=(k,i)=>{const j=k*n+i;return(b[o+j]|b[o+n12+j]<<8)<<16>>16},ck=o+n12*2,kk=ck+n*3,tk=kk+n,X0=-(a.x1-a.x0)/2,Z0=(a.p1-a.p0)/2;
       const P=new Float32Array(n*12),N=new Float32Array(n*12),C=new Float32Array(n*12),T=new Float32Array(n*16),I=[],wp=[],wn=[],f=[0,0,0],q=[0,0,0,0,0,0,0,0,0,0,0,0];
       for(let i=0;i<n;i++){for(let k=0;k<3;k++)f[k]+=i16(k,i);for(let c=0;c<4;c++){const x=f[0]+(c?i16(c*3,i):0),y=f[1]+(c?i16(c*3+1,i):0),z=f[2]+(c?i16(c*3+2,i):0);q[c*3]=X0+x*S_;q[c*3+1]=a.oy+(y-500)*S_;q[c*3+2]=Z0-z*S_}
