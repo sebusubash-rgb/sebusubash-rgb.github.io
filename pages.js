@@ -324,6 +324,11 @@ let endMap=null;const atlas=(land,focus,cls='')=>{const box=make('div',{classNam
 const soarBox=(land='nepal')=>make('div',{className:'needs3d soarbox'},make('a',{className:'go',href:land==='alps'?'#soar-alps':'#soar',textContent:land==='alps'?'Fly over the Alps yourself':'Fly over Nepal yourself'}),' ',typeof SOAR!=='undefined'&&SOAR.left?make('a',{className:'go plain',href:'#soar-back',textContent:'Keep flying where you landed'}):make('a',{className:'go plain',href:land==='alps'?'#soar':'#soar-alps',textContent:land==='alps'?'Or over Nepal':'Or over the Alps'}));
 
 // links on the About page. Only addresses Subash has confirmed. TikTok and Instagram also get a box with the newest posts (feed.js)
+// the words on the About page, Subash's own pick (2027-01-01). build.mjs reads them too
+const ABOUT={hello:'Hello, I\'m Subash Hamal.',from:'I come from Nepal, and I\'m currently in Germany.',
+  bio:['I made this website for fun. It\'s mostly for my travels, and a memory for my future self.','I also swim and play guitar, just as hobbies.'],
+  can:'Here\'s what you can do on this website:',
+  list:['Climb Everest just by scrolling','Walk around Kathmandu, Pokhara, Lumbini and more in 3D','Fly over Nepal with a paraglider or a drone','Read about my real hikes, in Nepal and the Alps','Look through my photos and videos from every trip']};
 const LINKS=[['LinkedIn','https://www.linkedin.com/in/sebusubash'],['TikTok','https://www.tiktok.com/@anibye_']]; // Instagram taken off by Subash 2026-12-25
 
 const newest=()=>{const box=make('section',{className:'feed'});load('feed.js').then(()=>FEED(box,LINKS.map(l=>l[1]))).catch(()=>{box.hidden=true});return box};
@@ -378,10 +383,8 @@ const PAGES={
   photos(id){const box=make('div',{className:'archive'});load('archive.js').then(()=>{if(box.isConnected)ARCHIVE(box,id)}).catch(()=>{const a=make('a',{className:'go',href:'https://subashhamal1999.com.np/#photos',textContent:'Open the photos on the live site'});box.replaceChildren(make('div',{className:'fin'},a))});
     return[top_('Photos','Every trip in order, from 2022 until now. Pick one, or just keep scrolling.'),box]},
 
-  about(){return[top_('About me','I\'m Subash Hamal.'),
-    make('div',{className:'bio'},...['I\'m from Nepal and lived in Kathmandu before. Now I live in Ingolstadt, Germany.',
-      'So I hike in two places: the Himalaya back home, and the Alps, which are close to me now. I film my trips and write down what they were really like, what they cost, and what I would do differently.',
-      'This site is my own project. You can climb Everest by scrolling, walk around Nepal, or go straight to my real hikes.'].map(t=>make('p',{textContent:t}))),
+  about(){return[top_(ABOUT.hello,ABOUT.from),
+    make('div',{className:'bio'},...[...ABOUT.bio,ABOUT.can].map(t=>make('p',{textContent:t})),make('ul',{},...ABOUT.list.map(t=>make('li',{textContent:t})))),
     LINKS.length?make('nav',{className:'social'},...LINKS.map(([t,href])=>make('a',{className:'go plain',href,target:'_blank',rel:'me noopener',textContent:t}))):'',
     newest(),
     make('div',{className:'me'},...[['amayangri','nepal-jan2025-phone-06',1.33,'On Ama Yangri'],['schrecksee','phone-00',1.35,'At the Schrecksee'],['gosaikunda','phone-21',1.35,'At Gosaikunda']].map(([id,n,r,t])=>{const h=HIKES.find(x=>x.id===id),a=make('a',{href:'#trail-'+id},photo(h,n,t));a.style.setProperty('--r',r);return a})),
@@ -493,7 +496,7 @@ const PAGES={
     document.body.classList.toggle('reading',!!f);if(!f)document.title=siteTitle;
     if(!f){if(!sheet.hidden){sheet.hidden=true;page.replaceChildren();before?.focus?.({preventScroll:true})}window.dispatchEvent(new Event('sheet'));return}
     if(sheet.hidden)before=document.activeElement;
-    sheet.hidden=false;page.replaceChildren(...f(id));document.title=document.getElementById('sheetTitle').textContent+' | Subash Hamal';sheet.scrollTop=0;if(['trail','trails','world'].includes(k)&&!matchMedia('(pointer:coarse)').matches){clearTimeout(show.t);show.t=setTimeout(()=>{if(!sheet.hidden)readyToFly(...new Set([HERE==='alps'||HIKES.some(h=>h.id===HERE&&h.land==='alps')?'alps':'nepal']))},1800)}$t().focus({preventScroll:true});window.dispatchEvent(new Event('sheet'))};
+    sheet.hidden=false;page.replaceChildren(...f(id));document.title=k==='about'?'About Subash Hamal':document.getElementById('sheetTitle').textContent+' | Subash Hamal';sheet.scrollTop=0;if(['trail','trails','world'].includes(k)&&!matchMedia('(pointer:coarse)').matches){clearTimeout(show.t);show.t=setTimeout(()=>{if(!sheet.hidden)readyToFly(...new Set([HERE==='alps'||HIKES.some(h=>h.id===HERE&&h.land==='alps')?'alps':'nepal']))},1800)}$t().focus({preventScroll:true});window.dispatchEvent(new Event('sheet'))};
   addEventListener('hashchange',show);addEventListener('popstate',show);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden){e.preventDefault();leave()}});
   window.openPage=show;
