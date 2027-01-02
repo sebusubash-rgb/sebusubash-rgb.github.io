@@ -273,9 +273,9 @@ async function start(){
   const sharp=k=>{scale=k;size();try{sessionStorage.setItem('sharp',scale)}catch{}};
   // too slow: first fewer effects, then fewer pixels. If fewer pixels don't make it faster, the sharp picture comes back
   function pace(ms){if(ms>250)return;slow+=ms;if(++count<(t<LENGTH?20:30))return;const avg=slow/count,was=before;slow=count=before=0;
-    if(avg>24&&LOOK.slower())return size();
+    const city=LOOK.lite,least=city?.7:.5;if(!city&&avg>24&&LOOK.slower())return size();if(city&&useless)return;
     if(was&&avg>was*.88){useless=avg;return sharp(Math.min(1,scale/.78))}
-    if(avg>24&&scale>.5&&avg>useless*1.5){before=avg;return sharp(Math.max(.5,scale*.78))}
+    if(avg>(city?30:24)&&scale>least&&avg>useless*1.5){before=avg;return sharp(Math.max(least,scale*.78))}
     if(avg>60&&t>=LENGTH)calm=true}
   function loop(now){
     if(window.RESTING){raf=0;last=0;setTimeout(wake,30);return} // a 3D place is being built: leave it the whole computer
