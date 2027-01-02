@@ -251,6 +251,8 @@ const WALK=(()=>{
     // camera behind the shoulder, closer when a tree or a wall is in the way
     const cy=cos(you.tilt),fx=sin(you.yaw)*cy,fz=-cos(you.yaw)*cy,f_y=sin(you.tilt),side=cam.aspect<.8?0:.22;let D=(inR?1.75:cam.aspect<.8?3.1:2.8)*(wild?1.35:whl?1.3+you.go*.35:paw&&!onMap()?1.1:1);if(whl?.air)D=(cam.aspect<.8?you.air?12:9:you.air?9.4:7)+you.go*3.5;if(you.perch?.D)D=you.perch.D*(cam.aspect<.8?1.25:1);else if(onMap())D=(cam.aspect<.8?PL().cam.D*1.15:PL().cam.D)*(wild?1.25:1)+(whl?.5+you.go*1.4:0)+(fly?1:0);camY=abs(you.y-camY)>1.5?you.y:camY+(you.y-camY)*min(1,dt*(fly||you.air?20:9));if(you.air)camY=you.y;to.set(you.x+cos(you.yaw)*side*S,camY+min(1.2,you.hop*.5)*S+(whl?.air?1.9:fly?.45:wild?1.45:paw?.95:1)*(S+1)/2,-you.p+sin(you.yaw)*side*S);
     if(!inR&&(!you.perch||you.perch.hit))for(let k=onMap()?.5:.9;k<D;k+=.2){const x=to.x-fx*k,p=-(to.z-fz*k);let hit=false;if(pl){hit=(you.perch?.hit||pl.hit)(x,to.y-f_y*k,p)}else for(const[a,b,r,pine]of nearBy(x,p))if(hypot(x-a,p-b)<(pine?r*2.1:r)+.12){hit=true;break}if(hit){D=max(.75,k-.25);break}}
+    // not under an awning or a shop board either: a little closer then
+    if(pl?.tuck&&!you.perch&&!you.air&&D>1.5)for(let k=D;k>1.45;k-=.15)if(!pl.tuck(to.x-fx*k,to.y-f_y*k+.12,-(to.z-fz*k))){D=k;break}
     if(you.swoop)return swoop(dt,pl);
     dist+=(D-dist)*min(1,dt*(D<dist?9:2.5));eye.set(to.x-fx*dist,to.y-f_y*dist+.12,to.z-fz*dist);if(inR){eye.x=clamp(eye.x,-3.3,3.3);eye.z=clamp(eye.z,-2.4,2.42);eye.y=clamp(eye.y,.3,2.45)}else eye.y=max(eye.y,(city()?floorAt(eye.x,-eye.z):pl&&/pokhara|tilicho|gosaikunda|basantapur|patan|bhaktapur|pashupati/.test(pl.id)?max(pl.id==='patan'?-1.5:0,floorAt(eye.x,-eye.z)):floorAt(eye.x,-eye.z))+.28);
     to.set(to.x+fx*3,to.y+f_y*3,to.z+fz*3);
