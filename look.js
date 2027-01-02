@@ -172,7 +172,14 @@ const LOOK=(()=>{
       vec2 p=d.xz/(y+.16)*.23;float n=den(p),k=smoothstep(.50,.74,n);vec2 sd=normalize(sunD).xz*.035;float n2=den(p+sd),li=clamp(.62+(n-n2)*3.2+(1.-k)*.35,0.,1.);
       vec3 c=mix(sha,lit,li);float a=k*.9*smoothstep(.015,.16,y)*show;float s=max(dot(d,normalize(sunD)),0.);float g=(pow(s,9.)*.22+pow(s,90.)*.35)*glow*show;
       vec4 o=vec4(c*a+lit*g*(1.-a*.5),max(a,min(1.,a+g*.6)));gl_FragColor=vec4(o.rgb*(1.-du)+dc*du,o.a*(1.-du)+du);}`,{transparent:true,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor});
-  function sky(gl,cam,time,show){if(show<=.01)return;CU.time.value=time;CU.show.value=show;CU.eye.value.copy(cam.position);CU.inv.value.multiplyMatrices(cam.matrixWorld,cam.projectionMatrixInverse);gl.render(clouds,flatCam);CU.dust.value.w=0}
+  // a photographed sky, two pictures blended. Only the Kathmandu valley asks for it, anew in every frame. A picture goes half way round, so the clouds keep their shape
+  const PU={a:{value:null},b:{value:null},k:{value:0},on:{value:0},tint:{value:new THREE.Color(1,1,1)},inv:CU.inv,eye:CU.eye,sunD:U.sunD,time:CU.time,dust:CU.dust},panoS=quad(PU,`uniform sampler2D a,b;uniform mat4 inv;uniform vec3 eye,sunD,tint;uniform float k,on,time;uniform vec4 dust;
+    void main(){vec4 q=inv*vec4(uv_*2.-1.,1.,1.);vec3 d=normalize(q.xyz/q.w-eye);float y=max(d.y,0.),e=asin(min(y,1.))/1.5708;vec2 u=vec2((atan(d.x,-d.z)-atan(sunD.x,-sunD.z))/3.14159+.5,min(.01+e*1.02,.99));u.x+=time*.00012;
+      vec3 c=mix(texture2D(a,u).rgb,texture2D(b,u).rgb,k);vec3 top=mix(vec3(.10,.30,.54),vec3(.27,.25,.47),k);c=mix(c,top,smoothstep(.55,.86,e));
+      float s=max(dot(d,normalize(sunD)),0.);c=mix(c,vec3(dot(c,vec3(.3,.55,.15))),.22*k+.24*(1.-k)*smoothstep(.15,.6,e));c+=(vec3(1.,.93,.78)*(pow(s,10.)*.16+pow(s,120.)*.45))*(1.-c*.6);c*=tint;
+      float du=dust.a*(.10+.80*exp(-y*9.));vec3 dc=dust.rgb+vec3(.16,.08,-.03)*pow(s,5.);c=mix(c,dc,du);gl_FragColor=vec4(c*on,on);}`,{transparent:true,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor});
+  function pano(a,b,k,on,tint){PU.a.value=a;PU.b.value=b;PU.k.value=k;PU.on.value=on;if(tint)PU.tint.value.copy(tint)}
+  function sky(gl,cam,time,show){const pa=PU.on.value;PU.on.value=0;if(pa>.01&&show>.01){CU.time.value=time;CU.eye.value.copy(cam.position);CU.inv.value.multiplyMatrices(cam.matrixWorld,cam.projectionMatrixInverse);if(pa<.99){const w=CU.dust.value.w;CU.show.value=show;gl.render(clouds,flatCam);CU.dust.value.w=w}PU.on.value=pa;gl.render(panoS,flatCam);PU.on.value=0;CU.dust.value.w=0;return}if(show<=.01)return;CU.time.value=time;CU.show.value=show;CU.eye.value.copy(cam.position);CU.inv.value.multiplyMatrices(cam.matrixWorld,cam.projectionMatrixInverse);gl.render(clouds,flatCam);CU.dust.value.w=0}
 
   // ---------- after the picture is drawn: soft shadows in corners, glow, and colour
   let rt=null,W=0,H=0;const small=[];
@@ -207,4 +214,4 @@ const LOOK=(()=>{
   // only the Kathmandu valley asks for these: a film look, the haze along the horizon, and blur while you drive or fly
   const fmP=new THREE.Matrix4,fmV=new THREE.Matrix4,fmC=V(0,0,0);let fmOn=false;
   function film(k,cam,haze,dust,rush){T.film.value=k;CU.dust.value.set(haze.x,haze.y,haze.z,dust);fmV.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);const ok=fmOn&&fmC.distanceTo(cam.position)<4;T.rush.value=ok&&level>1?rush:0;if(rush)T.was.value.copy(fmV).invert().premultiply(fmP);fmP.copy(fmV);fmC.copy(cam.position);fmOn=true}
-  return{film,split,forget,lod,strips,crown:n=>{const g=crown(n,1);return g},Plain,rich,weak,U,K,tag,hint:tint,kind,leafy,pine,dress,WATER,grass,SWAY,sky,begin,end,slower,light,get level(){return level},set level(v){level=v}}})();
+  return{film,split,forget,lod,strips,crown:n=>{const g=crown(n,1);return g},Plain,rich,weak,U,K,tag,hint:tint,kind,leafy,pine,dress,WATER,grass,SWAY,sky,pano,begin,end,slower,light,get level(){return level},set level(v){level=v}}})();

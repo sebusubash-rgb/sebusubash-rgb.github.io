@@ -265,7 +265,7 @@ const WALK=(()=>{
   // the five squares and the streets between them: every part that is close is drawn into the same picture, each from its own zero point
   let mapAt=0;const me_={},still_=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function showCity(w,dt){CITY.live=true;if(!ui.help.city){ui.help.city=1;if(you.as==='hiker'&&!you.wheels&&!you.ride&&!you.drive)helpFor()}CITY.pins?.(dt);const o=CITY.org(w.id),glob=Object.assign(me_,you,{x:you.x+o.ox,p:you.p+o.op,y:you.y+o.oy}),fog=CITY.fog()*(1-.82*clamp((glob.y-CITY.H0(glob.x,glob.p)-8)/20)),fade=mix(CITY.view(w.id,glob),1.5,fog*fog*.5+fog*.5);if((mapAt-=dt)<0){mapAt=.12;CITY.draw(ui.map.firstChild,glob,you.yaw)}
-    W.frame(()=>{if(cam.far!==2900){cam.far=2900;cam.updateProjectionMatrix()}Y.S.far.value=fade;Y.S.air.value=mix(CITY.AIR,1,fog);Y.S.near.value=0;look(eye,to);gl.clear();LOOK.sky(gl,cam,W.clock,1);const x=cam.position.x,y=cam.position.y,z=cam.position.z;
+    W.frame(()=>{if(cam.far!==2900){cam.far=2900;cam.updateProjectionMatrix()}Y.S.far.value=fade;Y.S.air.value=mix(CITY.AIR,1,fog);Y.S.near.value=0;look(eye,to);gl.clear();CITY.pano?.(fog);LOOK.sky(gl,cam,W.clock,1);const x=cam.position.x,y=cam.position.y,z=cam.position.z;
       if(fog<.75){const h=CITY.w,k=W.sky();for(const f of h.far)if(h.hazy!==k)f(k);h.hazy=k;cam.position.set(0,12+(y+o.oy)*.4,0);cam.updateMatrixWorld();gl.render(CITY.hills,cam);gl.clearDepth();
         // then the valley itself up to its rim, from where you really are, and only after that the streets
         const n=cam.near;cam.near=20;cam.far=40000;cam.updateProjectionMatrix();cam.position.set(x+o.ox,y+o.oy,z-o.op);cam.updateMatrixWorld();gl.render(CITY.wide,cam);gl.clearDepth();cam.near=n;cam.far=2900;cam.updateProjectionMatrix()}
