@@ -491,9 +491,12 @@ const PAGES={
 // show the page named in the address, such as #trails or #trail-first
 {
   const sheet=document.getElementById('sheet'),page=document.getElementById('page');let before=null;const siteTitle=document.title;const $t=()=>{const h=document.getElementById('sheetTitle');h.tabIndex=-1;return h};
+  // #visit-ktm-thamel: straight to one place in the Kathmandu valley, by any name its search box knows. The place pages (/places/thamel/ and so on) use it
+  const toKtm=async to=>{const n=toKtm.n=(toKtm.n||0)+1;await PLAY('ktm');const ok=()=>typeof WALK<'u'&&WALK.on&&WALK.you.area==='ktm'&&(WALK.you.x||WALK.you.p),t0=performance.now();while(!ok()&&performance.now()-t0<30000)await new Promise(r=>setTimeout(r,150));if(!ok()||toKtm.n!==n||!await CITY.book())return;const r=to==='dharahara'?{name:'Dharahara',x:299.7,p:-245,go:{put:[291,-262.5,.463,.3]}}:CITY.find(to,WALK.you.x,WALK.you.p)[0];if(r&&ok()&&!WALK.you.ride&&!WALK.you.drive)WALK.goFar(r,r.name+'.')};
   const show=()=>{const [k,id]=location.hash.slice(1).split('-');show.n=(show.n||0)+1;if(k==='fly'&&canFly(id)){load('flight.js').then(()=>FLY.go(id)).catch(leave);return}if(k==='soar'&&canSoar(id)){load('soar.js').then(()=>SOAR.go(id,show.n===1)).catch(leave);return}if(window.SOARING)SOAR.stop();if(window.FLYING)FLY.stop();endMap?.();endMap=null;if(k==='climb'&&+id){leave();HERE='everest';window.climbTo?.(+id);return}if(k==='festival'&&FEST.by(id)){const f=FEST.by(id);leave();HERE='v_'+f.see;FEST.pick(id);window.WORLD?.skyFor(f.night?'night':null);PLAY(f.see);return}
     if(k==='night'&&NIGHTLY(id)){leave();HERE='v_'+id;window.NIGHTFIRST=true;PLAY(id);return}
     if(k==='ride'&&RIDE_TO[id]&&!window.FLAT){leave();HERE=id==='jeep'?'everest':'v_'+RIDE_TO[id];PLAY(RIDE_TO[id],id);return}
+    if(k==='visit'&&id==='ktm'&&location.hash.length>11&&!window.FLAT){const to=location.hash.slice(11).replace(/[^a-z0-9]+/gi,' ').trim();leave();HERE='v_ktm';toKtm(to);return}
     if(k==='walk'||k==='story'||(k==='play'&&GAMES.some(g=>g.id===id))||(k==='visit'&&VISITS.some(v=>v.id===id))){leave();HERE=k==='visit'&&id!=='tea'?'v_'+id:'everest';PLAY(k==='walk'||k==='story'?k:id);return}
     if(k==='trail'&&HIKES.some(h=>h.id===id&&h.land!=='sicily'))HERE=id;const f=Object.hasOwn(PAGES,k)&&PAGES[k];if(!f&&!HERE.startsWith('v_'))HERE='everest';
     document.querySelectorAll('#bar a').forEach(a=>{const on=a.hash==='#'+k||(a.hash==='#trails'&&k==='trail');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
