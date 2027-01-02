@@ -203,7 +203,7 @@ const WALK=(()=>{
     {const v=PL()?.lead?.(you,dt,!!stick||[...keys].some(k=>MOVE[k]));if(v){lookIdle+=dt;moved+=dt;you.held=1.2-lookIdle;const q=min(v,3.6);you.speed=q;you.go+=(1-you.go)*min(1,dt*9);you.t+=dt*(q>3?1.25:1);if(you.wheels){you.sp=v;you.go=clamp(v/8)}settle(floorAt(you.x,you.p),dt);if(moved>3)ui.help.classList.add('off');return}}
     if(you.wheels)return drive(dt);jump(dt);
     let mx=0,my=0;for(const k of keys)if(MOVE[k]){mx+=MOVE[k][0];my+=MOVE[k][1]}if(stick){mx+=stick.dx;my-=stick.dy}
-    const q=hypot(mx,my),run=[...keys].some(k=>k.startsWith('Shift'))||(stick&&q>.95),v=(you.area==='room'?1.5:(run?3.6:2.3)*(you.as==='yeti'?1.5:you.as==='leopard'?2:1)*(onMap()?1.2:1))*min(1,q);you.speed=v||you.speed;if(q>0){mx/=q;my/=q}
+    const q=hypot(mx,my),run=[...keys].some(k=>k.startsWith('Shift'))||(stick&&q>.95),v=(you.area==='room'?1.5:(run?3.6:you.area==='ktm'?1.95:2.3)*(you.as==='yeti'?1.5:you.as==='leopard'?2:1)*(onMap()?1.2:1))*min(1,q);you.speed=v||you.speed;if(q>0){mx/=q;my/=q}
     lookIdle+=dt;if(q>.05&&!you.perch){moved+=dt;const a=you.yaw+atan2(mx,my),nx=you.x+sin(a)*v*dt,np=you.p+cos(a)*v*dt,[x,p]=(you.area==='room'?roomMove:PL()?(a,b,c,e)=>PL().move(a,b,c,e,you.y+.1):valleyMove)(you.x,you.p,nx,np);you.x=x;you.p=p;let t=a-you.face;t=atan2(sin(t),cos(t));you.face+=t*min(1,dt*11);
       if(lookIdle>1.1){you.yaw+=mx*dt*1.05*(my>-.3?1:.3);you.tilt+=((onMap()?PL().cam.tilt:-.06)-you.tilt)*dt*.8}}
     
