@@ -12,4 +12,6 @@ body.still{background:var(--paper)}
 .pics a{display:block;border-radius:4px;overflow:hidden;background:var(--line)}.pics.real a img{aspect-ratio:16/9;border-radius:0}.pics.mixed a img{aspect-ratio:var(--r);border-radius:0}
 .wall{display:flex;flex-wrap:wrap;gap:8px}.wall::after{content:"";flex:20 1 0}.wall a{flex:1 1 auto;height:clamp(120px,18vw,210px)}.wall img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px;background:var(--line)}
 .mine{max-width:1160px;margin:auto;padding:0 max(4vw,18px) 40px;font-size:14px;color:var(--soft)}
+.stages table{width:100%;max-width:640px;border-collapse:collapse;font-size:18px;margin-bottom:16px}.stages th,.stages td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}.stages th:first-child{text-align:left}.stages thead th{color:var(--soft);font-size:15px}
+.bigmap img{display:block;width:100%;height:auto;border-radius:4px}@media(max-width:640px){.bigmap.m-map img{aspect-ratio:1;height:auto;object-fit:cover;object-position:left}}
 .plainlist{list-style:none;margin:0;padding:0;font-size:20px}.plainlist li{padding:8px 0;border-bottom:1px solid var(--line)}
