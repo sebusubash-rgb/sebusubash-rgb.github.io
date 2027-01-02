@@ -35,7 +35,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 #sun{width:340px;height:340px;margin:-170px;border-radius:50%;background:radial-gradient(closest-side,#ffefb4 0 17%,#ffe6a899 20%,#ffe0a050 40%,transparent)}
 #moon{width:84px;height:84px;margin:-42px;filter:drop-shadow(0 0 22px #cfdcff80)}
 #shoot{width:170px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0}
-#shade{pointer-events:none;background:linear-gradient(#0b142499,transparent 15%),linear-gradient(transparent 62%,#0b1420b8)}
+#shade{pointer-events:none;background:linear-gradient(#0b142499,transparent 15%),linear-gradient(transparent 62%,#0b1420b8)}.walking.valley #shade{background:none}
 #load{left:0;right:0;bottom:12%;text-align:center;color:#fffaf3;display:none}
 .wait #load{display:block}.wait h1,.wait #words,.wait #ruler,.wait #signs,.wait .card{visibility:hidden!important}
 #name{left:0;right:0;top:calc(var(--peak,30svh) - .60em);display:grid;grid-template-columns:calc(var(--px,52%) - .18em) auto;gap:.36em;font-size:min(16.6vw,30vh,300px);line-height:1;color:var(--snow);will-change:transform,opacity}
