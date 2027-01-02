@@ -330,7 +330,7 @@ const soarBox=(land='nepal')=>make('div',{className:'needs3d soarbox'},make('a',
 // links on the About page. Only addresses Subash has confirmed. TikTok and Instagram also get a box with the newest posts (feed.js)
 // the words on the About page, Subash's own pick (2027-01-01). build.mjs reads them too
 const ABOUT={hello:'Hello, I\'m Subash Hamal.',from:'I come from Nepal, and I\'m currently in Germany.',
-  bio:['I made this website for fun. It\'s mostly for my travels, and a memory for my future self.','I also swim and play guitar, just as hobbies.'],
+  bio:['I made this website for fun. It\'s mostly for my travels, and a memory for my future self.'],
   can:'Here\'s what you can do on this website:',
   list:['Climb Everest just by scrolling','Walk around Kathmandu, Pokhara, Lumbini and more in 3D','Fly over Nepal with a paraglider or a drone','Read about my real hikes, in Nepal and the Alps','Look through my photos and videos from every trip']};
 const LINKS=[['LinkedIn','https://www.linkedin.com/in/sebusubash'],['TikTok','https://www.tiktok.com/@anibye_']]; // Instagram taken off by Subash 2026-12-25
