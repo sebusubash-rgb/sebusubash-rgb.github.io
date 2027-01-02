@@ -127,12 +127,25 @@ const HIKES=[
   {id:'schoenfeld',title:'Schönfeldhütte hike at the Spitzingsee',intro:'My hike to the Schönfeldhütte (1,410 m) above the Spitzingsee, in photos and videos. The shortest way up in summer starts at the Spitzingsattel and takes about 1 hour.',
    land:'alps',name:'Schönfeldhütte',place:'Spitzingsee',where:'Mangfall Mountains, Germany',near:'Spitzingsee',when:'8 May 2026',short:'8 May 2026',lon:11.906,lat:47.665,az:-.3,color:'#a8641a',shape:'six',sure:true,
    height:['1,410 m','Height of the hut'],lead:'Open green slopes, a stony path, and a lake far below.',fact:'The hut stands at the foot of the Jägerkamp, 1,746 m.',
+   // Looked up January 2027 (Alpenverein München & Oberland, hoehenrausch.de, bergwelten.com). Where Subash started is not known
+   looked:'January 2027',climb:'about 280 m',time:['About 1 hour','Up from the Spitzingsattel'],
+   there:'From Munich, take the train BRB to Schliersee, then the bus 9562 to the stop Spitzingsattel, or one stop further to Spitzingsee Kirche. By car you can park at the Spitzingsattel or next to the church in Spitzingsee.',
+   cost:[['Train from Munich or Ingolstadt','in the Deutschlandticket'],['Car park at the Spitzingsattel','about €4']],
+   route:'The usual way starts behind the car park at the Spitzingsattel. Follow the signs to the Schönfeldalm. First you go up the open slope, then through the forest, and at the end over the meadows to the hut. There is also an easier road from the south end of Spitzingsee. From the hut you can go on: it is about 1 hour to the top of the Jägerkamp, 1 hour to the Taubenstein and a bit more than 2 hours to the Rotwand.',
+   wishTitle:'Before you go',wish:['The path has roots and stones and gets slippery after rain. Wear proper shoes.','The hut is usually open from May to the end of November, but call before you count on a soup.','The hut has only about 35 places to sleep, so book early for a weekend.'],
    dir:'hikes/schoenfeldhuette-',hero:'2137',face:'2135-25',
    pics:[['2135-25','The lake far below'],['2133-30','Where the path splits'],['2143-10','Around the corner'],['2150-40','Up into the bowl'],['2149-30','The road over the meadow'],['2142-50','One cloud standing up']],
    clips:[['2133','Looking back at the lake'],['2142','One cloud standing up'],['2150','Up into the bowl']]},
-  {id:'tegernsee',title:'Tegernsee hike above the lake',intro:'A Tegernsee hike in spring: forest steps, a bridge between the trees, farm roads and meadows with a view of the lake.',
+  {id:'tegernsee',title:'Tegernsee hike from Munich by train',intro:'A Tegernsee hike you can do by train from Munich: about 7 km from Gmund to Tegernsee, 2 hours, over forest steps, a wooden bridge and meadows above the lake. These are my photos from April.',
    land:'alps',name:'Tegernsee',place:'Upper Bavaria',where:'Upper Bavaria, Germany',near:'Tegernsee',when:'29 April 2026',short:'29 Apr 2026',lon:11.757,lat:47.712,az:.2,color:'#1f6f78',shape:'round',sure:true,
    lead:'Above the lake on a clear spring day, through the woods and past the farms.',
+   // Looked up January 2027 (hoehenrausch.de, bergwelten.com). Which way Subash took is not known, so the text describes the usual one
+   looked:'January 2027',km:['about 7 km','Gmund to Tegernsee, one way'],climb:'about 150 m',time:['About 2 hours','Usual walking time'],
+   there:'The train BRB goes every hour from Munich to Gmund and to Tegernsee, the last stop. That is the nice part of this hike: you get off in Gmund, walk, and take the train home from Tegernsee. So leave the car at home.',
+   cost:[['Train from Munich or Ingolstadt','in the Deutschlandticket'],['The way itself','free']],
+   route:'The best known way above the lake is the Tegernseer Höhenweg. From the station in Gmund you go down to the lake, over a wooden bridge and along the shore, and then follow the yellow signs up through the houses. After that the path stays high on the east side, through forest and meadows and past farms, with the lake below you. It goes over Sankt Quirin and comes down to the station in Tegernsee. From there it is 15 to 20 minutes to the old monastery with its beer hall, the Bräustüberl.',
+   wishTitle:'Before you go',wish:['If 2 hours are not enough for you, go up from Tegernsee to the Neureuth, a mountain inn with a big view.','Boats go over the lake in the warm months, so you can also come back by water. Look at the timetable first.'],
+   fact:'The highest point of the Höhenweg is only about 800 m, so you can walk here in spring when there is still snow on the real mountains.',
    dir:'hikes/tegernsee-',hero:'2112',face:'2124-32',
    pics:[['2124-32','Sun over the lake'],['2108-14','Wooden steps in the forest'],['2122-35','A bridge between the trees'],['2107-20','The lake behind the houses'],['2125-09','The meadow above the shore'],['2125-42','The road between the farms']],clips:[]}
 ];
@@ -455,7 +468,7 @@ const PAGES={
     if(!h.sure||h.ask)out.push(make('aside',{className:'draft'},make('b',{textContent:h.sure?'One thing to check':'Draft, not checked yet'}),p([!h.sure&&'The place is a guess and not confirmed yet.',h.ask].filter(Boolean).join(' '))));
     if(h.films?.[1])out.push(make('section',{className:'film second'},...h.films.slice(1).map(([n,t])=>make('figure',{},movie(h,n,t),make('figcaption',{textContent:t})))));
     out.push(gallery(list));
-    if(h.looked)out.push(make('aside',{className:'draft'},make('b',{textContent:'My own story is not written yet'}),p('The way, the distances, the times and the prices on this page were looked up in December 2026. Check them again before you go.')));
+    if(h.looked)out.push(make('aside',{className:'draft'},make('b',{textContent:'My own story is not written yet'}),p('The way, the distances, the times and the prices on this page were looked up in '+(h.looked===true?'December 2026':h.looked)+'. Check them again before you go.')));
     const more=[];if(h.there)more.push(part('How to get there',p(h.there)));if(typeof h.route==='string')more.push(part('Route',p(h.route)));
     if(typeof h.cost==='string')more.push(part('Cost',p(h.cost)));else if(h.cost){const t=make('table',{className:'costs'});for(const[a,b]of h.cost){const r=t.insertRow();r.className=/trip|All of it/.test(a)?'sum':'';r.insertCell().textContent=a;r.insertCell().textContent=b}more.push(part('Cost',t))}
     if(more.length)out.push(make('div',{className:'guide'},...more));
